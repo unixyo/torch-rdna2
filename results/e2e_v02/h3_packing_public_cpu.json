@@ -1,0 +1,17 @@
+{
+  "scope": "public runtime callable names/signatures only; no implementation source reads",
+  "cuda_initialized": false,
+  "module": "comfy.utils",
+  "items": [
+    {
+      "name": "pack_latents",
+      "module": "comfy.utils",
+      "signature": "(latents)"
+    },
+    {
+      "name": "unpack_latents",
+      "module": "comfy.utils",
+      "signature": "(combined_latent, latent_shapes)"
+    }
+  ]
+}

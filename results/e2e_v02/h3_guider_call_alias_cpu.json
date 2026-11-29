@@ -1,0 +1,7 @@
+{
+  "call_is_predict_noise": false,
+  "basic_call_is_base_predict_noise": false,
+  "call_signature": "(self, *args, **kwargs)",
+  "call_owner": "comfy.samplers.CFGGuider",
+  "cuda_initialized": false
+}

@@ -1,0 +1,1096 @@
+{
+  "scope": "Final D128 FP16 forward, D128 v3 backward and sparse; CPU-only binary/log audit.",
+  "final_hip_so": {
+    "path": "python/torch_rdna2/_lib/librdna2_kernels.so",
+    "sha256": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158",
+    "bytes": 26913288
+  },
+  "manifest_sha256": "a6e517b8bb777424d84a96b391b225fde1eba4392440247041da8405f3564bf0",
+  "architectures": [
+    "gfx1030",
+    "gfx1031",
+    "gfx1032"
+  ],
+  "method": "Unpack device ELF bundles from final objects; require each ELF byte-for-byte in final library; parse llvm-readobj-22 --notes metadata; compare exact register/LDS/private/spill fields with all three identical compiler log repetitions.",
+  "occupancy_note": "Occupancy is the compiler's static waves/SIMD resource estimate, not measured residency, achieved occupancy, or throughput. No GPU was initialized by this audit.",
+  "whole_build_gate": {
+    "compiler_kernel_resource_records": 2181,
+    "compiler_warning_count": 0,
+    "nonzero_scratch_records": 0,
+    "vgpr_spill_records": 0,
+    "sgpr_spill_records": 0
+  },
+  "selected_metadata_kernel_instances": 54,
+  "selected_tu_metadata_records": 126,
+  "log_summaries": [
+    {
+      "tu": "applio/rdna2_applio_full.hip",
+      "log": "build/logs/applio_rdna2_applio_full.log",
+      "log_sha256": "d5f99c4f7a2dba019923052ccb5b4b846798a66c599c6d47c340e43adaeb8085",
+      "kernel_resource_records": 639,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "convrot_k16k.hip",
+      "log": "build/logs/convrot_k16k.log",
+      "log_sha256": "960b1c3fb8769a373c8a7c5b511e9d17e279b9355632a641ff3863796c83419a",
+      "kernel_resource_records": 216,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "diffusion/rdna2_attention_v3.hip",
+      "log": "build/logs/diffusion_rdna2_attention_v3.log",
+      "log_sha256": "bebf726678f71e0cd33b651044caf6c2a644784adbd810e8e42d03e73335de7b",
+      "kernel_resource_records": 162,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "diffusion/rdna2_attention_v4.hip",
+      "log": "build/logs/diffusion_rdna2_attention_v4.log",
+      "log_sha256": "4d3b8addf2e4d6b33e9f12860dd8acbf211e32a654c3cabe54b101ad8e1402ab",
+      "kernel_resource_records": 78,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "diffusion/rdna2_diffusion.hip",
+      "log": "build/logs/diffusion_rdna2_diffusion.log",
+      "log_sha256": "da6ed01cb5f855ec3b9a5bea4457f60d13f19d8658588a4d70bb97977622be0d",
+      "kernel_resource_records": 687,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "diffusion/rdna2_idol_attention_v3.hip",
+      "log": "build/logs/diffusion_rdna2_idol_attention_v3.log",
+      "log_sha256": "0991ad39e0836ccd10a4e29aa070a6811213302952f47ba4fc4bffce3ba711d6",
+      "kernel_resource_records": 54,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "norm_optim.hip",
+      "log": "build/logs/norm_optim.log",
+      "log_sha256": "f0960d97b8d9f34d82f2323ab9327c0d7d42c7741f3b46b71d73082fd21db6ed",
+      "kernel_resource_records": 15,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "runtime_info.hip",
+      "log": "build/logs/runtime_info.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_resource_records": 0,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "log": "build/logs/sdpa_block_sparse_sage_v3.log",
+      "log_sha256": "2fbd2ff3161712ee417a80c8732cd647b75c1a59e442660e625309092860d3ae",
+      "kernel_resource_records": 12,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "sdpa_flash_bwd.hip",
+      "log": "build/logs/sdpa_flash_bwd.log",
+      "log_sha256": "e10b6c115bb29c574aedf75f2024498dafe989527d235c2ee734724b90bcb131",
+      "kernel_resource_records": 90,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "sdpa_flash_v02_d128.hip",
+      "log": "build/logs/sdpa_flash_v02_d128.log",
+      "log_sha256": "96143b3076d953ec98810fdea584f521813672b60435b8be0fd28c0fdc4de2f4",
+      "kernel_resource_records": 24,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "sdpa_flash_v2.hip",
+      "log": "build/logs/sdpa_flash_v2.log",
+      "log_sha256": "e0733b0831afdb15026f30db7e97cde2008db090e2b938fa63bcab324456f985",
+      "kernel_resource_records": 144,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    },
+    {
+      "tu": "seplab/rdna2_seplab.hip",
+      "log": "build/logs/seplab_rdna2_seplab.log",
+      "log_sha256": "d866a9509d5e53530cc26ab8c89616fabf91365a5101ba62564dc1c62f2757f8",
+      "kernel_resource_records": 60,
+      "compiler_warning_count": 0,
+      "nonzero_scratch_records": 0,
+      "vgpr_spill_records": 0,
+      "sgpr_spill_records": 0
+    }
+  ],
+  "device_elf_bundles": [
+    {
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "arch": "gfx1030",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1030",
+      "elf_bytes": 42800,
+      "elf_sha256": "cb9bb3f485f8beb1d45c9ff4ec8c76975eb9c89b336a03c0235e6d4bd4c8a7e6",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 4,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "arch": "gfx1031",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1031",
+      "elf_bytes": 42800,
+      "elf_sha256": "da3ba145042c50fcac2129ba4efea2becd594172c574227535d6e8edb533b442",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 4,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "arch": "gfx1032",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1032",
+      "elf_bytes": 42800,
+      "elf_sha256": "9fa78a114b973a723aeaf325ebb0f530f4cff28e368da24a46b7368f90f4076a",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 4,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_flash_bwd.hip",
+      "arch": "gfx1030",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1030",
+      "elf_bytes": 283000,
+      "elf_sha256": "9dff2a87fc1cb50b659d65e4da0086ffbc9775bda3fc84c8982ce56959e508c1",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 30,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_flash_bwd.hip",
+      "arch": "gfx1031",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1031",
+      "elf_bytes": 283000,
+      "elf_sha256": "9da6dfbca519c7fdc60d80c8292417fe9abe01df718add2ecf1ecf5b13c95448",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 30,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_flash_bwd.hip",
+      "arch": "gfx1032",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1032",
+      "elf_bytes": 283000,
+      "elf_sha256": "dbeaf3dcf080e9a7764fce31f7339e8d541ad3dbc671254d8cf8dae8fb6be247",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 30,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_flash_v02_d128.hip",
+      "arch": "gfx1030",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1030",
+      "elf_bytes": 448896,
+      "elf_sha256": "0f29f652eae6d4eb3489f5e56b4c38c399891f923c557bb6922b470de21e7122",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 8,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_flash_v02_d128.hip",
+      "arch": "gfx1031",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1031",
+      "elf_bytes": 448896,
+      "elf_sha256": "9b25c07196fed2ad155a638823aa38341ea5da5afbc54a510ac6db14882d102d",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 8,
+      "log_resource_match": true
+    },
+    {
+      "tu": "sdpa_flash_v02_d128.hip",
+      "arch": "gfx1032",
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1032",
+      "elf_bytes": 448896,
+      "elf_sha256": "cfddc18392667f2396e11b09d2656707468ade4bb41f6e2ea32d3b8fbad4b843",
+      "present_byte_for_byte_in_final_so": true,
+      "kernel_metadata_records": 8,
+      "log_resource_match": true
+    }
+  ],
+  "kernels": [
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": false,
+      "write_lse": false,
+      "attn_mask": true,
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Selected D128 FP16 forward.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb0ELb0ELb1EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 1,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 237,
+          "sgpr": 54,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 237,
+          "sgpr": 54,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 237,
+          "sgpr": 54,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": false,
+      "write_lse": true,
+      "attn_mask": true,
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Selected D128 FP16 forward.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb0ELb1ELb1EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 12,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 238,
+          "sgpr": 57,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 238,
+          "sgpr": 57,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 238,
+          "sgpr": 57,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": true,
+      "write_lse": false,
+      "attn_mask": true,
+      "workgroup_threads": 256,
+      "production_eligible": false,
+      "selection_note": "Public causal+explicit-mask is rejected.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb1ELb0ELb1EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 21,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 246,
+          "sgpr": 60,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 246,
+          "sgpr": 60,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 246,
+          "sgpr": 60,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": true,
+      "write_lse": true,
+      "attn_mask": true,
+      "workgroup_threads": 256,
+      "production_eligible": false,
+      "selection_note": "Public causal+explicit-mask is rejected.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb1ELb1ELb1EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 30,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 247,
+          "sgpr": 63,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 247,
+          "sgpr": 63,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 247,
+          "sgpr": 63,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": false,
+      "write_lse": false,
+      "attn_mask": false,
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Selected D128 FP16 forward.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb0ELb0ELb0EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 39,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 217,
+          "sgpr": 41,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 217,
+          "sgpr": 41,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 217,
+          "sgpr": 41,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": false,
+      "write_lse": true,
+      "attn_mask": false,
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Selected D128 FP16 forward.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb0ELb1ELb0EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 48,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 218,
+          "sgpr": 44,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 218,
+          "sgpr": 44,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 218,
+          "sgpr": 44,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": true,
+      "write_lse": false,
+      "attn_mask": false,
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Selected D128 FP16 forward.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb1ELb0ELb0EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 57,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 229,
+          "sgpr": 41,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 229,
+          "sgpr": 41,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 229,
+          "sgpr": 41,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "forward",
+      "label": "Fwd D128 FP16",
+      "causal": true,
+      "write_lse": true,
+      "attn_mask": false,
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Selected D128 FP16 forward.",
+      "symbol": "_ZN12_GLOBAL__N_126rdna2_sdpa_v02_d128_kernelILi128ELi1ELb1ELb1ELb0EEEvPKvmmmS2_mmmS2_mmmPvmmmPfiiiifS2_immmm",
+      "tu": "sdpa_flash_v02_d128.hip",
+      "compiler_log": "build/logs/sdpa_flash_v02_d128.log",
+      "compiler_log_first_record_line": 66,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 230,
+          "sgpr": 44,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 230,
+          "sgpr": 44,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 230,
+          "sgpr": 44,
+          "lds_bytes_per_workgroup": 65536,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "backward_dkdv",
+      "label": "DKDV v3 D128",
+      "causal": true,
+      "split": false,
+      "key_tile": 32,
+      "workgroup_threads": 128,
+      "production_eligible": false,
+      "selection_note": "Explicit variant 0 comparison/reference only.",
+      "symbol": "_Z15fa2_bwd_dkdv_v3ILi128ELb1ELb0ELi128ELi32EEvPK6__halfS2_S2_S2_PKfS4_PS0_S5_iifii10Bwd3StrideS6_S6_S6_S6_S6_",
+      "tu": "sdpa_flash_bwd.hip",
+      "compiler_log": "build/logs/sdpa_flash_bwd.log",
+      "compiler_log_first_record_line": 252,
+      "compiler_estimated_occupancy_waves_per_simd": 5,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 167,
+          "sgpr": 72,
+          "lds_bytes_per_workgroup": 21632,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1031": {
+          "vgpr": 167,
+          "sgpr": 72,
+          "lds_bytes_per_workgroup": 21632,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1032": {
+          "vgpr": 167,
+          "sgpr": 72,
+          "lds_bytes_per_workgroup": 21632,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        }
+      }
+    },
+    {
+      "family": "backward_dkdv",
+      "label": "DKDV v3 D128",
+      "causal": true,
+      "split": true,
+      "key_tile": 64,
+      "workgroup_threads": 128,
+      "production_eligible": true,
+      "selection_note": "Default variant 1 (all D128 layouts/GQA).",
+      "symbol": "_Z15fa2_bwd_dkdv_v3ILi128ELb1ELb1ELi128ELi64EEvPK6__halfS2_S2_S2_PKfS4_PS0_S5_iifii10Bwd3StrideS6_S6_S6_S6_S6_",
+      "tu": "sdpa_flash_bwd.hip",
+      "compiler_log": "build/logs/sdpa_flash_bwd.log",
+      "compiler_log_first_record_line": 263,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 246,
+          "sgpr": 74,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1031": {
+          "vgpr": 246,
+          "sgpr": 74,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1032": {
+          "vgpr": 246,
+          "sgpr": 74,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        }
+      }
+    },
+    {
+      "family": "backward_dq",
+      "label": "DQ v3 D128 prefetch",
+      "causal": true,
+      "workgroup_threads": 128,
+      "production_eligible": true,
+      "selection_note": "Used for both backward variants 0 and 1.",
+      "symbol": "_Z13fa2_bwd_dq_v3ILi128ELb1ELi128ELi1ELb1EEvPK6__halfS2_S2_S2_PKfS4_PS0_iifii10Bwd3StrideS6_S6_S6_S6_",
+      "tu": "sdpa_flash_bwd.hip",
+      "compiler_log": "build/logs/sdpa_flash_bwd.log",
+      "compiler_log_first_record_line": 272,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 246,
+          "sgpr": 76,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1031": {
+          "vgpr": 246,
+          "sgpr": 76,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1032": {
+          "vgpr": 246,
+          "sgpr": 76,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        }
+      }
+    },
+    {
+      "family": "backward_dkdv",
+      "label": "DKDV v3 D128",
+      "causal": false,
+      "split": false,
+      "key_tile": 32,
+      "workgroup_threads": 128,
+      "production_eligible": false,
+      "selection_note": "Explicit variant 0 comparison/reference only.",
+      "symbol": "_Z15fa2_bwd_dkdv_v3ILi128ELb0ELb0ELi128ELi32EEvPK6__halfS2_S2_S2_PKfS4_PS0_S5_iifii10Bwd3StrideS6_S6_S6_S6_S6_",
+      "tu": "sdpa_flash_bwd.hip",
+      "compiler_log": "build/logs/sdpa_flash_bwd.log",
+      "compiler_log_first_record_line": 283,
+      "compiler_estimated_occupancy_waves_per_simd": 6,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 158,
+          "sgpr": 71,
+          "lds_bytes_per_workgroup": 21632,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1031": {
+          "vgpr": 158,
+          "sgpr": 71,
+          "lds_bytes_per_workgroup": 21632,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1032": {
+          "vgpr": 158,
+          "sgpr": 71,
+          "lds_bytes_per_workgroup": 21632,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        }
+      }
+    },
+    {
+      "family": "backward_dkdv",
+      "label": "DKDV v3 D128",
+      "causal": false,
+      "split": true,
+      "key_tile": 64,
+      "workgroup_threads": 128,
+      "production_eligible": true,
+      "selection_note": "Default variant 1 (all D128 layouts/GQA).",
+      "symbol": "_Z15fa2_bwd_dkdv_v3ILi128ELb0ELb1ELi128ELi64EEvPK6__halfS2_S2_S2_PKfS4_PS0_S5_iifii10Bwd3StrideS6_S6_S6_S6_S6_",
+      "tu": "sdpa_flash_bwd.hip",
+      "compiler_log": "build/logs/sdpa_flash_bwd.log",
+      "compiler_log_first_record_line": 294,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 240,
+          "sgpr": 71,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1031": {
+          "vgpr": 240,
+          "sgpr": 71,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1032": {
+          "vgpr": 240,
+          "sgpr": 71,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        }
+      }
+    },
+    {
+      "family": "backward_dq",
+      "label": "DQ v3 D128 prefetch",
+      "causal": false,
+      "workgroup_threads": 128,
+      "production_eligible": true,
+      "selection_note": "Used for both backward variants 0 and 1.",
+      "symbol": "_Z13fa2_bwd_dq_v3ILi128ELb0ELi128ELi1ELb1EEvPK6__halfS2_S2_S2_PKfS4_PS0_iifii10Bwd3StrideS6_S6_S6_S6_",
+      "tu": "sdpa_flash_bwd.hip",
+      "compiler_log": "build/logs/sdpa_flash_bwd.log",
+      "compiler_log_first_record_line": 303,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 246,
+          "sgpr": 76,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1031": {
+          "vgpr": 246,
+          "sgpr": 76,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        },
+        "gfx1032": {
+          "vgpr": 246,
+          "sgpr": 76,
+          "lds_bytes_per_workgroup": 26112,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 128
+        }
+      }
+    },
+    {
+      "family": "sparse_preparation",
+      "label": "Sparse K mean",
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "symbol": "_ZN12_GLOBAL__N_114rdna2_bs_kmeanILi128EEEvPK6__halfPfi",
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "compiler_log": "build/logs/sdpa_block_sparse_sage_v3.log",
+      "compiler_log_first_record_line": 1,
+      "compiler_estimated_occupancy_waves_per_simd": 16,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 12,
+          "sgpr": 12,
+          "lds_bytes_per_workgroup": 1024,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 12,
+          "sgpr": 12,
+          "lds_bytes_per_workgroup": 1024,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 12,
+          "sgpr": 12,
+          "lds_bytes_per_workgroup": 1024,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "sparse_preparation",
+      "label": "Sparse Q quant",
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "symbol": "_ZN12_GLOBAL__N_114rdna2_bs_quantILi128ELb0EEEvPK6__halfPKfPaPfiif",
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "compiler_log": "build/logs/sdpa_block_sparse_sage_v3.log",
+      "compiler_log_first_record_line": 12,
+      "compiler_estimated_occupancy_waves_per_simd": 16,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 47,
+          "sgpr": 22,
+          "lds_bytes_per_workgroup": 64,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 47,
+          "sgpr": 22,
+          "lds_bytes_per_workgroup": 64,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 47,
+          "sgpr": 22,
+          "lds_bytes_per_workgroup": 64,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "sparse_preparation",
+      "label": "Sparse K quant",
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "symbol": "_ZN12_GLOBAL__N_114rdna2_bs_quantILi128ELb1EEEvPK6__halfPKfPaPfiif",
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "compiler_log": "build/logs/sdpa_block_sparse_sage_v3.log",
+      "compiler_log_first_record_line": 23,
+      "compiler_estimated_occupancy_waves_per_simd": 16,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 47,
+          "sgpr": 22,
+          "lds_bytes_per_workgroup": 64,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 47,
+          "sgpr": 22,
+          "lds_bytes_per_workgroup": 64,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 47,
+          "sgpr": 22,
+          "lds_bytes_per_workgroup": 64,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    },
+    {
+      "family": "sparse_attention",
+      "label": "Sparse Sage v3 D128 SGPR LUT",
+      "workgroup_threads": 256,
+      "production_eligible": true,
+      "selection_note": "Opt-in public path; quality gate can return exact dense.",
+      "symbol": "_ZN12_GLOBAL__N_133rdna2_block_sparse_sage_v3_kernelILi128ELb1ELb0ELi128EEEvPK6__halfS3_S3_PKaS5_PKfS7_PS1_PfiifPKiSB_ii",
+      "tu": "sdpa_block_sparse_sage_v3.hip",
+      "compiler_log": "build/logs/sdpa_block_sparse_sage_v3.log",
+      "compiler_log_first_record_line": 32,
+      "compiler_estimated_occupancy_waves_per_simd": 4,
+      "measured_occupancy": null,
+      "resources_by_arch": {
+        "gfx1030": {
+          "vgpr": 209,
+          "sgpr": 68,
+          "lds_bytes_per_workgroup": 32768,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1031": {
+          "vgpr": 209,
+          "sgpr": 68,
+          "lds_bytes_per_workgroup": 32768,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        },
+        "gfx1032": {
+          "vgpr": 209,
+          "sgpr": 68,
+          "lds_bytes_per_workgroup": 32768,
+          "scratch_bytes_per_lane": 0,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "wavefront_size": 32,
+          "max_flat_workgroup_size": 256
+        }
+      }
+    }
+  ]
+}

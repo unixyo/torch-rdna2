@@ -1,0 +1,27 @@
+{
+  "shape_q": [
+    1,
+    56,
+    16200,
+    128
+  ],
+  "shape_k": [
+    1,
+    56,
+    16200,
+    128
+  ],
+  "forward_ordinal": -1,
+  "layer_index": null,
+  "lineage": {
+    "verified": false,
+    "reason": "Q/K/V token lineage missing",
+    "known_qkv": [
+      null,
+      null,
+      null
+    ]
+  },
+  "events": [],
+  "unsupported": {}
+}

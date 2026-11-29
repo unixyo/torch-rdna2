@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded public runtime operator contract; no implementation source read or copied; not proof of actual H3 token provenance",
+  "device": "cuda",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "comfy_kitchen_version": "0.2.35",
+  "public_operator_schema": "comfy_kitchen::rms_rope_split_half_(Tensor(a0!) q, Tensor(a1!) k, Tensor freqs_cis, Tensor q_scale, Tensor? k_scale=None, float epsilon=9.9999999999999995e-07, SymInt rot_dim=0) -> ()",
+  "public_wrapper_signature": "(q: torch.Tensor, k: torch.Tensor, freqs_cis: torch.Tensor, q_scale: torch.Tensor, k_scale: torch.Tensor | None = None, epsilon: float = 1e-06, rot_dim: int = 0) -> tuple[torch.Tensor, torch.Tensor]",
+  "oracle": "Independent FP64 headwise RMS over 128 features, per-feature scale, explicit 2x2 split-half rotation on prefix96; tail32 only normalized/scaled",
+  "epsilon": 1e-05,
+  "rot_dim": 96,
+  "native_call_count": 2,
+  "qkv_views": {
+    "q": {
+      "shape": [
+        1,
+        17,
+        56,
+        128
+      ],
+      "stride_elements": [
+        365568,
+        21504,
+        128,
+        1
+      ],
+      "storage_offset_elements": 0,
+      "storage_bytes": 1462272,
+      "element_size_bytes": 4,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "contiguous": false
+    },
+    "k": {
+      "shape": [
+        1,
+        17,
+        56,
+        128
+      ],
+      "stride_elements": [
+        365568,
+        21504,
+        128,
+        1
+      ],
+      "storage_offset_elements": 7168,
+      "storage_bytes": 1462272,
+      "element_size_bytes": 4,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "contiguous": false
+    },
+    "v": {
+      "shape": [
+        17,
+        56,
+        128
+      ],
+      "stride_elements": [
+        21504,
+        128,
+        1
+      ],
+      "storage_offset_elements": 14336,
+      "storage_bytes": 1462272,
+      "element_size_bytes": 4,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "contiguous": false
+    }
+  },
+  "disjointness": {
+    "q_k_intersection": 0,
+    "q_v_intersection": 0,
+    "k_v_intersection": 0,
+    "address_counts": [
+      121856,
+      121856,
+      121856
+    ],
+    "union_covers_complete_storage": true,
+    "shared_storage": true
+  },
+  "numeric_vs_fp64_oracle": {
+    "q": {
+      "finite": true,
+      "nrmse": 5.867067762852361e-08,
+      "max_abs": 6.42183649812722e-07
+    },
+    "k": {
+      "finite": true,
+      "nrmse": 5.8413173779222964e-08,
+      "max_abs": 7.1571070048293e-07
+    }
+  },
+  "unrotated_tail_numeric": {
+    "q": {
+      "finite": true,
+      "nrmse": 5.162167266254918e-08,
+      "max_abs": 4.5862984388023165e-07
+    },
+    "k": {
+      "finite": true,
+      "nrmse": 5.12545410358035e-08,
+      "max_abs": 4.1185515753383584e-07
+    }
+  },
+  "token_permutation_covariance": {
+    "joint_permutation": [
+      13,
+      1,
+      2,
+      16,
+      8,
+      0,
+      7,
+      3,
+      5,
+      11,
+      9,
+      12,
+      4,
+      6,
+      14,
+      15,
+      10
+    ],
+    "q_bitwise": true,
+    "k_bitwise": true,
+    "q_error": {
+      "finite": true,
+      "nrmse": 0.0,
+      "max_abs": 0.0
+    },
+    "k_error": {
+      "finite": true,
+      "nrmse": 0.0,
+      "max_abs": 0.0
+    }
+  },
+  "assertions": {
+    "return_is_none": true,
+    "q_and_k_mutated": true,
+    "v_bitwise_unchanged": true,
+    "permuted_v_bitwise_unchanged": true,
+    "frequencies_and_scales_unchanged": true,
+    "view_metadata_unchanged": true,
+    "q_k_noncontiguous": true,
+    "qkv_shared_and_disjoint": true,
+    "fp64_oracle_pass": true,
+    "token_permutation_bitwise": true,
+    "cpu_has_no_cuda_initialization": true
+  },
+  "sha256": {
+    "input_fused_qkv": "a52d8ef4842b55196d92b045e5c00892b2d6617a4bdb0d17d5b78d1e67e10b2c",
+    "output_q": "e058680dfb59e41521957a3e6d7cf2d025bf6b4773819d93b12f94de2dfb7798",
+    "output_k": "0b017db7693da88c2210db466dc7a3a3a7b2da33979442d44fc6bfd78943ef67",
+    "v_before_after": "7c1430428e5624c230d7939b35e4eb6112c3b597defc4c5564d3cae9e3274f85"
+  },
+  "cuda_initialized_before": true,
+  "cuda_initialized_after": true,
+  "passed": true
+}

@@ -13,7 +13,8 @@ from torch.nn.attention import SDPBackend
 from ._loader import load_extension
 from .runtime import is_rdna2_device
 
-ApproxMode = Literal["none", "sage_v3", "sage2_v4"]
+ApproxMode = Literal["none", "sage_v3", "sage_v3_legacy", "sage_v35", "sage2_v4"]
+_SAGE_MODES = ("sage_v3", "sage_v3_legacy", "sage_v35", "sage2_v4")
 
 _HOOK_LOCK = threading.RLock()
 _ATEN_CUDA_LIB: Any = None
@@ -163,11 +164,14 @@ def flash_attention(
     scale: float | None = None,
     prefer_v2: bool = False,
     attn_mask: torch.Tensor | None = None,
+    window_size: tuple[int, int] | None = None,
 ) -> torch.Tensor:
     """RDNA2 Wave32 FlashAttention-2 (Fwd + deterministic 0-atomic Bwd).
 
     Input layout: [B, H, S, D] (contiguous BHSD or zero-copy strided BSHD views).
-    Supports D in {64, 128}, GQA (Hq % Hk == 0), causal, and FP16/BF16/FP32 I/O.
+    Supports D64/128 forward/backward and D256 inference, GQA, causal and
+    FP16/BF16/FP32 I/O. window_size=(left,right) uses local upper-left alignment;
+    -1 is unlimited. Packed sequences use flash_attention_varlen.
 
     Precision contract:
     - FP16 inputs run on the Exact Track (FP16 `v_dot2c_f32_f16` with FP32 online
@@ -184,9 +188,19 @@ def flash_attention(
     B, Hq, NQ, D = q.shape
     Hk, NK = k.shape[1], k.shape[2]
     sc = _check_scale(scale, D)
+    if window_size is not None:
+        if attn_mask is not None:
+            raise ValueError("window_size and explicit attn_mask cannot be combined")
+        from .varlen import sliding_window_attention
+        return sliding_window_attention(q, k, v, window_size=window_size, is_causal=is_causal, scale=sc)
     if B == 0 or Hq == 0 or NQ == 0 or NK == 0:
         return torch.empty_like(q)
     need_grad = q.requires_grad or k.requires_grad or v.requires_grad
+    if D == 256 and (need_grad or attn_mask is not None):
+        from torch.nn.attention import sdpa_kernel
+        with sdpa_kernel(SDPBackend.MATH):
+            return torch.nn.functional.scaled_dot_product_attention(
+                q, k, v, attn_mask=attn_mask, is_causal=is_causal, scale=sc, enable_gqa=Hq != Hk)
 
     if attn_mask is not None:
         if is_causal:
@@ -291,7 +305,7 @@ def sage_attention(
     is_causal: bool = False,
     scale: float | None = None,
     smooth_k: bool = True,
-    mode: Literal["sage_v3", "sage2_v4"] = "sage_v3",
+    mode: Literal["sage_v3", "sage_v3_legacy", "sage_v35", "sage2_v4"] = "sage_v3",
 ) -> torch.Tensor:
     """Explicit opt-in approximate INT8-QK SageAttention (inference-only).
 
@@ -302,7 +316,11 @@ def sage_attention(
         raise RuntimeError("sage_attention is strictly inference-only (wrap in torch.no_grad())")
     if q.ndim != 4 or k.ndim != 4 or v.ndim != 4:
         raise ValueError("sage_attention expects 4D [B, H, S, D] tensors")
+    if mode not in _SAGE_MODES:
+        raise ValueError(f"Unsupported Sage mode: {mode!r}")
     B, H, NQ, D = q.shape
+    if mode == "sage_v35" and D != 128:
+        raise ValueError(f"{mode} requires head dimension 128")
     if k.shape[1] != H or v.shape[1] != H:
         raise ValueError("sage_attention currently requires Hq == Hk")
     NK = k.shape[2]
@@ -310,7 +328,7 @@ def sage_attention(
     BH = B * H
 
     # Long D=64 non-causal Idol Sage #1 overall (26.56 TF/s)
-    if D == 64 and not is_causal and mode == "sage_v3" and NK >= 512 and NQ >= 512:
+    if D == 64 and not is_causal and mode in ("sage_v3", "sage_v3_legacy") and NK >= 512 and NQ >= 512:
         n_qblk64 = (NQ + 63) // 64
         n_kblk64 = (NK + 63) // 64
         q_use = q if _is_aligned_4d(q) else q.contiguous()
@@ -329,10 +347,11 @@ def sage_attention(
         if rc == 0:
             return out
 
-    # General Sage v3 (INT8-QK, mandatory smooth_k) / experimental Sage2 v4 (INT8-PV)
-    q_use = q if _is_aligned_4d(q) else q.contiguous()
-    k_hnd = k.contiguous().to(torch.float16)
-    v_hnd = v.contiguous().to(torch.float16)
+    # D128 uses measured v3.5; explicit legacy mode retains BN64 arithmetic.
+    q_use = _ensure_aligned_4d(q)
+    # contiguous FP16 offset views may retain a misaligned data pointer.
+    k_hnd = _ensure_aligned_4d(k.contiguous().to(torch.float16))
+    v_hnd = _ensure_aligned_4d(v.contiguous().to(torch.float16))
     n_qblk = (NQ + 127) // 128
     n_kblk = (NK + 63) // 64
     qq = torch.empty((BH, NQ, D), device=q.device, dtype=torch.int8)
@@ -343,27 +362,33 @@ def sage_attention(
     out = torch.empty_like(q_use)
 
     if mode == "sage2_v4":
-        vpack = torch.empty((BH, (NK + 3) // 4, D), device=q.device, dtype=torch.int32)
-        vscale = torch.empty((BH, D), device=q.device, dtype=torch.float32)
+        # Each 64-token quant block writes a complete 16-word pack even at NK tails.
+        vpack = torch.empty((BH, n_kblk * 16, D), device=q.device, dtype=torch.int32)
+        vscale = torch.empty((BH, n_kblk, D), device=q.device, dtype=torch.float32)
         vsum = torch.empty((BH, n_kblk, D), device=q.device, dtype=torch.int32)
         vmean = torch.empty((BH, D), device=q.device, dtype=torch.float32)
-        rc = int(torch.ops.torch_rdna2.sdpa_sage2_v4(
+        op_name = "sdpa_sage2_v4"
+        op = getattr(torch.ops.torch_rdna2, op_name)
+        rc = int(op(
             q_use, k_hnd, v_hnd, qq, kq, qs, ks, kmean,
             vpack, vscale, vsum, vmean, out,
             bool(is_causal), bool(smooth_k), sc,
         ))
         if rc != 0:
-            raise RuntimeError(f"torch_rdna2.sdpa_sage2_v4 failed with rc={rc}")
+            raise RuntimeError(f"torch_rdna2.{op_name} failed with rc={rc}")
         return out
 
     # Sage v3 always centers K internally (smooth_k=True)
     if not smooth_k:
         raise ValueError("sage_v3 enforces smooth_k=True by design to avoid DC-bias SNR collapse.")
-    rc = int(torch.ops.torch_rdna2.sdpa_sage_v3(
+    use_v35 = D == 128 and mode in ("sage_v3", "sage_v35")
+    op_name = "sdpa_sage_v35" if use_v35 else "sdpa_sage_v3"
+    op = getattr(torch.ops.torch_rdna2, op_name)
+    rc = int(op(
         q_use, k_hnd, v_hnd, qq, kq, qs, ks, kmean, out, bool(is_causal), sc
     ))
     if rc != 0:
-        raise RuntimeError(f"torch_rdna2.sdpa_sage_v3 failed with rc={rc}")
+        raise RuntimeError(f"torch_rdna2.{op_name} failed with rc={rc}")
     return out
 
 
@@ -402,7 +427,9 @@ def _can_use_overrideable(
     Bv, Hv, Nv, Dv = value.shape
     if B != Bk or B != Bv or Hk != Hv or NK != Nv or D != Dk or D != Dv:
         return False
-    if D not in (64, 128) or B <= 0 or B > 65535 or Hq <= 0 or Hq > 65535:
+    if D not in (64, 128, 256) or B <= 0 or B > 65535 or Hq <= 0 or Hq > 65535:
+        return False
+    if D == 256 and (attn_mask is not None or any(x.requires_grad for x in (query, key, value))):
         return False
     if Hk <= 0 or (Hq % Hk) != 0:
         return False
@@ -505,7 +532,7 @@ def _impl_overrideable_fwd(
             raise RuntimeError("Masked overrideable backward is unsupported; use F.scaled_dot_product_attention for the MATH fallback")
         out = _masked_forward(query,key,value,attn_bias,is_causal,sc)
         lse = torch.empty((B,Hq,NQ),device=query.device,dtype=torch.float32)
-    elif (not need_grad) and approx in ("sage_v3", "sage2_v4") and Hq == Hk:
+    elif (not need_grad) and approx in _SAGE_MODES and D in (64, 128) and Hq == Hk and (D == 128 or approx != "sage_v35"):
         out = sage_attention(query, key, value, is_causal=is_causal, scale=sc, smooth_k=True, mode=approx)
         lse = torch.empty((B, Hq, NQ), device=query.device, dtype=torch.float32)
     elif (not need_grad) and D == 64 and not is_causal and Hq == Hk and (NK <= 64 or (NK >= 512 and NQ >= 512)):
@@ -566,7 +593,7 @@ def _impl_overrideable_bwd(
 def install_sdpa_override(*, approx: ApproxMode = "none", allow_bf16_fp32: bool = False) -> None:
     """Install reversible aten SDPA hooks routing through SDPBackend.OVERRIDEABLE."""
     global _ATEN_CUDA_LIB, _ATEN_CIA_LIB
-    if approx not in ("none", "sage_v3", "sage2_v4"):
+    if approx != "none" and approx not in _SAGE_MODES:
         raise ValueError(f"Unsupported sdpa_approx={approx!r}")
     load_extension()
     with _HOOK_LOCK:

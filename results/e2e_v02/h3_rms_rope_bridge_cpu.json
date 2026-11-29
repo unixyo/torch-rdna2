@@ -1,0 +1,158 @@
+{
+  "scope": "CPU synthetic geometry tests only; native RMS/RoPE math tested separately",
+  "metadata_and_values_unchanged": true,
+  "shared_qkv_disjoint_v_found": true,
+  "overlapping_qk_rejected": true,
+  "separate_storage_rejected": true,
+  "unsupported_rotation_rejected": true,
+  "missing_contract_rejected": true,
+  "cuda_initialized": false,
+  "runtime_geometry": {
+    "event": 8,
+    "kind": "validated_public_rms_rope_rows",
+    "forward_ordinal": 0,
+    "layer_index": 0,
+    "op": "comfy_kitchen.rms_rope_split_half_.default",
+    "q_shape": [
+      1,
+      72,
+      56,
+      128
+    ],
+    "k_shape": [
+      1,
+      72,
+      56,
+      128
+    ],
+    "freqs_shape": [
+      1,
+      72,
+      1,
+      48,
+      2,
+      2
+    ],
+    "q_stride": [
+      1548288,
+      21504,
+      128,
+      1
+    ],
+    "k_stride": [
+      1548288,
+      21504,
+      128,
+      1
+    ],
+    "q_storage_offset": 0,
+    "k_storage_offset": 7168,
+    "v_feature_interval": [
+      14336,
+      21504
+    ],
+    "row_stride": 21504,
+    "row_base": 0,
+    "qk_v_disjoint": true,
+    "rot_dim": 96,
+    "epsilon": 1e-05,
+    "report": "CPU geometry fixture only",
+    "report_sha256": "fixture",
+    "preserved_aliases": [
+      {
+        "shape": [
+          72,
+          21504
+        ],
+        "stride": [
+          21504,
+          1
+        ],
+        "storage_offset": 0,
+        "token_axis": 0
+      },
+      {
+        "shape": [
+          72,
+          7168
+        ],
+        "stride": [
+          21504,
+          1
+        ],
+        "storage_offset": 0,
+        "token_axis": 0
+      },
+      {
+        "shape": [
+          72,
+          7168
+        ],
+        "stride": [
+          21504,
+          1
+        ],
+        "storage_offset": 7168,
+        "token_axis": 0
+      },
+      {
+        "shape": [
+          72,
+          7168
+        ],
+        "stride": [
+          21504,
+          1
+        ],
+        "storage_offset": 14336,
+        "token_axis": 0
+      },
+      {
+        "shape": [
+          1,
+          72,
+          56,
+          128
+        ],
+        "stride": [
+          1548288,
+          21504,
+          128,
+          1
+        ],
+        "storage_offset": 0,
+        "token_axis": 1
+      },
+      {
+        "shape": [
+          1,
+          72,
+          56,
+          128
+        ],
+        "stride": [
+          1548288,
+          21504,
+          128,
+          1
+        ],
+        "storage_offset": 7168,
+        "token_axis": 1
+      },
+      {
+        "shape": [
+          72,
+          56,
+          128
+        ],
+        "stride": [
+          21504,
+          128,
+          1
+        ],
+        "storage_offset": 14336,
+        "token_axis": 0
+      }
+    ]
+  }
+}

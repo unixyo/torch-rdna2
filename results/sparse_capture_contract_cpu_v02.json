@@ -1,0 +1,33 @@
+{
+  "scope": "CPU-only sparse capture contract regression; separate from frozen 36-test GPU/ABI suites",
+  "job_id": "fe739e0b-d78d-46d5-867e-693608b2ff43",
+  "python": "external/DevSpace/qwen-image-21-rdna2-lab01/.venv/bin/python",
+  "gpu_visibility": {
+    "HIP_VISIBLE_DEVICES": "",
+    "CUDA_VISIBLE_DEVICES": "",
+    "ROCR_VISIBLE_DEVICES": ""
+  },
+  "tests": 10,
+  "passed": 10,
+  "elapsed_seconds": 0.026,
+  "exit_code": 0,
+  "cuda_initialized_after_invalid_capture_rejection": false,
+  "checks": [
+    "Actual custom scale and source schedule preserved",
+    "All five provenance verification flags required",
+    "True flags with empty runtime evidence rejected",
+    "Equal token count does not establish a grid factorization",
+    "Hidden pre-storage FP16 rounding rejected",
+    "Old capture rejected before any CUDA device query",
+    "Explicit scale and unmasked noncausal zero-dropout attention required",
+    "Captured warmup step retained rather than changed to an eligible step",
+    "Source values outside safe FP16 conversion range rejected",
+    "Token-order evidence must match the actual step/block and prefix"
+  ],
+  "files": {
+    "scripts/v02_sparse_capture_contract.py": "4ecf210a8021e648d7d7d7252720da4b5882a045e02da4cbe9a9eda66426634f",
+    "scripts/bench_sparse_sage_v02.py": "5ec7371b7bca0bcc8e8c6fae9472b092a8804210c1dc9d16c2e3601590d73d8b",
+    "scripts/test_sparse_capture_contract_v02.py": "83b68c7bab3e7d0fd0dd501968a44684d922f41e5398f5750327c201b2daacbc"
+  },
+  "limitation": "These tests check metadata consistency and fail-closed behavior. Actual runtime tensor lineage and sampler evidence must be established by the capture producer; no real H3 capture is accepted by this test."
+}

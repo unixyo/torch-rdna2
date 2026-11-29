@@ -1,0 +1,14 @@
+{
+  "scope": "CPU synthetic-value mathematical observer regression, not real H3 QKV evidence",
+  "copy_rows_exact": true,
+  "global_complement_preserved": true,
+  "rowwise_same_origin_replacement": true,
+  "unknown_overlap_rejected": true,
+  "physical_overlap_rejected": true,
+  "unobserved_alias_rejected": true,
+  "strided_view_rejected": true,
+  "addcmul_global_complement_preserved": true,
+  "addcmul_full_video_residual_exact": true,
+  "addcmul_unknown_lhs_rejected": true,
+  "cuda_initialized": false
+}

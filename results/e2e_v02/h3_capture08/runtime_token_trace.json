@@ -1,0 +1,91 @@
+{
+  "events": [],
+  "unsupported": {},
+  "root_inputs": [
+    {
+      "forward_ordinal": 0,
+      "signature": "(x, timestep, context, transformer_options={}, minimax_payload=None, denoise_mask=None, audio_denoise_mask=None, **kwargs)",
+      "input_components": [
+        {
+          "argument": ".x.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "argument": ".x.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "argument": ".context",
+          "shape": [
+            1,
+            586,
+            5376
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "argument": ".minimax_payload.keyframes.0.latent",
+          "shape": [
+            1,
+            24,
+            1,
+            40,
+            40
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "argument": ".minimax_payload.cond_video_latents.0",
+          "shape": [
+            1,
+            24,
+            1,
+            40,
+            40
+          ],
+          "dtype": "torch.float32"
+        }
+      ],
+      "argument_types": {
+        "x": {
+          "type": "builtins.list",
+          "nested_container_attributes": []
+        },
+        "timestep": {
+          "type": "torch.Tensor",
+          "nested_container_attributes": []
+        },
+        "context": {
+          "type": "torch.Tensor",
+          "nested_container_attributes": []
+        },
+        "transformer_options": {
+          "type": "builtins.dict",
+          "nested_container_attributes": []
+        },
+        "minimax_payload": {
+          "type": "builtins.dict",
+          "nested_container_attributes": []
+        },
+        "kwargs": {
+          "type": "builtins.dict",
+          "nested_container_attributes": []
+        }
+      },
+      "video_candidate_count": 1
+    }
+  ]
+}

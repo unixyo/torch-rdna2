@@ -1,0 +1,60 @@
+{
+  "scope": "CPU-only FakeTensor CUDA dispatcher; no GPU tensor allocation or kernel execution",
+  "job_id": "02b38151-e433-4a05-a5b0-481d10a1edf5",
+  "torch": "2.11.0+rocm10.0.0",
+  "cuda_initialized_before": false,
+  "cuda_initialized_after": false,
+  "hidden_devices": [
+    "HIP_VISIBLE_DEVICES",
+    "CUDA_VISIBLE_DEVICES",
+    "ROCR_VISIBLE_DEVICES"
+  ],
+  "input_shape": [
+    2,
+    192
+  ],
+  "autocast_off": {
+    "input": "float16",
+    "norm": "float16",
+    "normalized": "float16",
+    "scaled": "float16",
+    "gamma": "float32",
+    "output": "float32"
+  },
+  "autocast_on": {
+    "input": "float16",
+    "norm": "float32",
+    "normalized": "float32",
+    "scaled": "float32",
+    "gamma": "float32",
+    "output": "float32"
+  },
+  "observed_sources": {
+    "model": "external/gpt6pro-20261128/sep-lab-v1/src/msst-main/models/bs_roformer/bs_roformer.py",
+    "model_formula": "F.normalize(x, dim=-1) * (D ** 0.5) * gamma",
+    "functional": "external/gpt6pro-20261128/sep-lab-v1/.venv/lib/python3.12/site-packages/torch/nn/functional.py",
+    "functional_formula": "denom = input.norm(p, dim, keepdim=True).clamp_min(eps).expand_as(input); return input / denom",
+    "autocast_header": "external/gpt6pro-20261128/sep-lab-v1/.venv/lib/python3.12/site-packages/torch/include/ATen/autocast_mode.h",
+    "autocast_rule": "linalg_vector_norm FP32_SET_OPT_DTYPE; norm.ScalarOpt_dim FP32_APPEND_DTYPE"
+  },
+  "native_autocast_steps": [
+    "norm_fp32 = sqrt(sum_float32(x_half * x_half))",
+    "denom_fp32 = max(norm_fp32, 1e-12)",
+    "normalized_fp32 = float32(x_half) / denom_fp32",
+    "scaled_fp32 = normalized_fp32 * float32(sqrt(D))",
+    "output_fp32 = scaled_fp32 * gamma_fp32"
+  ],
+  "current_fused_steps": [
+    "ss = wave32 sum of FP32 products",
+    "reciprocal_fp32 = 1 / max(sqrt(ss), 1e-12)",
+    "gamma_prescaled_fp32 = gamma_fp32 * float32(sqrt(D))",
+    "output_half = half(float32(x_half) * reciprocal_fp32 * gamma_prescaled_fp32)"
+  ],
+  "conclusions": [
+    "Under CUDA autocast, native F.normalize does not have intermediate FP16 rounding checkpoints.",
+    "Current fused output is FP16 while native output is FP32.",
+    "Current prescaled gamma folds multiplication order; reciprocal multiply also differs from native per-element division.",
+    "Do not insert half rounding of norm/normalized/scaled values under autocast.",
+    "No waveform fidelity improvement is established by this CPU-only analysis."
+  ]
+}

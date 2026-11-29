@@ -1,0 +1,7 @@
+{
+  "scope": "CPU metadata-axis regression; values independently checked in h3_axis_contracts_cpu.json",
+  "case_count": 46,
+  "all_token_axes_correct": true,
+  "removing_sequence_axis_rejected": true,
+  "cuda_initialized": false
+}

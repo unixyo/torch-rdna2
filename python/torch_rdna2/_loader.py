@@ -46,6 +46,14 @@ def _register_fake_ops() -> None:
     if _FAKE_REGISTERED:
         return
     ops_ret_int = [
+        "q8_1_quant_v03",
+        "gguf_gemm_v03",
+        "sdpa_sage_v35",
+        "brick_prepare_v03",
+        "brick_attention_v03",
+        "sdpa_v03_fwd",
+        "fa2_v03_bwd",
+        "head_rmsnorm_rope_",
         "sdpa_v2_fwd",
         "sdpa_v2_masked_fwd",
         "fa2_bwd_strided",

@@ -1,0 +1,56 @@
+{
+  "source": "csrc/hip/sdpa_block_sparse_sage_v3.hip",
+  "source_sha256": "9800bec4599d0ea450db0cdd1a140c80fea93467e8161123fcd1523db1a5956d",
+  "compile_job": "e53da073-0138-463f-b2b6-aabd9e3db5a7",
+  "compile_exit": 0,
+  "arches": [
+    "gfx1030",
+    "gfx1031",
+    "gfx1032"
+  ],
+  "total_new_code_objects": 12,
+  "attention_resources": {
+    "vgpr": 209,
+    "sgpr": 68,
+    "lds_bytes": 32768,
+    "scratch_bytes_per_lane": 0,
+    "vgpr_spills": 0,
+    "sgpr_spills": 0,
+    "occupancy_waves_per_simd": 4
+  },
+  "warnings": 0,
+  "isa": {
+    "arch": "gfx1030",
+    "path": "build/sparse_probe/sparse_gfx1030.s",
+    "job": "35237d8c-a096-4a92-9dcd-389cbdfb199e",
+    "conclusion": "LUT count and index compile to scalar s_load_dword; loop counter and comparisons remain SGPR scalar instructions.",
+    "count_excerpt": [
+      "3703 | \ts_load_dword s2, s[2:3], 0x0",
+      "3704 | \ts_waitcnt lgkmcnt(0)",
+      "3705 | \ts_max_i32 s2, s2, 0",
+      "3706 | \ts_min_i32 s30, s4, s2",
+      "3707 | \ts_cmp_lt_i32 s30, 1",
+      "3708 | \ts_cbranch_scc1 .LBB3_248"
+    ],
+    "lut_excerpt": [
+      "3864 | .LBB3_70:                               ;   in Loop: Header=BB3_71 Depth=1",
+      "3865 | \ts_add_i32 s12, s12, 1",
+      "3866 | \ts_cmp_eq_u32 s12, s30",
+      "3867 | \ts_cbranch_scc1 .LBB3_249",
+      "3868 | .LBB3_71:                               ; =>This Loop Header: Depth=1",
+      "3875 | \ts_lshl_b64 s[0:1], s[12:13], 2",
+      "3876 | \ts_add_u32 s0, s33, s0",
+      "3877 | \ts_addc_u32 s1, s34, s1",
+      "3878 | \ts_load_dword s2, s[0:1], 0x0",
+      "3879 | \ts_waitcnt lgkmcnt(0)",
+      "3880 | \ts_cmp_ge_u32 s2, s31",
+      "3881 | \ts_cbranch_scc1 .LBB3_70",
+      "3882 | ; %bb.72:                               ;   in Loop: Header=BB3_71 Depth=1",
+      "3883 | \ts_lshl_b32 s11, s2, 6"
+    ]
+  },
+  "notes": [
+    "Standalone CPU compilation only; final frozen package resource gate must still pass.",
+    "pvthreshd=0 is required; no second uncalibrated PV-pruning approximation."
+  ]
+}

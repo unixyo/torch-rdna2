@@ -1,0 +1,114 @@
+{
+  "scope": "accelerated complete H3 generation smoke, no paired speed/quality claim",
+  "captured": true,
+  "video_generation_completed": true,
+  "layout_verified": false,
+  "lineage_trace_disabled": true,
+  "request_wall_s": 342.2690909340017,
+  "calls": 200,
+  "binaries_unchanged": true,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "49b6a7f83fcf68e16fab16603d409287550ac04bce85775405610dbdc053a12a",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158"
+  },
+  "dispatch": {
+    "fwd": 0,
+    "bwd": 0,
+    "fallback": 79
+  },
+  "decoder": {
+    "wall_s": 24.274300445991685,
+    "shape": [
+      124,
+      640,
+      640,
+      3
+    ],
+    "dtype": "torch.float32",
+    "finite": true,
+    "min": 0.0,
+    "max": 1.0,
+    "float_pixel_sha256": "62daedc625a539bb1ae8189d793fa8dfce0de6a3013c3d6d574b7d59107a23cb"
+  },
+  "explicit_dense_adapter": true,
+  "adapter_hits": {
+    "dit": 200,
+    "decoder": 756
+  },
+  "adapter_shape_samples": [
+    {
+      "group": "dit",
+      "q": [
+        1,
+        56,
+        16200,
+        128
+      ],
+      "k": [
+        1,
+        56,
+        16200,
+        128
+      ],
+      "dtype": "torch.float32",
+      "mask": null,
+      "caller_overrideable_enabled": false
+    },
+    {
+      "group": "decoder",
+      "q": [
+        3,
+        32,
+        1797,
+        64
+      ],
+      "k": [
+        3,
+        32,
+        1797,
+        64
+      ],
+      "dtype": "torch.float16",
+      "mask": null,
+      "caller_overrideable_enabled": false
+    }
+  ],
+  "attention_precision": "FP16 dot inputs/probabilities with FP32 accumulation; BF16/FP32 input support is an explicit opt-in",
+  "sampler_wall_s": 306.1823073639971,
+  "output_files": [
+    {
+      "path": "results/e2e_v02/h3_complete05/images/latents/h3_rdna2_v02_native_00001_.latent",
+      "size_bytes": 5686816,
+      "sha256": "f4be022c2942e3571633438618b60d59ffd0ee931caea66d05f4641fc4b03e42",
+      "tensors": {
+        "latent_format_version_0": {
+          "shape": [
+            0
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "latent_tensor": {
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "54c801ee3f8006f0b03fd2eb529bda6c7b92ab2c09b849eabe7f3124c5a9ba48"
+        }
+      }
+    },
+    {
+      "path": "results/e2e_v02/h3_complete05/images/video/h3_rdna2_v02_124f_00001_.mp4",
+      "size_bytes": 814664,
+      "sha256": "c65cc00d3789ae5c7f72e9f853929a885926147f6760904c4c95170116f9e2dd"
+    }
+  ],
+  "video_is_dense_attention": true,
+  "sparse_acceptance_proven": false
+}

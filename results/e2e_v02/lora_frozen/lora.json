@@ -1,0 +1,103 @@
+{
+  "scope": "full 12-layer transformer + rank16 LoRA training step",
+  "shape": [
+    1,
+    2048,
+    1024,
+    16,
+    64
+  ],
+  "same_initial_weights": true,
+  "comparison": {
+    "a_median_ms": 72.63042831420898,
+    "b_median_ms": 310.35595703125,
+    "b_over_a": 4.273084494127013,
+    "raw": [
+      {
+        "block": 0,
+        "arm": "A",
+        "ms": 72.57184600830078
+      },
+      {
+        "block": 0,
+        "arm": "B",
+        "ms": 310.5222473144531
+      },
+      {
+        "block": 0,
+        "arm": "B",
+        "ms": 310.3456726074219
+      },
+      {
+        "block": 0,
+        "arm": "A",
+        "ms": 72.23765563964844
+      },
+      {
+        "block": 1,
+        "arm": "B",
+        "ms": 310.319091796875
+      },
+      {
+        "block": 1,
+        "arm": "A",
+        "ms": 72.68901062011719
+      },
+      {
+        "block": 1,
+        "arm": "A",
+        "ms": 73.34620666503906
+      },
+      {
+        "block": 1,
+        "arm": "B",
+        "ms": 310.3662414550781
+      }
+    ],
+    "rounds": 2,
+    "iterations": 2,
+    "warmup": 2
+  },
+  "incremental_peak_mib": {
+    "ours": 603.0556640625,
+    "math": 4565.6728515625
+  },
+  "finite_grads": {
+    "A": true,
+    "B": true
+  },
+  "gradient_error": {
+    "finite": true,
+    "rmse": 2.655425966226166e-05,
+    "nrmse": 0.026746327527753716,
+    "max_abs": 0.0003996994346380234,
+    "snr_db": 31.454716829060473,
+    "psnr_unit_db": 91.51731604575288,
+    "bit_equal": false
+  },
+  "updated_parameter_error": {
+    "finite": true,
+    "rmse": 1.389403363329713e-05,
+    "nrmse": 0.000981352793646695,
+    "max_abs": 0.0001999814558075741,
+    "snr_db": 60.163496737410554,
+    "psnr_unit_db": 97.14343308326858,
+    "bit_equal": false
+  },
+  "update_delta_error": {
+    "finite": true,
+    "rmse": 1.389403363329713e-05,
+    "nrmse": 0.19651657907344547,
+    "max_abs": 0.0001999814558075741,
+    "snr_db": 14.132016091889936,
+    "psnr_unit_db": 97.14343308326858,
+    "bit_equal": false
+  },
+  "deterministic_parameter_update": true,
+  "deterministic_gradients": true,
+  "dispatch": {
+    "fwd": 168,
+    "bwd": 154,
+    "fallback": 144
+  }
+}

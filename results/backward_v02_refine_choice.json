@@ -1,0 +1,11 @@
+{
+  "tuning_choice": 7,
+  "geomean_ratio_to_v01": {
+    "3": 0.8530373619045903,
+    "7": 0.800799947701641,
+    "11": 0.8466510282521957,
+    "19": 0.9576092452546082,
+    "27": 0.9495881541836996
+  },
+  "criterion": "All NC/causal D128 cases, same paired ABBA; final frozen confirmation required."
+}

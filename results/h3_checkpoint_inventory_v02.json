@@ -1,0 +1,254 @@
+[
+  {
+    "path": "external/DevSpace/minimax-h3-rdna2-lab01/staging/vdn_stage/vdn-minimax-h3-int8-convrot-comfyui/linear_branch/model_int8_convrot_comfyui.safetensors",
+    "file_bytes": 2304371056,
+    "header_bytes": 145848,
+    "metadata": {},
+    "tensor_count": 1100,
+    "prefixes": [
+      "transformer_blocks"
+    ],
+    "selected_tensors": {
+      "transformer_blocks.0.attn.linear_attention.beta_proj.weight_scale": {
+        "dtype": "F32",
+        "shape": [
+          56,
+          1
+        ],
+        "data_offsets": [
+          0,
+          224
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.output_gate.down.weight_scale": {
+        "dtype": "F32",
+        "shape": [
+          128,
+          1
+        ],
+        "data_offsets": [
+          224,
+          736
+        ]
+      },
+      "transformer_blocks.0.attn.to_out_linear.weight_scale": {
+        "dtype": "F32",
+        "shape": [
+          5376,
+          1
+        ],
+        "data_offsets": [
+          736,
+          22240
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.alpha.A_log": {
+        "dtype": "BF16",
+        "shape": [
+          56
+        ],
+        "data_offsets": [
+          1112000,
+          1112112
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.alpha.down.weight": {
+        "dtype": "BF16",
+        "shape": [
+          128,
+          5376
+        ],
+        "data_offsets": [
+          1112112,
+          2488368
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.alpha.dt_bias": {
+        "dtype": "BF16",
+        "shape": [
+          7168
+        ],
+        "data_offsets": [
+          2488368,
+          2502704
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.alpha.up.weight": {
+        "dtype": "BF16",
+        "shape": [
+          7168,
+          128
+        ],
+        "data_offsets": [
+          2502704,
+          4337712
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.norm.weight": {
+        "dtype": "BF16",
+        "shape": [
+          128
+        ],
+        "data_offsets": [
+          4337712,
+          4337968
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.output_gate.up.bias": {
+        "dtype": "BF16",
+        "shape": [
+          7168
+        ],
+        "data_offsets": [
+          4337968,
+          4352304
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.output_gate.up.weight": {
+        "dtype": "BF16",
+        "shape": [
+          7168,
+          128
+        ],
+        "data_offsets": [
+          4352304,
+          6187312
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.short_conv.k_sp.weight": {
+        "dtype": "BF16",
+        "shape": [
+          7168,
+          1,
+          5,
+          5
+        ],
+        "data_offsets": [
+          6187312,
+          6545712
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.short_conv.k_tm.weight": {
+        "dtype": "BF16",
+        "shape": [
+          7168,
+          1,
+          5
+        ],
+        "data_offsets": [
+          6545712,
+          6617392
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.short_conv.v_sp.weight": {
+        "dtype": "BF16",
+        "shape": [
+          7168,
+          1,
+          5,
+          5
+        ],
+        "data_offsets": [
+          6617392,
+          6975792
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.short_conv.v_tm.weight": {
+        "dtype": "BF16",
+        "shape": [
+          7168,
+          1,
+          5
+        ],
+        "data_offsets": [
+          6975792,
+          7047472
+        ]
+      },
+      "transformer_blocks.0.attn.softmax_gate.up.bias": {
+        "dtype": "BF16",
+        "shape": [
+          56
+        ],
+        "data_offsets": [
+          7047472,
+          7047584
+        ]
+      },
+      "transformer_blocks.0.attn.softmax_gate.up.weight": {
+        "dtype": "BF16",
+        "shape": [
+          56,
+          5376
+        ],
+        "data_offsets": [
+          7047584,
+          7649696
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.beta_proj.weight": {
+        "dtype": "I8",
+        "shape": [
+          56,
+          5376
+        ],
+        "data_offsets": [
+          327996800,
+          328297856
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.output_gate.down.weight": {
+        "dtype": "I8",
+        "shape": [
+          128,
+          5376
+        ],
+        "data_offsets": [
+          328297856,
+          328985984
+        ]
+      },
+      "transformer_blocks.0.attn.to_out_linear.weight": {
+        "dtype": "I8",
+        "shape": [
+          5376,
+          7168
+        ],
+        "data_offsets": [
+          328985984,
+          367521152
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.beta_proj.comfy_quant": {
+        "dtype": "U8",
+        "shape": [
+          72
+        ],
+        "data_offsets": [
+          2304214400,
+          2304214472
+        ]
+      },
+      "transformer_blocks.0.attn.linear_attention.output_gate.down.comfy_quant": {
+        "dtype": "U8",
+        "shape": [
+          72
+        ],
+        "data_offsets": [
+          2304214472,
+          2304214544
+        ]
+      },
+      "transformer_blocks.0.attn.to_out_linear.comfy_quant": {
+        "dtype": "U8",
+        "shape": [
+          72
+        ],
+        "data_offsets": [
+          2304214544,
+          2304214616
+        ]
+      }
+    }
+  }
+]

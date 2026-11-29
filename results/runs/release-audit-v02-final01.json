@@ -1,0 +1,72 @@
+{
+  "label": "release-audit-v02-final01",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/audit_release_v02.py",
+    "--run",
+    "dual-torch211-v02-final02",
+    "--run",
+    "dual-torch212-v02-final02",
+    "--run",
+    "prior-art-fwd-v02-frozen01",
+    "--run",
+    "bwd-frozen01",
+    "--run",
+    "sparse-abba-v02-frozen02",
+    "--run",
+    "e2e_anima_direct_full30_11modes03",
+    "--run",
+    "qwen-mask-fixed-v02-frozen02",
+    "--run",
+    "e2e_audio_full30_roformer02",
+    "--run",
+    "e2e_audio_full30_pope02",
+    "--run",
+    "e2e-lora-v02-frozen",
+    "--run",
+    "h3-real-fc2-v02-frozen02",
+    "--run",
+    "h3-layers-v02-frozen03",
+    "--run",
+    "h3-complete-v02-frozen05",
+    "--run",
+    "h3-rms-rope-bf16scale-v02",
+    "--run",
+    "h3-capture-v02-frozen24",
+    "--run",
+    "sparse-actual-h3-v02-frozen01"
+  ],
+  "time_start": 1795935075.2553048,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "49b6a7f83fcf68e16fab16603d409287550ac04bce85775405610dbdc053a12a",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 100.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 100.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "returncode": 0,
+  "post": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "time_end": 1795935075.640168
+}

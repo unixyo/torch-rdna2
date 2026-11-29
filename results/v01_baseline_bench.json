@@ -1,0 +1,168 @@
+{
+  "torch_version": "2.12.0+rocm10.2.0a20261011",
+  "hip_version": "7.17.26405",
+  "device": {
+    "device_index": 0,
+    "arch": "gfx1030",
+    "reported_multiprocessors": 40,
+    "physical_compute_units": 80,
+    "cooperative_compute_units": 80,
+    "cu_per_multiprocessor": 2,
+    "cu_count_verified": 1,
+    "is_rdna2": 1,
+    "is_flagship_80cu": 1,
+    "shared_mem_per_block": 65536,
+    "shared_mem_per_multiprocessor": 131072,
+    "total_global_bytes": 17163091968,
+    "hip_runtime_version": 71726405,
+    "tier": "flagship_80cu"
+  },
+  "attention_fwd": [
+    {
+      "case": "D128_4096_NC",
+      "ours_ms": 13.508,
+      "ours_tfs": 20.35,
+      "ours_dvram_mib": 32.0,
+      "math_ms": 56.204,
+      "speedup_vs_math": 4.18,
+      "twokiss_ms": 10.228,
+      "twokiss_tfs": 26.87,
+      "twokiss_dvram_mib": 32.0,
+      "ratio_ours_vs_2kiss": 0.757
+    },
+    {
+      "case": "D128_Qwen_BSHD",
+      "ours_ms": 7.325,
+      "ours_tfs": 19.99,
+      "ours_dvram_mib": 14.06,
+      "math_ms": 50.127,
+      "speedup_vs_math": 7.15,
+      "twokiss_ms": 5.761,
+      "twokiss_tfs": 25.41,
+      "twokiss_dvram_mib": 14.06,
+      "ratio_ours_vs_2kiss": 0.787
+    },
+    {
+      "case": "D128_4096_Causal",
+      "ours_ms": 7.309,
+      "ours_tfs": 18.8,
+      "ours_dvram_mib": 32.0,
+      "math_ms": 67.432,
+      "speedup_vs_math": 9.53,
+      "twokiss_ms": 5.733,
+      "twokiss_tfs": 23.97,
+      "twokiss_dvram_mib": 32.0,
+      "ratio_ours_vs_2kiss": 0.784
+    },
+    {
+      "case": "D128_4096_GQA4_Causal",
+      "ours_ms": 14.316,
+      "ours_tfs": 19.2,
+      "ours_dvram_mib": 64.0,
+      "math_ms": 134.47,
+      "speedup_vs_math": 9.52,
+      "twokiss_ms": 11.063,
+      "twokiss_tfs": 24.85,
+      "twokiss_dvram_mib": 64.0,
+      "ratio_ours_vs_2kiss": 0.773
+    },
+    {
+      "case": "D128_Anima_1024_Self_BSHD",
+      "ours_ms": 13.479,
+      "ours_tfs": 20.39,
+      "ours_dvram_mib": 32.0,
+      "math_ms": 62.987,
+      "speedup_vs_math": 4.67,
+      "twokiss_ms": 10.277,
+      "twokiss_tfs": 26.75,
+      "twokiss_dvram_mib": 32.0,
+      "ratio_ours_vs_2kiss": 0.762
+    },
+    {
+      "case": "D128_Anima_1024_Cross",
+      "ours_ms": 0.867,
+      "ours_tfs": 19.82,
+      "ours_dvram_mib": 32.0,
+      "math_ms": 5.605,
+      "speedup_vs_math": 6.87,
+      "twokiss_ms": 0.693,
+      "twokiss_tfs": 24.77,
+      "twokiss_dvram_mib": 32.0,
+      "ratio_ours_vs_2kiss": 0.8
+    },
+    {
+      "case": "D64_Idol_12294_NC",
+      "ours_ms": 21.649,
+      "ours_tfs": 21.45,
+      "ours_dvram_mib": 18.01,
+      "math_ms": "OOM/skip",
+      "speedup_vs_math": null,
+      "twokiss_ms": 21.968,
+      "twokiss_tfs": 21.14,
+      "twokiss_dvram_mib": 18.01,
+      "ratio_ours_vs_2kiss": 1.015
+    },
+    {
+      "case": "D64_Roformer_SingleTile_9208",
+      "ours_ms": 0.66,
+      "ours_tfs": 13.74,
+      "ours_dvram_mib": 70.0,
+      "math_ms": 10.144,
+      "speedup_vs_math": 15.5,
+      "twokiss_ms": 1.017,
+      "twokiss_tfs": 8.91,
+      "twokiss_dvram_mib": 70.0,
+      "ratio_ours_vs_2kiss": 1.542
+    },
+    {
+      "case": "PoPE_496x1x1151_128qk_64v",
+      "ours_ms": 13.237,
+      "ours_dvram_mib": 70.0
+    }
+  ],
+  "attention_fb_overrideable": [
+    {
+      "case": "FA2_FB_D64_4096_Causal",
+      "ours_ms": 18.637,
+      "math_ms": 116.07,
+      "speedup": 6.23,
+      "ours_peak_mib": 241.0,
+      "math_peak_mib": 8480.0
+    },
+    {
+      "case": "FA2_FB_D128_4096_Causal",
+      "ours_ms": 36.273,
+      "math_ms": 131.216,
+      "speedup": 3.62,
+      "ours_peak_mib": 417.0,
+      "math_peak_mib": 8704.0
+    }
+  ],
+  "h3_int8_linear": [
+    {
+      "case": "H3_to_out_BF16_4800x5376x7168",
+      "ours_e2e_ms": 5.548,
+      "bf16_linear_ms": 60.231,
+      "speedup_vs_bf16": 10.86,
+      "pure_gemm_ms": 5.434,
+      "pure_gemm_tops": 68.08
+    },
+    {
+      "case": "H3_mlp_fc2_BF16_4800x14336x5376",
+      "ours_e2e_ms": 11.499,
+      "bf16_linear_ms": 110.261,
+      "speedup_vs_bf16": 9.59,
+      "pure_gemm_ms": 10.813,
+      "pure_gemm_tops": 68.42
+    }
+  ],
+  "lora_train_12l": {
+    "ours_step_ms": 74.67,
+    "math_step_ms": 309.53,
+    "speedup": 4.15,
+    "ours_peak_mib": 912.6,
+    "math_peak_mib": 4699.2,
+    "vram_saved_mib": 3786.6,
+    "finite_grads": true
+  }
+}

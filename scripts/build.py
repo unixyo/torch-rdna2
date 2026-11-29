@@ -49,6 +49,11 @@ HIP_TUS = [
     "sdpa_flash_v02_d128.hip",
     "sdpa_block_sparse_sage_v3.hip",
     "convrot_k16k.hip",
+    "gguf_w4a8_gemm.hip",
+    "sage_v35.hip",
+    "sparge_brick_v03.hip",
+    "sdpa_sequence_v03.hip",
+    "head_norm_rope.hip",
     "diffusion/rdna2_diffusion.hip",
     "diffusion/rdna2_attention_v3.hip",
     "diffusion/rdna2_attention_v4.hip",
@@ -56,6 +61,7 @@ HIP_TUS = [
     "seplab/rdna2_seplab.hip",
     "applio/rdna2_applio_full.hip",
 ]
+HOST_ONLY_TUS = {"runtime_info.hip"}
 
 
 def detect_bitcode_flags() -> list[str]:
@@ -78,21 +84,12 @@ def detect_bitcode_flags() -> list[str]:
 
 def parse_resource_log(log_text: str) -> dict:
     kernels = re.findall(r"Function Name:\s*(.+)", log_text)
-    vgpr_spills = [
-        int(m.group(1))
-        for m in re.finditer(r"VGPRs Spill:\s*(\d+)", log_text)
-        if int(m.group(1)) > 0
-    ]
-    sgpr_spills = [
-        int(m.group(1))
-        for m in re.finditer(r"SGPRs Spill:\s*(\d+)", log_text)
-        if int(m.group(1)) > 0
-    ]
-    scratch_gt0 = [
-        int(m.group(1))
-        for m in re.finditer(r"ScratchSize \[bytes/lane\]:\s*(\d+)", log_text)
-        if int(m.group(1)) > 0
-    ]
+    vgpr_all = [int(m.group(1)) for m in re.finditer(r"VGPRs Spill:\s*(\d+)", log_text)]
+    sgpr_all = [int(m.group(1)) for m in re.finditer(r"SGPRs Spill:\s*(\d+)", log_text)]
+    scratch_all = [int(m.group(1)) for m in re.finditer(r"ScratchSize \[bytes/lane\]:\s*(\d+)", log_text)]
+    vgpr_spills = [v for v in vgpr_all if v > 0]
+    sgpr_spills = [v for v in sgpr_all if v > 0]
+    scratch_gt0 = [v for v in scratch_all if v > 0]
     max_vgpr = max(
         [int(m.group(1)) for m in re.finditer(r"VGPRs:\s*(\d+)", log_text)] or [0]
     )
@@ -109,6 +106,9 @@ def parse_resource_log(log_text: str) -> dict:
     ]
     return {
         "kernel_code_objects": len(kernels),
+        "vgpr_spill_records": len(vgpr_all),
+        "sgpr_spill_records": len(sgpr_all),
+        "scratch_records": len(scratch_all),
         "vgpr_spill_count": len(vgpr_spills),
         "sgpr_spill_count": len(sgpr_spills),
         "scratch_gt0_count": len(scratch_gt0),
@@ -118,6 +118,22 @@ def parse_resource_log(log_text: str) -> dict:
         "max_sgpr": max_sgpr,
         "max_lds": max_lds,
     }
+
+
+def _resource_diagnostics_complete(tu_rel: str, stats: dict) -> bool:
+    co = stats["kernel_code_objects"]
+    if tu_rel in HOST_ONLY_TUS:
+        return (
+            stats["vgpr_spill_records"] == co
+            and stats["sgpr_spill_records"] == co
+            and stats["scratch_records"] == co
+        )
+    return (
+        co > 0
+        and stats["vgpr_spill_records"] == co
+        and stats["sgpr_spill_records"] == co
+        and stats["scratch_records"] == co
+    )
 
 
 def _newest_mtime(src: Path) -> float:
@@ -164,7 +180,13 @@ def compile_hip_tu(tu_rel: str, arches: list[str], bitcode_flags: list[str], obj
         if key_path.read_text(encoding="utf-8").strip() == cache_key and obj.stat().st_mtime >= _newest_mtime(src):
             cached_log = log_path.read_text(encoding="utf-8", errors="ignore")
             stats = parse_resource_log(cached_log)
-            if stats["warning_count"] == 0 and stats["vgpr_spill_count"] == 0 and stats["sgpr_spill_count"] == 0 and stats["scratch_gt0_count"] == 0:
+            if (
+                _resource_diagnostics_complete(tu_rel, stats)
+                and stats["warning_count"] == 0
+                and stats["vgpr_spill_count"] == 0
+                and stats["sgpr_spill_count"] == 0
+                and stats["scratch_gt0_count"] == 0
+            ):
                 stats.update({
                     "tu": tu_rel,
                     "obj": str(obj.relative_to(ROOT)),
@@ -231,9 +253,10 @@ def build_hip_library(arches: list[str], jobs: int, rebuild: bool = False) -> di
     log_dir.mkdir(parents=True, exist_ok=True)
     LIB_DIR.mkdir(parents=True, exist_ok=True)
 
-    present_tus = [tu for tu in HIP_TUS if (HIP_DIR / tu).exists()]
-    if not present_tus:
-        raise RuntimeError(f"No HIP TUs found under {HIP_DIR}")
+    missing_tus = [tu for tu in HIP_TUS if not (HIP_DIR / tu).exists()]
+    if missing_tus:
+        raise RuntimeError(f"Missing required HIP TUs under {HIP_DIR}: {missing_tus}")
+    present_tus = list(HIP_TUS)
 
     bitcode_flags = detect_bitcode_flags()
     print(f"[build] Compiling {len(present_tus)} HIP TUs for {arches} (jobs={jobs}, rebuild={rebuild}, bitcode={bitcode_flags})")
@@ -256,6 +279,12 @@ def build_hip_library(arches: list[str], jobs: int, rebuild: bool = False) -> di
     for st in results:
         if st["returncode"] != 0:
             failures.append(f"{st['tu']}: compile rc={st['returncode']} (see {st['log']})")
+        if not _resource_diagnostics_complete(st["tu"], st):
+            failures.append(
+                f"{st['tu']}: incomplete resource diagnostics "
+                f"(co={st['kernel_code_objects']} vrec={st['vgpr_spill_records']} "
+                f"srec={st['sgpr_spill_records']} screc={st['scratch_records']})"
+            )
         if st["vgpr_spill_count"] > 0 or st["sgpr_spill_count"] > 0 or st["scratch_gt0_count"] > 0:
             failures.append(
                 f"{st['tu']}: spill/scratch gate failed "
@@ -282,6 +311,12 @@ def build_hip_library(arches: list[str], jobs: int, rebuild: bool = False) -> di
     proc = subprocess.run(link_cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"Link failed (rc={proc.returncode}):\n{proc.stdout}")
+    link_warnings = [
+        ln for ln in proc.stdout.splitlines()
+        if re.search(r"\bwarning:", ln, re.IGNORECASE) and "remark:" not in ln.lower()
+    ]
+    if link_warnings:
+        raise RuntimeError(f"Link produced {len(link_warnings)} warning(s):\n" + "\n".join(link_warnings[:10]))
     link_s = round(time.time() - t0, 2)
 
     needed = readelf_needed(so_out)

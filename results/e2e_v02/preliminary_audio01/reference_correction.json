@@ -1,0 +1,8 @@
+{
+  "status": "superseded_reference",
+  "reason": "Model-level autocast was enabled around chunked_math; torch.bmm silently converted float32 operands to float16. The preliminary record's FP32 reference description was incorrect.",
+  "observed_metrics_retained": true,
+  "interpretation": "SNR65.804 and66.091dB compare against FP16 QK/PV score processing, not the intended FP32 attention oracle. These runs are preliminary and cannot establish the68dB FP32-oracle gate.",
+  "fix": "Decorated chunked_math with torch.amp.autocast('cuda',enabled=False); rerun required.",
+  "source": "scripts/bench_e2e_v02.py"
+}

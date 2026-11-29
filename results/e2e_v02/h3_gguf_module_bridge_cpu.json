@@ -1,0 +1,56 @@
+{
+  "scope": "CPU actual runtime API; F32 GGML parameter representation; no checkpoint/GPU/source inspection",
+  "cases": {
+    "actual_gguf_linear": {
+      "passed": true,
+      "shape": [
+        1,
+        77,
+        8
+      ],
+      "public_contract": true,
+      "mode_restored": true,
+      "native_calls": 1
+    },
+    "recording_disabled_still_pauses": {
+      "passed": true
+    },
+    "actual_runtime_conv3d": {
+      "passed": true,
+      "shape": [
+        1,
+        8,
+        3,
+        4,
+        6
+      ],
+      "module_axes_verified": true,
+      "output_type": "GGMLTensor",
+      "downstream_subclass_lineage_rejected": true,
+      "native_calls": 1
+    },
+    "layernorm": {
+      "passed": true,
+      "native_calls": 1
+    },
+    "rmsnorm": {
+      "passed": true,
+      "native_calls": 1
+    },
+    "sequence_normalization_rejected": {
+      "passed": true,
+      "native_output_returned": true
+    },
+    "opaque_bias_only_paused_rejected": {
+      "passed": true,
+      "native_output_returned": true
+    },
+    "native_exception_restore": {
+      "passed": true,
+      "native_calls": 1
+    }
+  },
+  "cuda_initialized": false,
+  "mode_empty": true,
+  "all_passed": true
+}

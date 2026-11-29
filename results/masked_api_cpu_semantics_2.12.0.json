@@ -1,0 +1,244 @@
+{
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "device": "cpu",
+  "gpu_visibility_disabled": true,
+  "matrix": [
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.bool",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.bool",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.float16",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.float16",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.bfloat16",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::BFloat16 and  query.dtype: c10::Half instead."
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.bfloat16",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::BFloat16 and  query.dtype: c10::Half instead."
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.float32",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.float32",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.float64",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: double and  query.dtype: c10::Half instead."
+    },
+    {
+      "q_dtype": "torch.float16",
+      "mask_dtype": "torch.float64",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: double and  query.dtype: c10::Half instead."
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.bool",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.bool",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.float16",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::Half and  query.dtype: c10::BFloat16 instead."
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.float16",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::Half and  query.dtype: c10::BFloat16 instead."
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.bfloat16",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.bfloat16",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.float32",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.float32",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.float64",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: double and  query.dtype: c10::BFloat16 instead."
+    },
+    {
+      "q_dtype": "torch.bfloat16",
+      "mask_dtype": "torch.float64",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: double and  query.dtype: c10::BFloat16 instead."
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.bool",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.bool",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.float16",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::Half and  query.dtype: float instead."
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.float16",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::Half and  query.dtype: float instead."
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.bfloat16",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::BFloat16 and  query.dtype: float instead."
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.bfloat16",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: c10::BFloat16 and  query.dtype: float instead."
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.float32",
+      "causal": false,
+      "ok": true,
+      "finite": true
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.float32",
+      "causal": true,
+      "ok": false,
+      "error": "_scaled_dot_product_attention: Explicit attn_mask should not be set when is_causal=True"
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.float64",
+      "causal": false,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: double and  query.dtype: float instead."
+    },
+    {
+      "q_dtype": "torch.float32",
+      "mask_dtype": "torch.float64",
+      "causal": true,
+      "ok": false,
+      "error": "Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: double and  query.dtype: float instead."
+    }
+  ],
+  "finite_sentinel_cases": [
+    {
+      "bias": -Infinity,
+      "mean": 0.0,
+      "all_finite": true
+    },
+    {
+      "bias": -3.4028234663852886e+38,
+      "mean": 1.0,
+      "all_finite": true
+    },
+    {
+      "bias": -1e+38,
+      "mean": 1.0,
+      "all_finite": true
+    },
+    {
+      "bias": 1e+38,
+      "mean": 1.0,
+      "all_finite": true
+    },
+    {
+      "bias": 3.4028234663852886e+38,
+      "mean": 1.0,
+      "all_finite": true
+    }
+  ]
+}

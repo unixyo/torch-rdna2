@@ -1,0 +1,106 @@
+[
+  {
+    "api": "__call__",
+    "signature": "(self, *args, **kwargs)",
+    "argument_types": [
+      "torch.Tensor",
+      "torch.Tensor"
+    ],
+    "tensor_components": [
+      {
+        "path": "inputs.0.0",
+        "shape": [
+          1,
+          1,
+          1434048
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "path": "inputs.0.1",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  },
+  {
+    "api": "outer_predict_noise",
+    "signature": "(self, x, timestep, model_options={}, seed=None)",
+    "argument_types": [
+      "torch.Tensor",
+      "torch.Tensor"
+    ],
+    "tensor_components": [
+      {
+        "path": "inputs.0.0",
+        "shape": [
+          1,
+          1,
+          1434048
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "path": "inputs.0.1",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  },
+  {
+    "api": "__call__",
+    "signature": "(self, *args, **kwargs)",
+    "argument_types": [
+      "torch.Tensor",
+      "torch.Tensor"
+    ],
+    "tensor_components": [
+      {
+        "path": "inputs.0.0",
+        "shape": [
+          1,
+          1,
+          1434048
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "path": "inputs.0.1",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  },
+  {
+    "api": "outer_predict_noise",
+    "signature": "(self, x, timestep, model_options={}, seed=None)",
+    "argument_types": [
+      "torch.Tensor",
+      "torch.Tensor"
+    ],
+    "tensor_components": [
+      {
+        "path": "inputs.0.0",
+        "shape": [
+          1,
+          1,
+          1434048
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "path": "inputs.0.1",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  }
+]

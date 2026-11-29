@@ -1,0 +1,38 @@
+{
+  "active": true,
+  "total_steps": 4,
+  "sigmas": [
+    1.0,
+    0.9473684430122375,
+    0.8571428656578064,
+    0.6666666865348816,
+    0.0
+  ],
+  "next_step": 0,
+  "callbacks": [],
+  "signature": "(self, noise, latent_image, sampler, sigmas, denoise_mask=None, callback=None, disable_pbar=False, seed=None)",
+  "latent_type": "comfy.nested_tensor.NestedTensor",
+  "latent_components": [
+    {
+      "path": "latent_image.tensors.0",
+      "shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "path": "latent_image.tensors.1",
+      "shape": [
+        1,
+        32,
+        2,
+        207
+      ],
+      "dtype": "torch.float32"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "lora_public_contract": {
+    "scope": "Independent CPU low-rank formula versus public runtime API",
+    "adapter_type": "comfy.weight_adapter.lora.LoRAAdapter",
+    "relative_error": 8.439966004976105e-08,
+    "max_abs": 1.9073486328125e-06,
+    "unsupported_contracts_rejected": true,
+    "rank": 4,
+    "alpha": 2.0,
+    "strength": 0.85,
+    "passed": true
+  },
+  "bridge": {
+    "runtime": {
+      "fp32_reference_public_aliases": 2,
+      "fused_norm_public_aliases": 2
+    },
+    "attention_shapes": [],
+    "attention_shape_note": "Public entrypoint observations may include nested wrappers; dispatch counters count kernels separately.",
+    "reference_weight_observations": [],
+    "reference_precision_scope": "FP32 GGUF intermediate dequant/patch and FP32 dense SDPA only. Returned weight dtype and all other native model dtypes are observed, not assumed FP32.",
+    "gguf": {
+      "active": true,
+      "enabled": true,
+      "stats": {},
+      "min_rows": 256,
+      "min_out_features": 256,
+      "shapes": [],
+      "weight_precision": "exact stored GGUF affine values with Q8_1 activations",
+      "lora_precision": "FP32 additive low-rank factors on original activations",
+      "lora_scratch": "M-by-rank intermediate; in-place addmm into the base output, no dense delta weight/output",
+      "native_dequant_rounding": "The opt-in fused base does not reproduce eager BF16 dequant intermediate rounding."
+    },
+    "lora_public_contract": {
+      "scope": "Independent CPU low-rank formula versus public runtime API",
+      "adapter_type": "comfy.weight_adapter.lora.LoRAAdapter",
+      "relative_error": 8.439966004976105e-08,
+      "max_abs": 1.9073486328125e-06,
+      "unsupported_contracts_rejected": true,
+      "rank": 4,
+      "alpha": 2.0,
+      "strength": 0.85,
+      "passed": true
+    }
+  },
+  "sampler_class": "SamplerCustomAdvanced",
+  "sampler_function": "EXECUTE_NORMALIZED",
+  "decode_class": "VAEDecodeTiled"
+}

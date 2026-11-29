@@ -1,0 +1,144 @@
+[
+  {
+    "index": 0,
+    "mode": "warm",
+    "warmup": true,
+    "success": true,
+    "wall": {
+      "denoise_s": 82.39299151599698,
+      "peak_alloc_mib": 2904.48193359375,
+      "vae_s": 8.483606163004879
+    },
+    "request_s": 93.22521239500202,
+    "dispatch": {
+      "bwd": 0,
+      "fallback": 0,
+      "fwd": 0
+    },
+    "hits": {},
+    "conv_lowering": {},
+    "int8_parity": [],
+    "rgb_sha256": "52ea16286731f37e2760ef622b66446443e95e657aea57dc9b0dd511b853cb3a",
+    "latent_sha256": "cc054fd19dc8f334da8d9acaf3b0b53aab1165944a6023a38c6c1ee9a34c3a13",
+    "rgb_error": {
+      "finite": true,
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "snr_db": 300.0,
+      "psnr_unit_db": 300.0,
+      "bit_equal": true
+    },
+    "latent_error": {
+      "finite": true,
+      "rmse": 0.0,
+      "nrmse": 0.0,
+      "max_abs": 0.0,
+      "snr_db": 300.0,
+      "psnr_unit_db": 300.0,
+      "bit_equal": true
+    },
+    "native_unmodified_dispatch": true
+  },
+  {
+    "index": 1,
+    "mode": "warm_rdna2",
+    "warmup": true,
+    "success": true,
+    "wall": {
+      "denoise_s": 78.28482285300561,
+      "peak_alloc_mib": 2904.55615234375,
+      "vae_s": 3.189297014992917
+    },
+    "request_s": 81.84996768600831,
+    "dispatch": {
+      "bwd": 0,
+      "fallback": 1680,
+      "fwd": 24
+    },
+    "hits": {},
+    "conv_lowering": {
+      "lowered": 32,
+      "fallback": 0
+    },
+    "int8_parity": [],
+    "rgb_sha256": "1ea80f111e1adbafca616236da2121f6d0d41d513cc9f1d835ca904ebae30805",
+    "latent_sha256": "c2881cf251f317f0213e8cebc985c4365b21bfbb2d459ffc66fe3fddab4489a9",
+    "rgb_error": {
+      "finite": true,
+      "rmse": 0.015697956788167173,
+      "nrmse": 0.032597781981531786,
+      "max_abs": 0.798828125,
+      "snr_db": 29.73623898388802,
+      "psnr_unit_db": 36.08313741470703,
+      "bit_equal": false
+    },
+    "latent_error": {
+      "finite": true,
+      "rmse": 0.04375172246178865,
+      "nrmse": 0.03735858083299169,
+      "max_abs": 1.4266817569732666,
+      "snr_db": 28.552192599645664,
+      "psnr_unit_db": 27.180096891267734,
+      "bit_equal": false
+    }
+  },
+  {
+    "index": 2,
+    "mode": "native",
+    "warmup": false,
+    "success": false,
+    "wall": {
+      "denoise_s": 79.60814612499962,
+      "peak_alloc_mib": 2904.55615234375
+    },
+    "request_s": 79.79486964199168,
+    "dispatch": {
+      "bwd": 0,
+      "fallback": 0,
+      "fwd": 0
+    },
+    "hits": {},
+    "conv_lowering": {
+      "lowered": 32,
+      "fallback": 0
+    },
+    "int8_parity": [],
+    "runtime_messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "d35da67c-21ba-406a-9aae-07db90f41c7f",
+          "timestamp": 1795928412993
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "prompt_id": "d35da67c-21ba-406a-9aae-07db90f41c7f",
+          "timestamp": 1795928412994
+        }
+      ],
+      [
+        "execution_interrupted",
+        {
+          "prompt_id": "d35da67c-21ba-406a-9aae-07db90f41c7f",
+          "node_id": "8",
+          "node_type": "VAEDecode",
+          "executed": [
+            "7"
+          ],
+          "timestamp": 1795928492605
+        }
+      ]
+    ]
+  }
+]

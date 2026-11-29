@@ -1,0 +1,199 @@
+{
+  "schema": 3,
+  "label": "v03-m1-bench04",
+  "command": [
+    "external/python",
+    "-B",
+    "scripts/bench_gguf_v03.py",
+    "--q4-gguf",
+    "external/minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+    "--q5-gguf",
+    "external/MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+    "--dequant-py",
+    "external/dequant.py",
+    "--captured-qkv",
+    "results/e2e_v02/h3_capture24/h3_qkv.pt",
+    "--out",
+    "results/v03_gguf_bench04.json",
+    "--layers",
+    "blocks.0.attn.qkv_proj.weight",
+    "blocks.0.attn.out_proj.weight",
+    "--oracle-m",
+    "128",
+    "--rounds",
+    "2"
+  ],
+  "time_start": 1795943671.1115887,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 0,
+  "allow_binary_change": false,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795943671.111635,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "59027266cac41a3b9b629becb44d403e4079b1bbd13b51581dc7b29727eea9d9"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "post": {
+    "returncode": 3,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 210.09 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "ERROR: dGPU VRAM gate failed (210.09 > 50.0 MiB)\n",
+    "attempts": [
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 215.96 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (215.96 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 232.34 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (232.34 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 232.34 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (232.34 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 228.34 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (228.34 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 199.42 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (199.42 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 199.46 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (199.46 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 192.34 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (192.34 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 192.34 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (192.34 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 192.34 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (192.34 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 175.27 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (175.27 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 220.72 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (220.72 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 220.72 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (220.72 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 220.72 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (220.72 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 219.71 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (219.71 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 215.71 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (215.71 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 230.45 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (230.45 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 230.45 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (230.45 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 226.44 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (226.44 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 226.44 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (226.44 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 226.44 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (226.44 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 213.86 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (213.86 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 202.12 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (202.12 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 196.09 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (196.09 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 217.16 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (217.16 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 217.16 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (217.16 > 50.0 MiB)\n"
+      },
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 210.09 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (210.09 > 50.0 MiB)\n"
+      }
+    ]
+  },
+  "binary_sha256_after": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "59027266cac41a3b9b629becb44d403e4079b1bbd13b51581dc7b29727eea9d9"
+  },
+  "binaries_unchanged": true,
+  "time_end": 1795943704.4981482,
+  "log_sha256": "0a16a90d3e8c4ce6464469c7ccedd92c936b5180d7f1834513ad5ac7e44f8528"
+}

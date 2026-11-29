@@ -1,0 +1,449 @@
+[
+  {
+    "index": 0,
+    "mode": "warm_rdna2",
+    "warmup": true,
+    "success": true,
+    "wall": {
+      "denoise_s": 4.1002524819923565,
+      "peak_alloc_mib": 2901.4814453125,
+      "vae_s": 0.4579483749985229
+    },
+    "request_s": 6.988958388988976,
+    "dispatch": {
+      "fallback": 56,
+      "bwd": 0,
+      "fwd": 24
+    },
+    "hits": {},
+    "conv_lowering": {
+      "lowered": 32,
+      "fallback": 0
+    },
+    "int8_parity": [],
+    "rgb_sha256": "65e8bc8dd8f31f0a31af722f4600523454ea1f70c33027db008544ea591a91d6",
+    "latent_sha256": "6b90fa4d33fe40edd36d2254da1fb8dac7727313006e60bbb001667bcbb495f6",
+    "attention_diagnostics": [
+      {
+        "q": [
+          1,
+          16,
+          177,
+          64
+        ],
+        "k": [
+          1,
+          16,
+          177,
+          64
+        ],
+        "v": [
+          1,
+          16,
+          177,
+          64
+        ],
+        "dtype": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "strides": [
+          [
+            181248,
+            64,
+            1024,
+            1
+          ],
+          [
+            181248,
+            64,
+            1024,
+            1
+          ],
+          [
+            181248,
+            64,
+            1024,
+            1
+          ]
+        ],
+        "accepted": true,
+        "overrideable_enabled": true,
+        "math_enabled": true,
+        "hook_config": {
+          "enabled": true,
+          "approx": "none",
+          "allow_bf16_fp32": false
+        },
+        "aligned": [
+          true,
+          true,
+          true
+        ],
+        "mask": null,
+        "dropout": 0.0,
+        "causal": false,
+        "scale": null,
+        "gqa": false,
+        "grad_enabled": false,
+        "requires_grad": [
+          false,
+          false,
+          false
+        ],
+        "calls": 6
+      },
+      {
+        "q": [
+          1,
+          16,
+          177,
+          64
+        ],
+        "k": [
+          1,
+          16,
+          156,
+          64
+        ],
+        "v": [
+          1,
+          16,
+          156,
+          64
+        ],
+        "dtype": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "strides": [
+          [
+            181248,
+            64,
+            1024,
+            1
+          ],
+          [
+            159744,
+            64,
+            1024,
+            1
+          ],
+          [
+            159744,
+            64,
+            1024,
+            1
+          ]
+        ],
+        "accepted": true,
+        "overrideable_enabled": true,
+        "math_enabled": true,
+        "hook_config": {
+          "enabled": true,
+          "approx": "none",
+          "allow_bf16_fp32": false
+        },
+        "aligned": [
+          true,
+          true,
+          true
+        ],
+        "mask": null,
+        "dropout": 0.0,
+        "causal": false,
+        "scale": null,
+        "gqa": false,
+        "grad_enabled": false,
+        "requires_grad": [
+          false,
+          false,
+          false
+        ],
+        "calls": 6
+      },
+      {
+        "q": [
+          1,
+          16,
+          38,
+          64
+        ],
+        "k": [
+          1,
+          16,
+          38,
+          64
+        ],
+        "v": [
+          1,
+          16,
+          38,
+          64
+        ],
+        "dtype": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "strides": [
+          [
+            38912,
+            64,
+            1024,
+            1
+          ],
+          [
+            38912,
+            64,
+            1024,
+            1
+          ],
+          [
+            38912,
+            64,
+            1024,
+            1
+          ]
+        ],
+        "accepted": true,
+        "overrideable_enabled": true,
+        "math_enabled": true,
+        "hook_config": {
+          "enabled": true,
+          "approx": "none",
+          "allow_bf16_fp32": false
+        },
+        "aligned": [
+          true,
+          true,
+          true
+        ],
+        "mask": null,
+        "dropout": 0.0,
+        "causal": false,
+        "scale": null,
+        "gqa": false,
+        "grad_enabled": false,
+        "requires_grad": [
+          false,
+          false,
+          false
+        ],
+        "calls": 6
+      },
+      {
+        "q": [
+          1,
+          16,
+          38,
+          64
+        ],
+        "k": [
+          1,
+          16,
+          32,
+          64
+        ],
+        "v": [
+          1,
+          16,
+          32,
+          64
+        ],
+        "dtype": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "strides": [
+          [
+            38912,
+            64,
+            1024,
+            1
+          ],
+          [
+            32768,
+            64,
+            1024,
+            1
+          ],
+          [
+            32768,
+            64,
+            1024,
+            1
+          ]
+        ],
+        "accepted": true,
+        "overrideable_enabled": true,
+        "math_enabled": true,
+        "hook_config": {
+          "enabled": true,
+          "approx": "none",
+          "allow_bf16_fp32": false
+        },
+        "aligned": [
+          true,
+          true,
+          true
+        ],
+        "mask": null,
+        "dropout": 0.0,
+        "causal": false,
+        "scale": null,
+        "gqa": false,
+        "grad_enabled": false,
+        "requires_grad": [
+          false,
+          false,
+          false
+        ],
+        "calls": 6
+      },
+      {
+        "q": [
+          2,
+          16,
+          4096,
+          128
+        ],
+        "k": [
+          2,
+          16,
+          4096,
+          128
+        ],
+        "v": [
+          2,
+          16,
+          4096,
+          128
+        ],
+        "dtype": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "strides": [
+          [
+            8388608,
+            128,
+            2048,
+            1
+          ],
+          [
+            8388608,
+            128,
+            2048,
+            1
+          ],
+          [
+            8388608,
+            128,
+            2048,
+            1
+          ]
+        ],
+        "accepted": false,
+        "overrideable_enabled": false,
+        "math_enabled": true,
+        "hook_config": {
+          "enabled": true,
+          "approx": "none",
+          "allow_bf16_fp32": false
+        },
+        "aligned": [
+          true,
+          true,
+          true
+        ],
+        "mask": null,
+        "dropout": 0.0,
+        "causal": false,
+        "scale": null,
+        "gqa": false,
+        "grad_enabled": false,
+        "requires_grad": [
+          false,
+          false,
+          false
+        ],
+        "calls": 28
+      },
+      {
+        "q": [
+          2,
+          16,
+          4096,
+          128
+        ],
+        "k": [
+          2,
+          16,
+          512,
+          128
+        ],
+        "v": [
+          2,
+          16,
+          512,
+          128
+        ],
+        "dtype": [
+          "torch.float16",
+          "torch.float16",
+          "torch.float16"
+        ],
+        "strides": [
+          [
+            8388608,
+            128,
+            2048,
+            1
+          ],
+          [
+            1048576,
+            128,
+            2048,
+            1
+          ],
+          [
+            1048576,
+            128,
+            2048,
+            1
+          ]
+        ],
+        "accepted": false,
+        "overrideable_enabled": false,
+        "math_enabled": true,
+        "hook_config": {
+          "enabled": true,
+          "approx": "none",
+          "allow_bf16_fp32": false
+        },
+        "aligned": [
+          true,
+          true,
+          true
+        ],
+        "mask": null,
+        "dropout": 0.0,
+        "causal": false,
+        "scale": null,
+        "gqa": false,
+        "grad_enabled": false,
+        "requires_grad": [
+          false,
+          false,
+          false
+        ],
+        "calls": 28
+      }
+    ]
+  }
+]

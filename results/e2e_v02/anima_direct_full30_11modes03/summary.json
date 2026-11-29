@@ -1,0 +1,67 @@
+{
+  "pairs": [
+    {
+      "order": [
+        "native",
+        "rdna2",
+        "rdna2",
+        "native"
+      ],
+      "indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "metrics": {
+        "denoise_s": {
+          "reference_median": 79.45607641700917,
+          "rdna2_median": 44.950614809997205,
+          "speedup": 1.76763047074804
+        },
+        "vae_s": {
+          "reference_median": 0.5406639105058275,
+          "rdna2_median": 0.1859591905013076,
+          "speedup": 2.9074331257751185
+        }
+      }
+    },
+    {
+      "order": [
+        "manual_vt",
+        "rdna2",
+        "rdna2",
+        "manual_vt"
+      ],
+      "indices": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "metrics": {
+        "denoise_s": {
+          "reference_median": 55.21685287750006,
+          "rdna2_median": 45.00203091450385,
+          "speedup": 1.226985799427644
+        },
+        "vae_s": {
+          "reference_median": 0.5417441974932444,
+          "rdna2_median": 0.19177039249188965,
+          "speedup": 2.824962656923987
+        }
+      }
+    }
+  ],
+  "rgb_bitwise_determinism": {
+    "manual_vt": true,
+    "native": true,
+    "rdna2": true
+  },
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "49b6a7f83fcf68e16fab16603d409287550ac04bce85775405610dbdc053a12a",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158"
+  },
+  "unchanged": true,
+  "all_success": true
+}

@@ -1,0 +1,479 @@
+{
+  "torch": "2.11.0+rocm10.0.0",
+  "library": "python/torch_rdna2/_lib/librdna2_kernels.so",
+  "variant": 1,
+  "library_sha256": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158",
+  "flop_definition": "whole Bwd: 10*B*Hq*NQ*NK*D; causal half-count; includes preprocess+dK/dV+dQ elapsed time",
+  "prior_art": "external binary only; ABI declarations read, zero implementation lines used",
+  "numeric": [
+    {
+      "D": 64,
+      "causal": false,
+      "bshd": false,
+      "Hq": 4,
+      "Hk": 4,
+      "prior_nrmse_O_dQ_dK_dV": [
+        0.00029132471622064066,
+        0.0002942745325739298,
+        0.0002940859364762781,
+        0.0002926540994233415
+      ],
+      "prior_repeat_bitwise": true,
+      "ours_nrmse_O_dQ_dK_dV": [
+        0.00029132240517554416,
+        0.0002942647153574737,
+        0.00029398016201363455,
+        0.0002927342767913163
+      ],
+      "ours_repeat_bitwise": true
+    },
+    {
+      "D": 128,
+      "causal": false,
+      "bshd": true,
+      "Hq": 4,
+      "Hk": 4,
+      "prior_nrmse_O_dQ_dK_dV": [
+        0.0002910559971487533,
+        0.0002942598608638069,
+        0.0002931077752204949,
+        0.000289911903243049
+      ],
+      "prior_repeat_bitwise": true,
+      "ours_nrmse_O_dQ_dK_dV": [
+        0.00029274920693016503,
+        0.00029451829136801973,
+        0.00035841140354321734,
+        0.00028985522748405275
+      ],
+      "ours_repeat_bitwise": true
+    },
+    {
+      "D": 128,
+      "causal": true,
+      "bshd": false,
+      "Hq": 4,
+      "Hk": 4,
+      "prior_nrmse_O_dQ_dK_dV": [
+        0.00024741625891936477,
+        0.00030554039228739027,
+        0.00030771393865299375,
+        0.0002814198545767061
+      ],
+      "prior_repeat_bitwise": true,
+      "ours_nrmse_O_dQ_dK_dV": [
+        0.000247892723165027,
+        0.0003055012256592056,
+        0.0003656073576290092,
+        0.00028142288365353807
+      ],
+      "ours_repeat_bitwise": true
+    },
+    {
+      "D": 128,
+      "causal": true,
+      "bshd": true,
+      "Hq": 8,
+      "Hk": 2,
+      "prior_nrmse_O_dQ_dK_dV": [
+        0.00024398131588955328,
+        0.0003199966035254311,
+        0.0003232629872541588,
+        0.00027645955207168205
+      ],
+      "prior_repeat_bitwise": true,
+      "ours_nrmse_O_dQ_dK_dV": [
+        0.0002443195540174796,
+        0.00032000947142818035,
+        0.00037651294384785747,
+        0.0002763064809591942
+      ],
+      "ours_repeat_bitwise": true
+    }
+  ],
+  "bench": [
+    {
+      "D": 64,
+      "causal": false,
+      "B": 2,
+      "H": 16,
+      "S": 4096,
+      "abba_ms": [
+        [
+          40.18714599609375,
+          25.793563842773438,
+          25.667425537109374,
+          40.160946655273435
+        ],
+        [
+          39.972109985351565,
+          25.80010986328125,
+          25.745071411132812,
+          40.21540222167969
+        ],
+        [
+          39.983663940429686,
+          25.882171630859375,
+          25.632522583007812,
+          40.20148620605469
+        ]
+      ],
+      "a_median_ms": 40.17404632568359,
+      "b_median_ms": 25.769317626953125,
+      "speedup": 1.5589875877684864,
+      "prior_tfs": 8.552720353198165,
+      "ours_tfs": 13.333584872290844,
+      "preallocated_abi_fwd_bwd": {
+        "abba_ms": [
+          [
+            46.39463806152344,
+            33.885565185546874,
+            33.88326416015625,
+            46.375430297851565
+          ],
+          [
+            46.31496887207031,
+            33.872265625,
+            33.87083435058594,
+            46.36537475585938
+          ],
+          [
+            46.33872985839844,
+            33.88753051757813,
+            33.89314575195313,
+            46.395172119140625
+          ]
+        ],
+        "a_median_ms": 46.37040252685547,
+        "b_median_ms": 33.88441467285156,
+        "speedup": 1.3684876358217801
+      },
+      "kernel_profile_diagnostic": {
+        "kernels": [
+          {
+            "name": "void fa2_bwd_preprocess_v3<64>(__half const*, __half const*, float*, int, int, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 564.2759999999992,
+            "mean_ms": 0.18809199999999973
+          },
+          {
+            "name": "void fa2_bwd_dkdv_v3<64, false, false, 256, 64>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 42455.21,
+            "mean_ms": 14.151736666666666,
+            "executed_gemm_tfs": 19.423616579260827
+          },
+          {
+            "name": "void fa2_bwd_dq_v3<64, false, 256, 1, false>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 28373.390999999992,
+            "mean_ms": 9.457796999999998,
+            "executed_gemm_tfs": 21.797722049648563
+          }
+        ],
+        "note": "device timestamps; 3 launches per kernel; executed GEMM FLOPs, separate from conventional whole-Bwd FLOPs"
+      }
+    },
+    {
+      "D": 64,
+      "causal": true,
+      "B": 2,
+      "H": 16,
+      "S": 4096,
+      "abba_ms": [
+        [
+          20.461471557617188,
+          13.719139099121094,
+          13.693777465820313,
+          20.66004638671875
+        ],
+        [
+          20.48693389892578,
+          13.757957458496094,
+          13.699098205566406,
+          20.667543029785158
+        ],
+        [
+          20.4615234375,
+          13.83435516357422,
+          13.704342651367188,
+          20.543316650390626
+        ]
+      ],
+      "a_median_ms": 20.515125274658203,
+      "b_median_ms": 13.711740875244141,
+      "speedup": 1.4961721827530472,
+      "prior_tfs": 8.374245320949536,
+      "ours_tfs": 12.529312900754558,
+      "preallocated_abi_fwd_bwd": {
+        "abba_ms": [
+          [
+            24.200053405761718,
+            18.161236572265626,
+            18.100547790527344,
+            24.32642364501953
+          ],
+          [
+            24.16549072265625,
+            18.214457702636718,
+            18.147494506835937,
+            24.160847473144532
+          ],
+          [
+            24.227626037597656,
+            18.185636901855467,
+            18.207704162597658,
+            24.29403076171875
+          ]
+        ],
+        "a_median_ms": 24.213839721679687,
+        "b_median_ms": 18.17343673706055,
+        "speedup": 1.332375382378894
+      },
+      "official_fwd_bwd_math_vs_ours": {
+        "abba_ms": [
+          [
+            115.77799072265626,
+            18.60790100097656,
+            18.77647705078125,
+            115.892822265625
+          ],
+          [
+            115.867041015625,
+            18.659356689453126,
+            18.871104431152343,
+            115.85164794921874
+          ],
+          [
+            144.54100341796874,
+            18.646879577636717,
+            18.76331787109375,
+            115.8579833984375
+          ]
+        ],
+        "a_median_ms": 115.86251220703124,
+        "b_median_ms": 18.71133728027344,
+        "speedup": 6.192102171616569,
+        "math_extra_peak_mib": 8304.0,
+        "ours_extra_peak_mib": 65.0
+      },
+      "kernel_profile_diagnostic": {
+        "kernels": [
+          {
+            "name": "void fa2_bwd_preprocess_v3<64>(__half const*, __half const*, float*, int, int, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 223.157000000002,
+            "mean_ms": 0.07438566666666734
+          },
+          {
+            "name": "void fa2_bwd_dkdv_v3<64, true, false, 256, 64>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 22637.358,
+            "mean_ms": 7.545786,
+            "executed_gemm_tfs": 18.214000963186606
+          },
+          {
+            "name": "void fa2_bwd_dq_v3<64, true, 256, 1, false>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 15522.529999999995,
+            "mean_ms": 5.174176666666665,
+            "executed_gemm_tfs": 19.92185844137522
+          }
+        ],
+        "note": "device timestamps; 3 launches per kernel; executed GEMM FLOPs, separate from conventional whole-Bwd FLOPs"
+      }
+    },
+    {
+      "D": 128,
+      "causal": false,
+      "B": 2,
+      "H": 16,
+      "S": 4096,
+      "abba_ms": [
+        [
+          109.59410400390625,
+          42.960076904296876,
+          42.98873291015625,
+          109.8340087890625
+        ],
+        [
+          109.6266357421875,
+          43.013641357421875,
+          43.02207641601562,
+          109.5390380859375
+        ],
+        [
+          109.7068115234375,
+          43.011514282226564,
+          43.022821044921876,
+          109.486279296875
+        ]
+      ],
+      "a_median_ms": 109.61036987304688,
+      "b_median_ms": 43.012577819824216,
+      "speedup": 2.5483329627950866,
+      "prior_tfs": 6.269432063370683,
+      "ours_tfs": 15.976600385091924,
+      "preallocated_abi_fwd_bwd": {
+        "abba_ms": [
+          [
+            120.363037109375,
+            52.731231689453125,
+            52.77998046875,
+            120.0555419921875
+          ],
+          [
+            120.22020263671875,
+            52.744659423828125,
+            52.7964599609375,
+            120.3244384765625
+          ],
+          [
+            119.96971435546875,
+            52.77130126953125,
+            52.796136474609376,
+            120.65850830078125
+          ]
+        ],
+        "a_median_ms": 120.27232055664064,
+        "b_median_ms": 52.775640869140624,
+        "speedup": 2.278936239824369
+      },
+      "kernel_profile_diagnostic": {
+        "kernels": [
+          {
+            "name": "void fa2_bwd_preprocess_v3<128>(__half const*, __half const*, float*, int, int, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 283.27599999999927,
+            "mean_ms": 0.09442533333333308
+          },
+          {
+            "name": "void fa2_bwd_dkdv_v3<128, false, true, 128, 64>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 75243.93599999999,
+            "mean_ms": 25.081311999999993,
+            "executed_gemm_tfs": 21.91894163622701
+          },
+          {
+            "name": "void fa2_bwd_dq_v3<128, false, 128, 1, true>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 53376.81599999999,
+            "mean_ms": 17.792271999999997,
+            "executed_gemm_tfs": 23.17392969352088
+          }
+        ],
+        "note": "device timestamps; 3 launches per kernel; executed GEMM FLOPs, separate from conventional whole-Bwd FLOPs"
+      }
+    },
+    {
+      "D": 128,
+      "causal": true,
+      "B": 2,
+      "H": 16,
+      "S": 4096,
+      "abba_ms": [
+        [
+          53.744146728515624,
+          23.174533081054687,
+          23.19206085205078,
+          53.528106689453125
+        ],
+        [
+          53.5246826171875,
+          23.0854736328125,
+          23.053709411621092,
+          53.541986083984376
+        ],
+        [
+          53.63901977539062,
+          23.220063781738283,
+          23.100604248046874,
+          53.55
+        ]
+      ],
+      "a_median_ms": 53.54599304199219,
+      "b_median_ms": 23.13756866455078,
+      "speedup": 2.3142445871605495,
+      "prior_tfs": 6.416864533832472,
+      "ours_tfs": 14.850194013964302,
+      "preallocated_abi_fwd_bwd": {
+        "abba_ms": [
+          [
+            59.692877197265624,
+            28.66260681152344,
+            28.557952880859375,
+            59.71824340820312
+          ],
+          [
+            59.714990234375,
+            28.650927734375,
+            28.623834228515626,
+            59.71566162109375
+          ],
+          [
+            59.647454833984376,
+            28.619662475585937,
+            28.723587036132812,
+            59.816583251953126
+          ]
+        ],
+        "a_median_ms": 59.715325927734376,
+        "b_median_ms": 28.63738098144531,
+        "speedup": 2.0852230155552647
+      },
+      "official_fwd_bwd_math_vs_ours": {
+        "abba_ms": [
+          [
+            131.00423583984374,
+            28.47742614746094,
+            28.706463623046876,
+            130.69774169921874
+          ],
+          [
+            130.8919189453125,
+            28.44750061035156,
+            28.6548095703125,
+            130.8936279296875
+          ],
+          [
+            130.68345947265624,
+            28.522027587890626,
+            28.67279052734375,
+            130.81947021484376
+          ]
+        ],
+        "a_median_ms": 130.85569458007814,
+        "b_median_ms": 28.588418579101564,
+        "speedup": 4.577227460763956,
+        "math_extra_peak_mib": 8416.0,
+        "ours_extra_peak_mib": 129.0
+      },
+      "kernel_profile_diagnostic": {
+        "kernels": [
+          {
+            "name": "void fa2_bwd_preprocess_v3<128>(__half const*, __half const*, float*, int, int, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 382.436999999999,
+            "mean_ms": 0.12747899999999965
+          },
+          {
+            "name": "void fa2_bwd_dkdv_v3<128, true, true, 128, 64>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 38662.28199999999,
+            "mean_ms": 12.887427333333331,
+            "executed_gemm_tfs": 21.329152811828337
+          },
+          {
+            "name": "void fa2_bwd_dq_v3<128, true, 128, 1, true>(__half const*, __half const*, __half const*, __half const*, float const*, float const*, __half*, int, int, float, int, int, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride, Bwd3Stride)",
+            "count": 3,
+            "total_us": 28394.50100000001,
+            "mean_ms": 9.46483366666667,
+            "executed_gemm_tfs": 21.78151645010418
+          }
+        ],
+        "note": "device timestamps; 3 launches per kernel; executed GEMM FLOPs, separate from conventional whole-Bwd FLOPs"
+      }
+    }
+  ],
+  "prior_abi_gate": "PASS"
+}

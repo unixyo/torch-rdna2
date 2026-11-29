@@ -1,0 +1,44 @@
+{
+  "nested": {
+    "type": "comfy.nested_tensor.NestedTensor",
+    "dict_keys": [
+      "tensors",
+      "is_nested"
+    ],
+    "tensors": {
+      "type": "list",
+      "length": 2,
+      "element_types": [
+        "Tensor",
+        "Tensor"
+      ]
+    }
+  },
+  "node": {
+    "type": "comfy_api.latest._io.NodeOutput",
+    "dict_keys": [
+      "args",
+      "ui",
+      "expand",
+      "block_execution"
+    ],
+    "result": {
+      "type": "tuple",
+      "length": 2,
+      "element_types": [
+        "dict",
+        "dict"
+      ]
+    },
+    "args": {
+      "type": "tuple",
+      "length": 2,
+      "element_types": [
+        "dict",
+        "dict"
+      ]
+    }
+  },
+  "cuda_before": false,
+  "cuda_after": false
+}

@@ -1,0 +1,126 @@
+{
+  "schema": 3,
+  "workload": "anima",
+  "all_success": true,
+  "production_target": true,
+  "workflow_semantics_preserved": true,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "binaries_unchanged": true,
+  "source_and_build_proof_unchanged": true,
+  "completed_runs": 7,
+  "requested_runs": 7,
+  "pairs": [
+    {
+      "indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "metrics": {
+        "sampler_wall_s": {
+          "baseline_median_s": 44.99565199450444,
+          "candidate_median_s": 44.61136999950395,
+          "speedup": 1.0086139922402018
+        },
+        "decode_wall_s": {
+          "baseline_median_s": 0.20095211449370254,
+          "candidate_median_s": 0.19593344949680613,
+          "speedup": 1.025614130766264
+        },
+        "request_wall_s": {
+          "baseline_median_s": 46.59471099199436,
+          "candidate_median_s": 46.135142779494345,
+          "speedup": 1.0099613480052843
+        }
+      }
+    }
+  ],
+  "dense_fp32_reference_completed": true,
+  "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; other operations and returned weights use observed native model dtypes.",
+  "rgb_quality": [
+    {
+      "run_index": 2,
+      "mode": "baseline",
+      "reference_index": 6,
+      "file": "results/e2e_v03/anima_pair02/quality_02_vs_dense_fp32.json",
+      "frame_count": 1,
+      "psnr_from_all_frame_mse_db": 37.75363113111018,
+      "minimum_frame_psnr_db": 37.75363113111018,
+      "mean_frame_ssim": 0.9918549219111298,
+      "minimum_frame_ssim": 0.9918549219111298,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "candidate_run_index": 2,
+      "reference_run_index": 6,
+      "candidate_float_rgb_sha256": "ea8995241f13eed0c2f756c727a71fea3049c71165a7dd20c9dd9121284e911a",
+      "reference_float_rgb_sha256": "e68d207a4be0bcd4ef4585f45184606f00882e081df244f8097e9aa6522b49c9",
+      "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; all other operations and returned weights use observed native model dtypes."
+    },
+    {
+      "run_index": 3,
+      "mode": "candidate",
+      "reference_index": 6,
+      "file": "results/e2e_v03/anima_pair02/quality_03_vs_dense_fp32.json",
+      "frame_count": 1,
+      "psnr_from_all_frame_mse_db": 22.827128268904815,
+      "minimum_frame_psnr_db": 22.827128268904815,
+      "mean_frame_ssim": 0.8776414281250912,
+      "minimum_frame_ssim": 0.8776414281250912,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "candidate_run_index": 3,
+      "reference_run_index": 6,
+      "candidate_float_rgb_sha256": "2414086608b197f83d1db125942f786aff57fc6a0b0734091b90f38c5e87df26",
+      "reference_float_rgb_sha256": "e68d207a4be0bcd4ef4585f45184606f00882e081df244f8097e9aa6522b49c9",
+      "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; all other operations and returned weights use observed native model dtypes."
+    },
+    {
+      "run_index": 4,
+      "mode": "candidate",
+      "reference_index": 6,
+      "file": "results/e2e_v03/anima_pair02/quality_04_vs_dense_fp32.json",
+      "frame_count": 1,
+      "psnr_from_all_frame_mse_db": 22.827128268904815,
+      "minimum_frame_psnr_db": 22.827128268904815,
+      "mean_frame_ssim": 0.8776414281250912,
+      "minimum_frame_ssim": 0.8776414281250912,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "candidate_run_index": 4,
+      "reference_run_index": 6,
+      "candidate_float_rgb_sha256": "2414086608b197f83d1db125942f786aff57fc6a0b0734091b90f38c5e87df26",
+      "reference_float_rgb_sha256": "e68d207a4be0bcd4ef4585f45184606f00882e081df244f8097e9aa6522b49c9",
+      "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; all other operations and returned weights use observed native model dtypes."
+    },
+    {
+      "run_index": 5,
+      "mode": "baseline",
+      "reference_index": 6,
+      "file": "results/e2e_v03/anima_pair02/quality_05_vs_dense_fp32.json",
+      "frame_count": 1,
+      "psnr_from_all_frame_mse_db": 37.75363113111018,
+      "minimum_frame_psnr_db": 37.75363113111018,
+      "mean_frame_ssim": 0.9918549219111298,
+      "minimum_frame_ssim": 0.9918549219111298,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "candidate_run_index": 5,
+      "reference_run_index": 6,
+      "candidate_float_rgb_sha256": "ea8995241f13eed0c2f756c727a71fea3049c71165a7dd20c9dd9121284e911a",
+      "reference_float_rgb_sha256": "e68d207a4be0bcd4ef4585f45184606f00882e081df244f8097e9aa6522b49c9",
+      "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; all other operations and returned weights use observed native model dtypes."
+    }
+  ],
+  "repeat_rgb_bitwise": {
+    "candidate": true,
+    "dense_fp32": true,
+    "baseline": true
+  },
+  "scope": "Full real generation; quality metrics describe this fixed prompt/seed and are not a universal image/video quality guarantee."
+}

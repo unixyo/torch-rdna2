@@ -1,0 +1,25 @@
+{
+  "schema": "torch_rdna2.gpu_availability.v03",
+  "observed_unix": 1795944866.4415135,
+  "gpu_work_started": false,
+  "pre_gate": {
+    "returncode": 3,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 169.29 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "ERROR: dGPU VRAM gate failed (169.29 > 50.0 MiB)\n"
+  },
+  "cards": [
+    {
+      "card": "card1",
+      "pci": "0000:03:00.0",
+      "device_id": "0x73af",
+      "vram_mib": 169.29
+    },
+    {
+      "card": "card2",
+      "pci": "0000:14:00.0",
+      "device_id": "0x164e",
+      "vram_mib": 463.11
+    }
+  ],
+  "policy": "Do not change the 50 MiB gate or terminate unrelated applications."
+}

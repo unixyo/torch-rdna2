@@ -1,0 +1,23 @@
+{
+  "checkpoint": "external/DevSpace/minimax-h3-rdna2-lab01/runtime/ComfyUI/models/unet/MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+  "checkpoint_bytes": 14068966496,
+  "checkpoint_mtime_ns": 1791796893182885100,
+  "tensor_key": "blocks.0.mlp.fc2.weight",
+  "source_quantization": "Q5_K",
+  "gguf_version": "0.19.0",
+  "shape_NK": [
+    5376,
+    14336
+  ],
+  "source_tensor_bytes": 52985856,
+  "source_data_offset": 216208928,
+  "source_tensor_sha256": "bac2813270ffde39205ac8d61a102e286964b7e19135b9d89b81ea2c4989c43b",
+  "dequantized_fp32_sha256": "a125958606ebd6ff70746ae34ef32b9d9ae4f066cdb8d1636e6b87b36b5638ab",
+  "hash_scope": "selected raw quantized tensor bytes and its FP32 reconstruction; not a hash of the entire checkpoint",
+  "weight_min": -4.02978515625,
+  "weight_max": 4.807191848754883,
+  "cache": "build/h3_real/fc2_block0_fp32.pt",
+  "preparation_seconds": 1.01409808700555,
+  "cuda_initialized": false,
+  "scope": "real checkpoint-derived fc2 weights; original GGUF Q5_K precision retained as reference"
+}

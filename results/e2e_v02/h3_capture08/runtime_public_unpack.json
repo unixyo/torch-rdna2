@@ -1,0 +1,48 @@
+[
+  {
+    "verified": false,
+    "reason": "unpack input has no packed predictor lineage",
+    "event": {
+      "event": 8,
+      "kind": "public_unpack_latents",
+      "forward_ordinal": -1,
+      "layer_index": null,
+      "input_shape": [
+        1,
+        1,
+        1434048
+      ],
+      "actual_latent_shapes": [
+        [
+          1,
+          24,
+          37,
+          40,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          207
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          24,
+          37,
+          40,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          207
+        ]
+      ],
+      "linked_packed_input": false
+    }
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "scope": "CPU-only setup/version semantics; no CUDA execution and no production file mutation",
+  "grid": [
+    2,
+    1,
+    6000
+  ],
+  "minimum_public_grid_tokens": 12000,
+  "allocation_probe": {
+    "cpu": {
+      "same_object": true,
+      "actual_device": "cpu",
+      "is_inference": false,
+      "version": {
+        "ok": true,
+        "value": 0
+      }
+    },
+    "cpu:0": {
+      "same_object": false,
+      "actual_device": "cpu",
+      "is_inference": true,
+      "version": {
+        "ok": false,
+        "error_type": "RuntimeError",
+        "error": "Inference tensors do not track version counter."
+      }
+    },
+    "cpu:1": {
+      "same_object": false,
+      "actual_device": "cpu",
+      "is_inference": true,
+      "version": {
+        "ok": false,
+        "error_type": "RuntimeError",
+        "error": "Inference tensors do not track version counter."
+      }
+    },
+    "meta": {
+      "same_object": false,
+      "actual_device": "meta",
+      "is_inference": true,
+      "version": {
+        "ok": false,
+        "error_type": "RuntimeError",
+        "error": "Inference tensors do not track version counter."
+      }
+    }
+  },
+  "outside_plan_lut_inference": false,
+  "outside_plan_counts_inference": false,
+  "factory_inside_inference": {
+    "ok": false,
+    "error_type": "RuntimeError",
+    "error": "Inference tensors do not track version counter."
+  },
+  "outside_setup_validate_inside": {
+    "ok": true,
+    "value": null
+  },
+  "outside_setup_to_cpu_noop_inside": {
+    "ok": true,
+    "value": null
+  },
+  "outside_setup_to_cpu0_allocating_inside": {
+    "ok": false,
+    "error_type": "RuntimeError",
+    "error": "Inference tensors do not track version counter."
+  },
+  "outside_setup_to_meta_allocating_inside": {
+    "ok": false,
+    "error_type": "RuntimeError",
+    "error": "Inference tensors do not track version counter."
+  },
+  "explicit_normal_setup_inside_outer_inference": {
+    "lut_inference": false,
+    "counts_inference": false,
+    "validate": {
+      "ok": true,
+      "value": null
+    }
+  },
+  "ordinary_plan_mutation_inside_inference": {
+    "before_version": 0,
+    "after_version": 1,
+    "validation": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "sparse LUT was modified after validation; rebuild the plan"
+    }
+  },
+  "ordinary_count_mutation_outside_inference": {
+    "before_version": 0,
+    "after_version": 1,
+    "validation": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "sparse LUT was modified after validation; rebuild the plan"
+    }
+  },
+  "cuda_initialized": false
+}

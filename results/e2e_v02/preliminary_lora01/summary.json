@@ -1,0 +1,95 @@
+{
+  "workload": "lora",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "807de39231cbf14c3173d839d52e9bead883e7b9f8af7d3aa54b6cc6fe6c6ef1",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "99e021e0882d317bddb9530f2b51b21b3460f5e14bab7be369f89f03280cc0f3"
+  },
+  "result": {
+    "scope": "full 12-layer transformer + rank16 LoRA training step",
+    "shape": [
+      1,
+      2048,
+      1024,
+      16,
+      64
+    ],
+    "same_initial_weights": true,
+    "comparison": {
+      "a_median_ms": 73.3057746887207,
+      "b_median_ms": 311.2908935546875,
+      "b_over_a": 4.246471643967016,
+      "raw": [
+        {
+          "block": 0,
+          "arm": "A",
+          "ms": 73.32251739501953
+        },
+        {
+          "block": 0,
+          "arm": "B",
+          "ms": 311.2476806640625
+        },
+        {
+          "block": 0,
+          "arm": "B",
+          "ms": 311.3429260253906
+        },
+        {
+          "block": 0,
+          "arm": "A",
+          "ms": 73.28903198242188
+        },
+        {
+          "block": 1,
+          "arm": "B",
+          "ms": 311.3341064453125
+        },
+        {
+          "block": 1,
+          "arm": "A",
+          "ms": 73.15159606933594
+        },
+        {
+          "block": 1,
+          "arm": "A",
+          "ms": 73.96371459960938
+        },
+        {
+          "block": 1,
+          "arm": "B",
+          "ms": 311.1650085449219
+        }
+      ],
+      "rounds": 2,
+      "iterations": 2,
+      "warmup": 2
+    },
+    "incremental_peak_mib": {
+      "ours": 603.0556640625,
+      "math": 4565.6728515625
+    },
+    "finite_grads": {
+      "A": true,
+      "B": true
+    },
+    "gradient_error": {
+      "finite": true,
+      "rmse": 2.8237947474523552e-05,
+      "nrmse": 0.02647604663409469,
+      "max_abs": 0.00041052233427762985,
+      "snr_db": 31.542937252604194,
+      "psnr_unit_db": 90.98333747880986,
+      "bit_equal": false
+    },
+    "deterministic_parameter_update": true,
+    "deterministic_gradients": true,
+    "dispatch": {
+      "fwd": 168,
+      "bwd": 154,
+      "fallback": 144
+    }
+  },
+  "binaries_unchanged": true
+}

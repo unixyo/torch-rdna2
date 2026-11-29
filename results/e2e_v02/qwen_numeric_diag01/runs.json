@@ -1,0 +1,760 @@
+[
+  {
+    "index": 0,
+    "mode": "warm_rdna2",
+    "warmup": true,
+    "success": true,
+    "wall": {
+      "denoise_s": 13.990698512992822,
+      "peak_alloc_mib": 4095.34814453125,
+      "vae_s": 0.9442765989952022
+    },
+    "request_s": 25.670834871998522,
+    "dispatch": {
+      "fallback": 0,
+      "fwd": 128,
+      "bwd": 0
+    },
+    "hits": {
+      "int8_gemm": 192,
+      "qwen_model_adapter": 128,
+      "qwen_H32_Sq8_Sk8": 32,
+      "qwen_H32_Sq2400_Sk2408": 32,
+      "qwen_H32_Sq156_Sk2564": 32,
+      "qwen_H32_Sq2400_Sk4964": 32
+    },
+    "conv_lowering": {
+      "lowered": 716,
+      "fallback": 0
+    },
+    "int8_parity": [
+      {
+        "shape": [
+          [
+            4964,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          "torch.float32",
+          false,
+          false
+        ],
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      {
+        "shape": [
+          [
+            4964,
+            4096
+          ],
+          [
+            24576,
+            4096
+          ],
+          "torch.float32",
+          false,
+          false
+        ],
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      {
+        "shape": [
+          [
+            4964,
+            12288
+          ],
+          [
+            4096,
+            12288
+          ],
+          "torch.float32",
+          false,
+          false
+        ],
+        "bit_equal": true,
+        "max_abs": 0.0
+      }
+    ],
+    "qwen_numeric": [
+      {
+        "index": 0,
+        "scope": "first observed call of this shape/precision contract, not every layer or step",
+        "shape_q": [
+          1,
+          8,
+          4096
+        ],
+        "shape_k": [
+          1,
+          8,
+          4096
+        ],
+        "shape_v": [
+          1,
+          8,
+          4096
+        ],
+        "heads": 32,
+        "input_dtype": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "original_strides": [
+          [
+            32768,
+            4096,
+            1
+          ],
+          [
+            32768,
+            4096,
+            1
+          ],
+          [
+            32768,
+            4096,
+            1
+          ]
+        ],
+        "bhsd_strides": [
+          [
+            32768,
+            128,
+            4096,
+            1
+          ],
+          [
+            32768,
+            128,
+            4096,
+            1
+          ],
+          [
+            32768,
+            128,
+            4096,
+            1
+          ]
+        ],
+        "scale_argument": null,
+        "effective_sdpa_scale": 0.08838834764831845,
+        "attn_precision": "None",
+        "extra_kwargs": {
+          "transformer_options": "{'qwen_image21_cache': {'device': 'cpu', 'dtype': 'default'}, 'wrappers': {}, 'callbacks': {}, 'sample_sigmas': tensor([1., 0.], device='cuda:0'), 'cond_or_uncond': [0], 'uuids': [UUID('e6f4ff1d-f294-4449-8fc9-519bd49822e4')], 'sigmas': tensor([1.], device='cuda:0'), 'prefetch_dynamic_vbars': True, 'total_blocks': 32, 'block_type': 'single', 'block_index': 0}"
+        },
+        "mask": {
+          "shape": [
+            8,
+            8
+          ],
+          "dtype": "torch.bool"
+        },
+        "ambient_autocast": {
+          "enabled": false,
+          "dtype": "torch.float16",
+          "float32_matmul_precision": "highest"
+        },
+        "reference_dispatch_delta": {
+          "fallback": 0,
+          "fwd": 0,
+          "bwd": 0
+        },
+        "hook_config_restored": true,
+        "output_dtype": {
+          "native": "torch.float32",
+          "adapter_math": "torch.float32",
+          "rdna2": "torch.float32"
+        },
+        "adapter_math_vs_native": {
+          "finite": true,
+          "rmse": 0.18698352071392707,
+          "nrmse": 0.525863546105188,
+          "max_abs": 2.669314354658127,
+          "snr_db": 5.582538685806958,
+          "psnr_unit_db": 14.563933342892831,
+          "bit_equal": false
+        },
+        "adapter_math_cast_vs_native": {
+          "finite": true,
+          "rmse": 0.18698352071392707,
+          "nrmse": 0.525863546105188,
+          "max_abs": 2.669314354658127,
+          "snr_db": 5.582538685806958,
+          "psnr_unit_db": 14.563933342892831,
+          "bit_equal": false
+        },
+        "rdna2_vs_native": {
+          "finite": true,
+          "rmse": 0.1869881712243201,
+          "nrmse": 0.5258766249790757,
+          "max_abs": 2.6692755222320557,
+          "snr_db": 5.5823226597231255,
+          "psnr_unit_db": 14.563717316808999,
+          "bit_equal": false
+        },
+        "rdna2_vs_adapter_math": {
+          "finite": true,
+          "rmse": 0.00010279662652743288,
+          "nrmse": 0.0002587829477741709,
+          "max_abs": 0.0016918182373046875,
+          "snr_db": 71.74128688862712,
+          "psnr_unit_db": 79.76042274661256,
+          "bit_equal": false
+        },
+        "rounded_qkv_math_vs_adapter_math": {
+          "finite": true,
+          "rmse": 9.957302757737713e-05,
+          "nrmse": 0.00025066777447600307,
+          "max_abs": 0.0016908645629882812,
+          "snr_db": 72.01802989577168,
+          "psnr_unit_db": 80.03716575375712,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math": {
+          "finite": true,
+          "rmse": 1.976322446966922e-05,
+          "nrmse": 4.975271284168027e-05,
+          "max_abs": 0.0006364583969116211,
+          "snr_db": 86.06366467422417,
+          "psnr_unit_db": 94.08284393268083,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math_output_cast": {
+          "finite": true,
+          "rmse": 1.976322446966922e-05,
+          "nrmse": 4.975271284168027e-05,
+          "max_abs": 0.0006364583969116211,
+          "snr_db": 86.06366467422417,
+          "psnr_unit_db": 94.08284393268083,
+          "bit_equal": false
+        },
+        "input_range": [
+          {
+            "min": -9.492079734802246,
+            "max": 9.699943542480469,
+            "rms": 1.2222206592559814
+          },
+          {
+            "min": -11.885558128356934,
+            "max": 16.191421508789062,
+            "rms": 1.2809851169586182
+          },
+          {
+            "min": -26.553396224975586,
+            "max": 18.171953201293945,
+            "rms": 0.6358970403671265
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "scope": "first observed call of this shape/precision contract, not every layer or step",
+        "shape_q": [
+          1,
+          2400,
+          4096
+        ],
+        "shape_k": [
+          1,
+          2408,
+          4096
+        ],
+        "shape_v": [
+          1,
+          2408,
+          4096
+        ],
+        "heads": 32,
+        "input_dtype": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "original_strides": [
+          [
+            9830400,
+            4096,
+            1
+          ],
+          [
+            9863168,
+            4096,
+            1
+          ],
+          [
+            9863168,
+            4096,
+            1
+          ]
+        ],
+        "bhsd_strides": [
+          [
+            9830400,
+            128,
+            4096,
+            1
+          ],
+          [
+            9863168,
+            128,
+            4096,
+            1
+          ],
+          [
+            9863168,
+            128,
+            4096,
+            1
+          ]
+        ],
+        "scale_argument": null,
+        "effective_sdpa_scale": 0.08838834764831845,
+        "attn_precision": "None",
+        "extra_kwargs": {
+          "transformer_options": "{'qwen_image21_cache': {'device': 'cpu', 'dtype': 'default'}, 'wrappers': {}, 'callbacks': {}, 'sample_sigmas': tensor([1., 0.], device='cuda:0'), 'cond_or_uncond': [0], 'uuids': [UUID('e6f4ff1d-f294-4449-8fc9-519bd49822e4')], 'sigmas': tensor([1.], device='cuda:0'), 'prefetch_dynamic_vbars': True, 'total_blocks': 32, 'block_type': 'single', 'block_index': 0}"
+        },
+        "mask": null,
+        "ambient_autocast": {
+          "enabled": false,
+          "dtype": "torch.float16",
+          "float32_matmul_precision": "highest"
+        },
+        "reference_dispatch_delta": {
+          "fallback": 0,
+          "fwd": 0,
+          "bwd": 0
+        },
+        "hook_config_restored": true,
+        "output_dtype": {
+          "native": "torch.float32",
+          "adapter_math": "torch.float32",
+          "rdna2": "torch.float32"
+        },
+        "adapter_math_vs_native": {
+          "finite": true,
+          "rmse": 1.5154127404899917e-07,
+          "nrmse": 4.847155518161697e-07,
+          "max_abs": 1.4662742614746094e-05,
+          "snr_db": 126.29026091936389,
+          "psnr_unit_db": 136.38938131677153,
+          "bit_equal": false
+        },
+        "adapter_math_cast_vs_native": {
+          "finite": true,
+          "rmse": 1.5154127404899917e-07,
+          "nrmse": 4.847155518161697e-07,
+          "max_abs": 1.4662742614746094e-05,
+          "snr_db": 126.29026091936389,
+          "psnr_unit_db": 136.38938131677153,
+          "bit_equal": false
+        },
+        "rdna2_vs_native": {
+          "finite": true,
+          "rmse": 7.041302659299332e-05,
+          "nrmse": 0.0002252210775859898,
+          "max_abs": 0.002180337905883789,
+          "snr_db": 72.94781935892401,
+          "psnr_unit_db": 83.04693975633164,
+          "bit_equal": false
+        },
+        "rdna2_vs_adapter_math": {
+          "finite": true,
+          "rmse": 7.041483220794196e-05,
+          "nrmse": 0.0002252268522340726,
+          "max_abs": 0.0021750926971435547,
+          "snr_db": 72.94759665635338,
+          "psnr_unit_db": 83.04671702522846,
+          "bit_equal": false
+        },
+        "rounded_qkv_math_vs_adapter_math": {
+          "finite": true,
+          "rmse": 6.955828587745646e-05,
+          "nrmse": 0.00022248712783569312,
+          "max_abs": 0.002158939838409424,
+          "snr_db": 73.05390220796583,
+          "psnr_unit_db": 83.1530225768409,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math": {
+          "finite": true,
+          "rmse": 1.094303942462943e-05,
+          "nrmse": 3.500233440920751e-05,
+          "max_abs": 0.0002518892288208008,
+          "snr_db": 89.11805980600636,
+          "psnr_unit_db": 99.21724072273499,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math_output_cast": {
+          "finite": true,
+          "rmse": 1.094303942462943e-05,
+          "nrmse": 3.500233440920751e-05,
+          "max_abs": 0.0002518892288208008,
+          "snr_db": 89.11805980600636,
+          "psnr_unit_db": 99.21724072273499,
+          "bit_equal": false
+        },
+        "input_range": [
+          {
+            "min": -21.6181640625,
+            "max": 19.762313842773438,
+            "rms": 1.4499343633651733
+          },
+          {
+            "min": -11.885558128356934,
+            "max": 16.191421508789062,
+            "rms": 1.0379447937011719
+          },
+          {
+            "min": -26.553396224975586,
+            "max": 18.171953201293945,
+            "rms": 1.3355509042739868
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "scope": "first observed call of this shape/precision contract, not every layer or step",
+        "shape_q": [
+          1,
+          156,
+          4096
+        ],
+        "shape_k": [
+          1,
+          2564,
+          4096
+        ],
+        "shape_v": [
+          1,
+          2564,
+          4096
+        ],
+        "heads": 32,
+        "input_dtype": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "original_strides": [
+          [
+            638976,
+            4096,
+            1
+          ],
+          [
+            10502144,
+            4096,
+            1
+          ],
+          [
+            10502144,
+            4096,
+            1
+          ]
+        ],
+        "bhsd_strides": [
+          [
+            638976,
+            128,
+            4096,
+            1
+          ],
+          [
+            10502144,
+            128,
+            4096,
+            1
+          ],
+          [
+            10502144,
+            128,
+            4096,
+            1
+          ]
+        ],
+        "scale_argument": null,
+        "effective_sdpa_scale": 0.08838834764831845,
+        "attn_precision": "None",
+        "extra_kwargs": {
+          "transformer_options": "{'qwen_image21_cache': {'device': 'cpu', 'dtype': 'default'}, 'wrappers': {}, 'callbacks': {}, 'sample_sigmas': tensor([1., 0.], device='cuda:0'), 'cond_or_uncond': [0], 'uuids': [UUID('e6f4ff1d-f294-4449-8fc9-519bd49822e4')], 'sigmas': tensor([1.], device='cuda:0'), 'prefetch_dynamic_vbars': True, 'total_blocks': 32, 'block_type': 'single', 'block_index': 0}"
+        },
+        "mask": {
+          "shape": [
+            156,
+            2564
+          ],
+          "dtype": "torch.bool"
+        },
+        "ambient_autocast": {
+          "enabled": false,
+          "dtype": "torch.float16",
+          "float32_matmul_precision": "highest"
+        },
+        "reference_dispatch_delta": {
+          "fallback": 0,
+          "fwd": 0,
+          "bwd": 0
+        },
+        "hook_config_restored": true,
+        "output_dtype": {
+          "native": "torch.float32",
+          "adapter_math": "torch.float32",
+          "rdna2": "torch.float32"
+        },
+        "adapter_math_vs_native": {
+          "finite": true,
+          "rmse": 0.21282613193817854,
+          "nrmse": 0.3905412582266827,
+          "max_abs": 5.48432183265686,
+          "snr_db": 8.166661577670904,
+          "psnr_unit_db": 13.43950096177091,
+          "bit_equal": false
+        },
+        "adapter_math_cast_vs_native": {
+          "finite": true,
+          "rmse": 0.21282613193817854,
+          "nrmse": 0.3905412582266827,
+          "max_abs": 5.48432183265686,
+          "snr_db": 8.166661577670904,
+          "psnr_unit_db": 13.43950096177091,
+          "bit_equal": false
+        },
+        "rdna2_vs_native": {
+          "finite": true,
+          "rmse": 0.21282242815392877,
+          "nrmse": 0.39053446169024264,
+          "max_abs": 5.48386287689209,
+          "snr_db": 8.166812738343129,
+          "psnr_unit_db": 13.439652122443135,
+          "bit_equal": false
+        },
+        "rdna2_vs_adapter_math": {
+          "finite": true,
+          "rmse": 0.00019472351480735638,
+          "nrmse": 0.00034553542608971023,
+          "max_abs": 0.0065860748291015625,
+          "snr_db": 69.23014839754347,
+          "psnr_unit_db": 74.21163199841997,
+          "bit_equal": false
+        },
+        "rounded_qkv_math_vs_adapter_math": {
+          "finite": true,
+          "rmse": 0.00019008903703688257,
+          "nrmse": 0.000337311579818713,
+          "max_abs": 0.0064373016357421875,
+          "snr_db": 69.43937498676773,
+          "psnr_unit_db": 74.42085858764422,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math": {
+          "finite": true,
+          "rmse": 4.337406563146052e-05,
+          "nrmse": 7.696776080719673e-05,
+          "max_abs": 0.0007824897766113281,
+          "snr_db": 82.27382296030684,
+          "psnr_unit_db": 87.25539735432527,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math_output_cast": {
+          "finite": true,
+          "rmse": 4.337406563146052e-05,
+          "nrmse": 7.696776080719673e-05,
+          "max_abs": 0.0007824897766113281,
+          "snr_db": 82.27382296030684,
+          "psnr_unit_db": 87.25539735432527,
+          "bit_equal": false
+        },
+        "input_range": [
+          {
+            "min": -11.90636157989502,
+            "max": 11.530284881591797,
+            "rms": 1.1882401704788208
+          },
+          {
+            "min": -24.036333084106445,
+            "max": 21.759069442749023,
+            "rms": 1.0469294786453247
+          },
+          {
+            "min": -26.553396224975586,
+            "max": 18.171953201293945,
+            "rms": 1.3372986316680908
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "scope": "first observed call of this shape/precision contract, not every layer or step",
+        "shape_q": [
+          1,
+          2400,
+          4096
+        ],
+        "shape_k": [
+          1,
+          4964,
+          4096
+        ],
+        "shape_v": [
+          1,
+          4964,
+          4096
+        ],
+        "heads": 32,
+        "input_dtype": [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ],
+        "original_strides": [
+          [
+            9830400,
+            4096,
+            1
+          ],
+          [
+            20332544,
+            4096,
+            1
+          ],
+          [
+            20332544,
+            4096,
+            1
+          ]
+        ],
+        "bhsd_strides": [
+          [
+            9830400,
+            128,
+            4096,
+            1
+          ],
+          [
+            20332544,
+            128,
+            4096,
+            1
+          ],
+          [
+            20332544,
+            128,
+            4096,
+            1
+          ]
+        ],
+        "scale_argument": null,
+        "effective_sdpa_scale": 0.08838834764831845,
+        "attn_precision": "None",
+        "extra_kwargs": {
+          "transformer_options": "{'qwen_image21_cache': {'device': 'cpu', 'dtype': 'default'}, 'wrappers': {}, 'callbacks': {}, 'sample_sigmas': tensor([1., 0.], device='cuda:0'), 'cond_or_uncond': [0], 'uuids': [UUID('e6f4ff1d-f294-4449-8fc9-519bd49822e4')], 'sigmas': tensor([1.], device='cuda:0'), 'prefetch_dynamic_vbars': True, 'total_blocks': 32, 'block_type': 'single', 'block_index': 0}"
+        },
+        "mask": null,
+        "ambient_autocast": {
+          "enabled": false,
+          "dtype": "torch.float16",
+          "float32_matmul_precision": "highest"
+        },
+        "reference_dispatch_delta": {
+          "fallback": 0,
+          "fwd": 0,
+          "bwd": 0
+        },
+        "hook_config_restored": true,
+        "output_dtype": {
+          "native": "torch.float32",
+          "adapter_math": "torch.float32",
+          "rdna2": "torch.float32"
+        },
+        "adapter_math_vs_native": {
+          "finite": true,
+          "rmse": 1.9398041409975868e-07,
+          "nrmse": 9.652286622852884e-07,
+          "max_abs": 1.3500452041625977e-05,
+          "snr_db": 120.30739580556094,
+          "psnr_unit_db": 134.2448423578702,
+          "bit_equal": false
+        },
+        "adapter_math_cast_vs_native": {
+          "finite": true,
+          "rmse": 1.9398041409975868e-07,
+          "nrmse": 9.652286622852884e-07,
+          "max_abs": 1.3500452041625977e-05,
+          "snr_db": 120.30739580556094,
+          "psnr_unit_db": 134.2448423578702,
+          "bit_equal": false
+        },
+        "rdna2_vs_native": {
+          "finite": true,
+          "rmse": 7.657354142683849e-05,
+          "nrmse": 0.00038102288471177347,
+          "max_abs": 0.004815816879272461,
+          "snr_db": 68.38097878540773,
+          "psnr_unit_db": 82.31842533771697,
+          "bit_equal": false
+        },
+        "rdna2_vs_adapter_math": {
+          "finite": true,
+          "rmse": 7.657449978012697e-05,
+          "nrmse": 0.0003810276559696593,
+          "max_abs": 0.004815816879272461,
+          "snr_db": 68.38087001934244,
+          "psnr_unit_db": 82.31831663047092,
+          "bit_equal": false
+        },
+        "rounded_qkv_math_vs_adapter_math": {
+          "finite": true,
+          "rmse": 7.530524029889088e-05,
+          "nrmse": 0.00037471193773001935,
+          "max_abs": 0.004825592041015625,
+          "snr_db": 68.52604941500218,
+          "psnr_unit_db": 82.46349602613066,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math": {
+          "finite": true,
+          "rmse": 1.348045196483454e-05,
+          "nrmse": 6.707777802324169e-05,
+          "max_abs": 0.0008399486541748047,
+          "snr_db": 83.46842663993195,
+          "psnr_unit_db": 97.40591093562357,
+          "bit_equal": false
+        },
+        "rdna2_vs_rounded_qkv_math_output_cast": {
+          "finite": true,
+          "rmse": 1.348045196483454e-05,
+          "nrmse": 6.707777802324169e-05,
+          "max_abs": 0.0008399486541748047,
+          "snr_db": 83.46842663993195,
+          "psnr_unit_db": 97.40591093562357,
+          "bit_equal": false
+        },
+        "input_range": [
+          {
+            "min": -25.57364845275879,
+            "max": 25.295804977416992,
+            "rms": 1.4728633165359497
+          },
+          {
+            "min": -24.036333084106445,
+            "max": 21.759069442749023,
+            "rms": 1.0424195528030396
+          },
+          {
+            "min": -53.71918869018555,
+            "max": 48.768585205078125,
+            "rms": 2.837789297103882
+          }
+        ]
+      }
+    ],
+    "rgb_sha256": "b8bf123749fb5e96411324bc466e5f172b07a96a04449756b0bf4de9f804365c",
+    "latent_sha256": "3d446359ab88723c4809501f1570b482278850a9f9b1ce73ad434e3ccf1ddcb3"
+  }
+]

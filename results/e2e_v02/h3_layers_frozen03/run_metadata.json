@@ -1,0 +1,9 @@
+{
+  "workload": "h3",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "49b6a7f83fcf68e16fab16603d409287550ac04bce85775405610dbdc053a12a",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158"
+  }
+}

@@ -10,8 +10,23 @@ from __future__ import annotations
 from contextlib import contextmanager
 from typing import Any, Iterator
 
-from . import conv, int8, norm_optim, runtime, sdpa, sparse
+from . import brick, comfy, comfy_gguf, conv, fused, gguf, int8, norm_optim, runtime, sdpa, sparse, varlen
+from .comfy import (
+    ComfyBridgeHandle,
+    ComfyGGUFHandle,
+    comfy_gguf_bridge,
+    install_comfy_gguf_bridge,
+    comfy_bridge,
+    comfy_bridge_status,
+    evict_zombie_vram,
+    install_comfy_bridge,
+    remove_comfy_bridge,
+)
 from .conv import conv1d_direct, unit_temporal_conv2d
+from .gguf import gguf_linear, quantize_q8_1
+from .brick import BrickSparseConfig, BrickSparsePlan, make_brick_sparse_plan, brick_sparse_sage_attention
+from .fused import head_rmsnorm_rope, head_rmsnorm_rope_, nd_rope_frequencies
+from .varlen import flash_attention_varlen, sliding_window_attention
 from .int8 import convrot256_quant, int8_gemm_dequant
 from .norm_optim import ExactFP64AdamW, l2norm_scale, rmsnorm, swiglu
 from .runtime import check_miopen_guards, device_profile, doctor_report, is_rdna2_device
@@ -27,7 +42,7 @@ from .sparse import (
     make_video_sparse_plan,
 )
 
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 
 
 class EnableHandle:
@@ -111,6 +126,17 @@ __all__ = [
     "check_miopen_guards",
     "doctor_report",
     "flash_attention",
+    "flash_attention_varlen",
+    "sliding_window_attention",
+    "head_rmsnorm_rope",
+    "head_rmsnorm_rope_",
+    "nd_rope_frequencies",
+    "gguf_linear",
+    "quantize_q8_1",
+    "BrickSparseConfig",
+    "BrickSparsePlan",
+    "make_brick_sparse_plan",
+    "brick_sparse_sage_attention",
     "sage_attention",
     "pope_attention",
     "SparseSchedule",
@@ -129,6 +155,21 @@ __all__ = [
     "swiglu",
     "l2norm_scale",
     "ExactFP64AdamW",
+    "ComfyBridgeHandle",
+    "ComfyGGUFHandle",
+    "comfy_gguf_bridge",
+    "install_comfy_gguf_bridge",
+    "install_comfy_bridge",
+    "remove_comfy_bridge",
+    "comfy_bridge",
+    "comfy_bridge_status",
+    "evict_zombie_vram",
+    "comfy",
+    "comfy_gguf",
+    "brick",
+    "fused",
+    "gguf",
+    "varlen",
     "sdpa",
     "sparse",
     "int8",

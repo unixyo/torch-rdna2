@@ -1,0 +1,7 @@
+{
+  "validated": true,
+  "report": "results/e2e_v02/h3_rms_rope_public_gpu.json",
+  "sha256": "fb81ff6b6264b7a6ccf3e2e1bcd5732825280a8a060f10860c4ecb5786570ff4",
+  "schema": "comfy_kitchen::rms_rope_split_half_(Tensor(a0!) q, Tensor(a1!) k, Tensor freqs_cis, Tensor q_scale, Tensor? k_scale=None, float epsilon=9.9999999999999995e-07, SymInt rot_dim=0) -> ()",
+  "comfy_kitchen_version": "0.2.35"
+}

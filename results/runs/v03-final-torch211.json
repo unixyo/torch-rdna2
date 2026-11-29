@@ -1,0 +1,61 @@
+{
+  "schema": 3,
+  "label": "v03-final-torch211",
+  "command": [
+    "external/python",
+    "-B",
+    "scripts/run_tests_v03.py",
+    "--out",
+    "results/v03_suite_torch211.json",
+    "--seed",
+    "20261129"
+  ],
+  "time_start": 1795946193.597696,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 0,
+  "allow_binary_change": false,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795946193.597736,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "post": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "binary_sha256_after": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "binaries_unchanged": true,
+  "time_end": 1795946199.2636461,
+  "log_sha256": "80afc9448befa0adf46e7427a31bbef38762d12001159326a86aaf8f61900e36"
+}

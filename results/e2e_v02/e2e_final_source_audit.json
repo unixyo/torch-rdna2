@@ -1,0 +1,132 @@
+{
+  "scope": "Final owned E2E source AST and SPDX inspection; no imports or GPU calls",
+  "all_passed": true,
+  "files": [
+    {
+      "path": "scripts/bench_e2e_generation_v02.py",
+      "bytes": 18979,
+      "sha256": "68d1c4956e48cdcee08c22639e813caab9d567fd49332b1d8d9960b714ac952a",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/bench_e2e_v02.py",
+      "bytes": 21374,
+      "sha256": "fefd1b7d118a0c506bcccb28d4d5622989d8f5ba88f5240c40c2addc2071f634",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/bench_prior_art_v02.py",
+      "bytes": 6851,
+      "sha256": "5c084e53b095ac40e052aab697f9feec9465102d995cf96576857eec81995535",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/v02_bench_common.py",
+      "bytes": 3889,
+      "sha256": "8c819b58b5030d3ca2816e2b55161e731d3c94abb053ded77615b401b438cb0a",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/v02_qwen_adapter.py",
+      "bytes": 3072,
+      "sha256": "444f475bc2a4992b39d5badac2d7509a10d92c43685bc159c928ed6f8455eaff",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/v02_local_runtime.py",
+      "bytes": 1370,
+      "sha256": "e96400aee6c5ee87d33116e853e2efb91cd719f709cc9a7b12af4490b7773bdb",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/v02_qwen_diagnostic.py",
+      "bytes": 5144,
+      "sha256": "5bc4b902b0f057dcdb05a64b30fb89019f6bca996ec69d0de1557d77a7309331",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/analyze_qwen_mask_v02.py",
+      "bytes": 2486,
+      "sha256": "cf7babebe5f971e171f87924b2bc7915f5383ebcb85ed50efdafcc0af7a69e9e",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/capture_h3_qkv_v02.py",
+      "bytes": 33644,
+      "sha256": "ce1d0f22e09e2399afa25ced0994c428a571e07da2d9c26b38a2bb6ac1716a65",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/inspect_h3_video_v02.py",
+      "bytes": 2270,
+      "sha256": "d82694ffeacd51b7ed0fe037cc06a5a03d6a9889c98908b741fae11a3dd7331e",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/v02_runtime_observer.py",
+      "bytes": 45996,
+      "sha256": "14af50ae740d00a72bd853e0417a5528656bed87054a9269d133183c7f16812b",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/v02_rms_rope_public_bridge.py",
+      "bytes": 7075,
+      "sha256": "be199b212477e091a5af70caf0894ab074554a6c5ae0011e4406103a10e60963",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/test_runtime_observer_v02.py",
+      "bytes": 4394,
+      "sha256": "83cc902fb6492d2b8dace0b36557742a42b719b0ec714e45aabb0c8d3d7c82de",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/test_packed_observer_v02.py",
+      "bytes": 5313,
+      "sha256": "52d4c9261198f5d2ccd4fb0b71e686de1b62f7e92ab08f54411f6aa222e64c99",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/test_scatter_observer_v02.py",
+      "bytes": 3350,
+      "sha256": "6d5018792381e19ecb5d0dd18db7293dfb8eebc395d42b2a34068ec44336a435",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/test_row_view_observer_v02.py",
+      "bytes": 4097,
+      "sha256": "ca4207fafcafab27d6723ffd70f59ca121fb341be6c19bccca8c40c3981de917",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/test_axis_observer_cpu_v02.py",
+      "bytes": 2636,
+      "sha256": "ec1309232cf2fa05b434d71f8957b27b91866397b18b25084a99000329be88ac",
+      "syntax": true,
+      "mit_header": true
+    },
+    {
+      "path": "scripts/test_rms_rope_bridge_cpu_v02.py",
+      "bytes": 2597,
+      "sha256": "697ee45aa1fa90a95efa1269be55580edaa66577d24844ba14fe361d898ff9fb",
+      "syntax": true,
+      "mit_header": true
+    }
+  ]
+}

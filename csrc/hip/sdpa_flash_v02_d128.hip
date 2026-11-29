@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <type_traits>
+#include "sdpa_sequence_v03.h"
 
 namespace {
 
@@ -135,7 +136,7 @@ __device__ __forceinline__ float exp2_fast_v02(float x) {
 #endif
 }
 
-template <int D, int IO_DTYPE, bool CAUSAL, bool WRITE_LSE, bool HAS_MASK>
+template <int D, int IO_DTYPE, bool CAUSAL, bool WRITE_LSE, bool HAS_MASK, bool PACKED = false, bool WINDOW = false>
 __attribute__((amdgpu_waves_per_eu(4, 4)))
 __launch_bounds__(256)
 __global__ void rdna2_sdpa_v02_d128_kernel(
@@ -147,7 +148,8 @@ __global__ void rdna2_sdpa_v02_d128_kernel(
     int Hq, int gqa_ratio, int NQ, int NK,
     float sm_scale_log2e,
     const void* __restrict__ Mask, int mask_dtype,
-    size_t m_sb, size_t m_sh, size_t m_sq, size_t m_sk
+    size_t m_sb, size_t m_sh, size_t m_sq, size_t m_sk,
+    Rdna2SequenceV03 seq
 ) {
     constexpr int BM = 128;
     constexpr int BN = 128;
@@ -159,10 +161,17 @@ __global__ void rdna2_sdpa_v02_d128_kernel(
     __shared__ uint32_t qlds[F * BM];   // 32 KiB (D=128, BM=128)
     __shared__ uint32_t kvlds[F * BN];  // 32 KiB (D=128, BN=128) — aliased K then V
 
-    const int q_blk = blockIdx.x;
-    const int hq    = blockIdx.y;
-    const int b     = blockIdx.z;
+    const int q_blk = CAUSAL ? static_cast<int>((gridDim.z - 1u) - blockIdx.z) : static_cast<int>(blockIdx.x);
+    const int hq    = CAUSAL ? static_cast<int>(blockIdx.x) : static_cast<int>(blockIdx.y);
+    const int b     = CAUSAL ? static_cast<int>(blockIdx.y) : static_cast<int>(blockIdx.z);
     const int hk    = (gqa_ratio == 1) ? hq : (hq / gqa_ratio);
+    int q0=0,k0=0;
+    if constexpr (PACKED) {
+        if (*seq.status != 0) return;
+        q0=seq.cu_q[b]; k0=seq.cu_k[b];
+        NQ=seq.cu_q[b+1]-q0; NK=seq.cu_k[b+1]-k0;
+        if (q_blk*BM >= NQ) return;
+    }
 
     const int tid = threadIdx.x;
     const int ty  = tid >> 4;   // 0..15 (Q group of 8 rows)
@@ -171,10 +180,10 @@ __global__ void rdna2_sdpa_v02_d128_kernel(
     const int ko  = tx * 8;     // 0, 8, ..., 120 (8-aligned)
     const int q_start = q_blk * BM;
 
-    const size_t q_head = static_cast<size_t>(b) * q_sb + static_cast<size_t>(hq) * q_sh;
-    const size_t k_head = static_cast<size_t>(b) * k_sb + static_cast<size_t>(hk) * k_sh;
-    const size_t v_head = static_cast<size_t>(b) * v_sb + static_cast<size_t>(hk) * v_sh;
-    const size_t o_head = static_cast<size_t>(b) * o_sb + static_cast<size_t>(hq) * o_sh;
+    const size_t q_head = (PACKED ? static_cast<size_t>(q0) * q_ss : static_cast<size_t>(b) * q_sb) + static_cast<size_t>(hq) * q_sh;
+    const size_t k_head = (PACKED ? static_cast<size_t>(k0) * k_ss : static_cast<size_t>(b) * k_sb) + static_cast<size_t>(hk) * k_sh;
+    const size_t v_head = (PACKED ? static_cast<size_t>(k0) * v_ss : static_cast<size_t>(b) * v_sb) + static_cast<size_t>(hk) * v_sh;
+    const size_t o_head = (PACKED ? static_cast<size_t>(q0) * o_ss : static_cast<size_t>(b) * o_sb) + static_cast<size_t>(hq) * o_sh;
 
     // 1. Cooperative 128-bit strided load of Q[q_start..q_start+127] -> qlds
     constexpr int T_PER_ROW = D / 8;            // 16 (D=128) or 8 (D=64)
@@ -211,7 +220,12 @@ __global__ void rdna2_sdpa_v02_d128_kernel(
         ntiles = (min(NK, q_start + BM) + BN - 1) / BN;
     }
 
-    for (int tile = 0; tile < ntiles; ++tile) {
+    int first_tile=0;
+    if constexpr (WINDOW) {
+        if(seq.left>=0) first_tile=max(0,q_start-seq.left)/BN;
+        if(seq.right>=0) ntiles=min(ntiles,(min(NK,q_start+BM+seq.right)+BN-1)/BN);
+    }
+    for (int tile = first_tile; tile < ntiles; ++tile) {
         const int ks0 = tile * BN;
 
         // 2. Cooperative 128-bit strided load of K[ks0..ks0+127] -> kvlds
@@ -325,6 +339,7 @@ __global__ void rdna2_sdpa_v02_d128_kernel(
                 bool ok = true;
                 if (need_tail) ok = (kc < NK);
                 if (need_causal) ok = ok && (kc <= qr);
+                if constexpr (WINDOW) ok = ok && rdna2_window_ok_v03(qr,kc,seq);
                 float bias=0.0f;
                 if constexpr(HAS_MASK) {
                     if(qr<NQ && kc<NK) {
@@ -860,7 +875,7 @@ __global__ void rdna2_sdpa_v02_d128_kernel(
             if (tx == 0 && LSE != nullptr) {
                 // Store log2-space LSE matching fa2_v2_bwd's exp2_fast_v02(s * log2e - lse) contract
                 const float lse_log2 = (l[i] > 0.0f) ? (m[i]*(HAS_MASK?1.4426950408889634f:1.0f) + __log2f(l[i])) : 1.0e30f;
-                LSE[(static_cast<size_t>(b) * Hq + hq) * NQ + qr] = lse_log2;
+                LSE[PACKED ? static_cast<size_t>(hq)*seq.total_q+q0+qr : (static_cast<size_t>(b)*Hq+hq)*NQ+qr] = lse_log2;
             }
         }
     }
@@ -876,7 +891,7 @@ static bool sdpa_v2_aligned(int io_dtype, const void* ptr, size_t sb, size_t sh,
     return true;
 }
 
-template <int D, int IO_DTYPE, bool HAS_MASK>
+template <int D, int IO_DTYPE, bool HAS_MASK, bool PACKED = false, bool WINDOW = false>
 static int launch_sdpa_v2_typed(
     const void* Q, size_t q_sb, size_t q_sh, size_t q_ss,
     const void* K, size_t k_sb, size_t k_sh, size_t k_ss,
@@ -885,26 +900,28 @@ static int launch_sdpa_v2_typed(
     float* LSE,
     int B, int Hq, int gqa_ratio, int NQ, int NK,
     int causal, float sm_scale_log2e, hipStream_t stream,
-    const void* Mask, int mask_dtype, size_t m_sb, size_t m_sh, size_t m_sq, size_t m_sk
+    const void* Mask, int mask_dtype, size_t m_sb, size_t m_sh, size_t m_sq, size_t m_sk,
+    Rdna2SequenceV03 seq = {}
 ) {
-    dim3 grid((NQ + 127) / 128, Hq, B);
+    const int n_qblk = (NQ + 127) / 128;
+    const dim3 grid = causal ? dim3(Hq, B, n_qblk) : dim3(n_qblk, Hq, B);
     const bool wl = (LSE != nullptr);
     if (!causal && !wl) {
-        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, false, false, HAS_MASK>),
+        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, false, false, HAS_MASK, PACKED, WINDOW>),
             grid, dim3(256), 0, stream, Q, q_sb, q_sh, q_ss, K, k_sb, k_sh, k_ss,
-            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
+            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk,seq);
     } else if (!causal && wl) {
-        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, false, true, HAS_MASK>),
+        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, false, true, HAS_MASK, PACKED, WINDOW>),
             grid, dim3(256), 0, stream, Q, q_sb, q_sh, q_ss, K, k_sb, k_sh, k_ss,
-            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
+            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk,seq);
     } else if (causal && !wl) {
-        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, true, false, HAS_MASK>),
+        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, true, false, HAS_MASK, PACKED, WINDOW>),
             grid, dim3(256), 0, stream, Q, q_sb, q_sh, q_ss, K, k_sb, k_sh, k_ss,
-            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
+            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk,seq);
     } else {
-        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, true, true, HAS_MASK>),
+        hipLaunchKernelGGL((rdna2_sdpa_v02_d128_kernel<D, IO_DTYPE, true, true, HAS_MASK, PACKED, WINDOW>),
             grid, dim3(256), 0, stream, Q, q_sb, q_sh, q_ss, K, k_sb, k_sh, k_ss,
-            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
+            V, v_sb, v_sh, v_ss, O, o_sb, o_sh, o_ss, LSE, Hq, gqa_ratio, NQ, NK, sm_scale_log2e, Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk,seq);
     }
     return static_cast<int>(hipGetLastError());
 }
@@ -924,6 +941,7 @@ extern "C" int rdna2_sdpa_v02_d128_fwd_launch(
     if (!Q || !K || !V || !O) return -1;
     if (B <= 0 || B > 65535 || Hq <= 0 || Hq > 65535 || Hk <= 0 || (Hq % Hk) != 0) return -1;
     if (NQ <= 0 || NK <= 0 || NQ > 16777215 || NK > 16777215) return -1;
+    if (causal && ((NQ + 127) / 128) > 65535) return -1;
     if (D != 64 && D != 128) return -2;
     if (io_dtype < 0 || io_dtype > 2) return -2;
     if (!isfinite(sm_scale) || fabsf(sm_scale) > 1.0e25f) return -1;
@@ -945,4 +963,38 @@ extern "C" int rdna2_sdpa_v02_d128_fwd_launch(
     if (io_dtype == 1) return launch_sdpa_v2_typed<128,1,false>(Q,q_sb,q_sh,q_ss,K,k_sb,k_sh,k_ss,V,v_sb,v_sh,v_ss,O,o_sb,o_sh,o_ss,LSE,B,Hq,gqa_ratio,NQ,NK,causal,sm_scale_log2e,stream,Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
     if (io_dtype == 2) return launch_sdpa_v2_typed<128,2,false>(Q,q_sb,q_sh,q_ss,K,k_sb,k_sh,k_ss,V,v_sb,v_sh,v_ss,O,o_sb,o_sh,o_ss,LSE,B,Hq,gqa_ratio,NQ,NK,causal,sm_scale_log2e,stream,Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
     return launch_sdpa_v2_typed<128,0,false>(Q,q_sb,q_sh,q_ss,K,k_sb,k_sh,k_ss,V,v_sb,v_sh,v_ss,O,o_sb,o_sh,o_ss,LSE,B,Hq,gqa_ratio,NQ,NK,causal,sm_scale_log2e,stream,Mask,mask_dtype,m_sb,m_sh,m_sq,m_sk);
+}
+
+extern "C" int rdna2_sdpa_v03_d128_fwd_launch(
+    const void* Q,size_t q_sb,size_t q_sh,size_t q_ss,
+    const void* K,size_t k_sb,size_t k_sh,size_t k_ss,
+    const void* V,size_t v_sb,size_t v_sh,size_t v_ss,
+    void* O,size_t o_sb,size_t o_sh,size_t o_ss,float* LSE,
+    int B,int Hq,int Hk,int NQ,int NK,int D,int io_dtype,int causal,float sm_scale,void* stream,
+    const int32_t* cu_q,const int32_t* cu_k,int32_t* status,
+    int total_q,int total_k,int window_left,int window_right) {
+    const bool packed=cu_q!=nullptr || cu_k!=nullptr;
+    if(!packed && (!Q||!K||!V||!O)) return -1;
+    if(packed && ((total_q>0&&(!Q||!O))||(total_k>0&&(!K||!V)))) return -1;
+    if(B<=0||B>65535||Hq<=0||Hq>65535||Hk<=0||Hq%Hk) return -2;
+    if(NQ<0||NK<0||NQ>16777215||NK>16777215) return -3;
+    if(io_dtype<0||io_dtype>2||!isfinite(sm_scale)||fabsf(sm_scale)>1.0e25f) return -4;
+    if(window_left< -1||window_right< -1||window_left>16777215||window_right>16777215) return -5;
+    if(packed && (!cu_q||!cu_k||!status||total_q<0||total_k<0||total_q>16777215||total_k>16777215)) return -6;
+    if(!sdpa_v2_aligned(io_dtype,Q,q_sb,q_sh,q_ss)||!sdpa_v2_aligned(io_dtype,K,k_sb,k_sh,k_ss)||
+       !sdpa_v2_aligned(io_dtype,V,v_sb,v_sh,v_ss)||!sdpa_v2_aligned(io_dtype,O,o_sb,o_sh,o_ss)) return -7;
+    if(D!=128) return -8;
+    if(NQ==0) return 0;
+    if(causal && (NQ+127)/128>65535) return -9;
+    const int gqa_ratio=Hq/Hk;
+    const float sm_scale_log2e=sm_scale*1.4426950408889634f;
+    hipStream_t st=static_cast<hipStream_t>(stream);
+    Rdna2SequenceV03 seq{cu_q,cu_k,status,total_q,total_k,window_left,window_right};
+    const bool window=window_left>=0 || window_right>=0;
+    #define R3_TYPED(DIM,IO,P,W) launch_sdpa_v2_typed<DIM,IO,false,P,W>(Q,q_sb,q_sh,q_ss,K,k_sb,k_sh,k_ss,V,v_sb,v_sh,v_ss,O,o_sb,o_sh,o_ss,LSE,B,Hq,gqa_ratio,NQ,NK,causal,sm_scale_log2e,st,nullptr,0,0,0,0,0,seq)
+    #define R3_IO(DIM,P,W) do { if(io_dtype==0) return R3_TYPED(DIM,0,P,W); if(io_dtype==1) return R3_TYPED(DIM,1,P,W); return R3_TYPED(DIM,2,P,W); } while(0)
+    if(packed) {if(window){R3_IO(128,true,true);}R3_IO(128,true,false);}
+    if(window){R3_IO(128,false,true);}R3_IO(128,false,false);
+    #undef R3_IO
+    #undef R3_TYPED
 }

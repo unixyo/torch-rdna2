@@ -1,0 +1,31 @@
+{
+  "scope": "QKV capture probe",
+  "captured": true,
+  "video_generation_completed": false,
+  "layout_verified": false,
+  "lineage_trace_disabled": false,
+  "request_wall_s": 36.128526101005264,
+  "calls": 1,
+  "binaries_unchanged": true,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "49b6a7f83fcf68e16fab16603d409287550ac04bce85775405610dbdc053a12a",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158"
+  },
+  "dispatch": {
+    "fwd": 0,
+    "bwd": 0,
+    "fallback": 79
+  },
+  "decoder": null,
+  "explicit_dense_adapter": true,
+  "adapter_hits": {
+    "dit": 0,
+    "decoder": 0
+  },
+  "adapter_shape_samples": [],
+  "attention_precision": "FP16 dot inputs/probabilities with FP32 accumulation; BF16/FP32 input support is an explicit opt-in",
+  "sampler_wall_s": null,
+  "output_files": [],
+  "video_is_dense_attention": true,
+  "sparse_acceptance_proven": false
+}

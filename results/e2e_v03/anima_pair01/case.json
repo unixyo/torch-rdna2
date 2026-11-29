@@ -1,0 +1,236 @@
+{
+  "schema": 3,
+  "workload": "anima",
+  "steps": 30,
+  "seed": 20261107,
+  "modes": [
+    "warm_baseline",
+    "warm_candidate",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "dense_fp32"
+  ],
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "anima-base-v1.0.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_3_06b_base.safetensors",
+        "type": "stable_diffusion"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "text": "anime illustration, two girls sitting together on a cozy sofa in a warm library at night. Left girl: short dark purple hair with a silver key hairpin, purple eyes, oversized black hoodie, black pleated skirt, black tights, holding a small cup of caramel pudding and a spoon, leaning her head on the other girl's shoulder, shy smile. Right girl: long wavy ash-beige hair with orange inner highlights, side braid tied with a black ribbon, purple eyes, white blouse, wine-red cravat, black vest with gold trim, black pleated skirt, reading an open book aloud, gentle smile, light blush. Teacups on a small wooden table, warm lamp light, tall bookshelves, soft lighting, masterpiece, best quality"
+      }
+    },
+    "5": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "text": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, extra fingers, bad hands"
+      }
+    },
+    "6": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "7": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 20261107,
+        "steps": 30,
+        "cfg": 4.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "5",
+          0
+        ],
+        "latent_image": [
+          "6",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "7",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "9": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "anima",
+        "images": [
+          "8",
+          0
+        ]
+      }
+    }
+  },
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "attention": "sage_v35",
+  "execution_proof": {
+    "binary_sha256": {
+      "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+      "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+    },
+    "source_sha256": {
+      "csrc/common/mission3_api.h": "12347539e24d7572a70624a25fc40267452bd8b90d79ca9a0eefc84be214cf37",
+      "csrc/common/rdna2_isa.cuh": "a83812d169921b43960387725223876bf5b5e55eae37a33386846b88dfe281da",
+      "csrc/common/rdna2_kernels.h": "624ba0dafb8c7e49bd4930c400be18d0c3007f4feb4d1c602e9dee7a1707924f",
+      "csrc/common/rdna2_runtime.h": "1cfada7303b644af47313253a1291929308c3fe829ee37c1df7ae82bddb80410",
+      "csrc/hip/applio/rdna2_applio_full.hip": "43a68690874a7ffe42d4a8799a6b5976481225f8a935b6d1f1dba7d81e0fe2ee",
+      "csrc/hip/applio/rdna2_cast_fusion.hip": "5828ea0613f7ea4f8cc113bea71da43a00b82f89be9e36e5b5c90f8aa55e0034",
+      "csrc/hip/applio/v10_resblock.hip": "6b31f7bb58e72a4d6997a05a8b4ec678f1df7dba258a3a4a5952209e69de184f",
+      "csrc/hip/applio/v7_dw_multir.hip": "a889cd614d6b95127400358763dbfd7a182130f9114791434109ca859aba6fb0",
+      "csrc/hip/applio/v7_gemm_layout.hip": "0a26a0faa9aa88b790c4679b5aea24fc82815c04dd934187579d9e99ef2e94e9",
+      "csrc/hip/applio/v7_gemm_padded.hip": "cd18b04bdbd0f26f385e1bf3dc253d387bbe647bc374885ca00cd7919de0251d",
+      "csrc/hip/applio/v7_implicit.hip": "c5a40c6aee19fbbac22ef3f90f719239504b8a6b4861df041e217365fb1bdc61",
+      "csrc/hip/applio/v7_implicit_packedx.hip": "3247b5fa3cd99cf6650894d85519d48a2eed2ed64ab3ed63e3fee8f0d44e27e4",
+      "csrc/hip/applio/v7_winograd.hip": "2504fd7d82a94b9713d4102d34f929e146c8f78e962212e80d39138e0547594e",
+      "csrc/hip/applio/v8_exact_kernels.hip": "e5bb1915ac6297c3b8e173dab79d2b0a7040f55aa633c56a9830279f6adac1ac",
+      "csrc/hip/applio/v8_polyphase_s3.hip": "09788b929a8c94d770b1e20a27d0afffd6a8de2927c4a26b805847ddd2b2a19c",
+      "csrc/hip/applio/v9_coset_winograd.hip": "135ad1c7207e59962a51545b61eb32f807a6593776e276ea737d135045aa67a8",
+      "csrc/hip/applio/v9_dw_lds.hip": "3ef52ca7f3fdf5a769263ee3ea589ed373951ed63733e239e50798920656ea36",
+      "csrc/hip/applio/v9_polyphase.hip": "d97d8702cd9e8707b197f103d376070a2473682d83dd24695cbdff54abe7882f",
+      "csrc/hip/applio/v9_weightnorm.hip": "3c57f480d5503bb5fe82f332815ad4e5c12a9babce191a4fd6c5d219632152ef",
+      "csrc/hip/applio/v9_weightnorm_descriptor.h": "b11a7152c20215967b1ac8db5a2445aef38d300d78fd92a6cceea74c62f51380",
+      "csrc/hip/convrot_k16k.hip": "1bb9833c6c9ff0dc6188f926f4c92912df7e660a3582a30e1dab7a67c71ca3af",
+      "csrc/hip/diffusion/rdna2_attention_v3.hip": "8e23ff6e6d4c4aa2ec41f45dd7ecf7c433f1c48d4a07886de3bb0bb25c01f62c",
+      "csrc/hip/diffusion/rdna2_attention_v4.hip": "45ffacc6c32b167258a1a8e3329b90ee9fc32dbeacb09994ae07f1b324579c12",
+      "csrc/hip/diffusion/rdna2_diffusion.hip": "50ed360e0160638fd51135bcb72a0ccdc4a5a96d7cf5a5107d1c6aed5401a14b",
+      "csrc/hip/diffusion/rdna2_gemm_lds_only_v4.inc": "3224d26200939682588503fb9ab825ed37b1217ebf6080169d894d126b46fcbf",
+      "csrc/hip/diffusion/rdna2_gemm_v4.inc": "6a444e945a82729df5581973e5b97829107707c8aa372271c8d87ed40632c9dc",
+      "csrc/hip/diffusion/rdna2_gemm_wide_v4.inc": "8a5aadbcf0095532af0a084b1a830458e5c4df0a123668a3ca9e59b995afb0e4",
+      "csrc/hip/diffusion/rdna2_idol_attention_v3.hip": "2a9275c8981100859ffffa15b17f89bdf5d998cbf9dcc4b2a258892d513bc108",
+      "csrc/hip/gguf_w4a8_gemm.hip": "e0a9783e6ddfb9e2cdce46951fccf8c4091947f2de34ff4e00cb114f3ddbff80",
+      "csrc/hip/head_norm_rope.hip": "89fd9d3575527d7f2c4e356235d5294a7110b2769e93bab43a183ea2a645cf42",
+      "csrc/hip/norm_optim.hip": "c65b028a8f1aa791e1cd15b4ce1911e04d9bec90340a8eac85174109355abccc",
+      "csrc/hip/runtime_info.hip": "56ccb479258b318103197ac098ac257fb901dc298a15ecee2663a5bc74d80fed",
+      "csrc/hip/sage_v35.hip": "d14ae9cf0b21af6151e147a37c59e1f4c67a63e669bb7edacb18e60c1dadc3cf",
+      "csrc/hip/sdpa_block_sparse_sage_v3.hip": "9800bec4599d0ea450db0cdd1a140c80fea93467e8161123fcd1523db1a5956d",
+      "csrc/hip/sdpa_flash_bwd.hip": "bdd647c756cd73c2fa6baca05d4997a9d06f7e503b485c91fd436d7c5117ea2f",
+      "csrc/hip/sdpa_flash_bwd_v3.inc": "80b90da89adfd9107e820f32a8a1a2b4fbcf7a75ccd261ac8ccaf302bfd24075",
+      "csrc/hip/sdpa_flash_v02_d128.hip": "3b0e67df2b6c4b2724f5e59e46652d6543a98f7b04176ac82f86fdbab0335616",
+      "csrc/hip/sdpa_flash_v2.hip": "e6a2f22cf851ba332ed6c36ff35e43301b504debfafc322b897c51e229ff5265",
+      "csrc/hip/sdpa_sequence_v03.h": "d5d80e21f73913a5969f500b66eeec7155d6719dce4dd0363ef06af400a8a6a7",
+      "csrc/hip/sdpa_sequence_v03.hip": "19ac4eb0fecb403e99354c4da7acf40c877b57c1241dfa681ae14f0fd98bd081",
+      "csrc/hip/seplab/rdna2_seplab.hip": "a8e264099c7a6e374378bbf9a703a1577896a9357f16e3e7d249089203b1ebf4",
+      "csrc/hip/seplab/seplab_v2_aux.hip": "b7925c7d49dee86328a9f8bbb1524770fd19b3baffe94492fcc751fbeec43f8d",
+      "csrc/hip/seplab/seplab_v2_norm.hip": "ce0e467502dbac022e87259ea8042fb79160626925be5e853a532d78e57d2ac1",
+      "csrc/hip/seplab/seplab_v2_projection.hip": "0035f9f58d25713728c89a7aaeb27c804de4f440dad30b82c4457619feaef086",
+      "csrc/hip/sparge_brick_v03.hip": "4171c9b1c951b697f0a97f9de4e982e5bfe0ce6e08cd9a5423ff18f70564664f",
+      "csrc/torch_bindings/brick_ops_v03.inc": "2693e77466365a3f5fc1eec2f5f3c09257305909fffb308d4a573ce8d88c0692",
+      "csrc/torch_bindings/gguf_ops_v03.inc": "e9f96bb16782499505805334746b98c50e1971edafde5577793be083ace714b2",
+      "csrc/torch_bindings/mission3_ops.inc": "de84d866a24ea0bc497c987f64484575bc60eb81ea9cd1f4644ac74c484b475b",
+      "csrc/torch_bindings/sage_ops_v03.inc": "068f23e4dc648b457a61b4cfba5e1865d2ed3f4206bc352b294f759346b9413f",
+      "csrc/torch_bindings/stable_ops.cpp": "a118e76e2d8d656e4ad12acb3fbdddb19f3f16a0b083dd1369e204cba797bcdc",
+      "python/torch_rdna2/__init__.py": "fcfaf45e8a83c6d465d65e5342c0f2cc671a05910871ba996f36d26d8ee108c1",
+      "python/torch_rdna2/__main__.py": "8bb38d54d038f3ea3cb9c12df41ccec4adb2d7a19a50c84c64f6c38c2abd34a0",
+      "python/torch_rdna2/_loader.py": "23738e033783430871f874ed1d7de886541733f0361efc4f819b1deb46fc011f",
+      "python/torch_rdna2/brick.py": "5b2d13ecb3dd0ae9ed91783b5e9bb6ebdec8fc562c38fc29d214c4b536e6f4dd",
+      "python/torch_rdna2/cli.py": "259e4d78d5bc6765459f09cb8bcb847d50a18ebc84cd86b69eebea45b05dc086",
+      "python/torch_rdna2/comfy.py": "282b71f9b124629de635b104547404c3788245f8fa7ba026f537db842843560a",
+      "python/torch_rdna2/comfy_gguf.py": "b841d7d09f3d019f1d10dc3ac85473203be1c53f759860552ee668f63c9017c8",
+      "python/torch_rdna2/conv.py": "c4e1b202c731c3813bbbc0807d2fec54890bbfc9ba34c8526528928e16d8338b",
+      "python/torch_rdna2/fused.py": "1343f94436336243cc49dfce845d210f78b78374d4ce2f2fd2fdac294022ed6b",
+      "python/torch_rdna2/gguf.py": "3972af35f2d1e3724eed729152d48f31004d6bac5511222d4458be72b933e4d1",
+      "python/torch_rdna2/int8.py": "ff45aa65849dafb1656ca6967e581512067ba5797e37d216ca4aa09ce4198537",
+      "python/torch_rdna2/norm_optim.py": "e55beb2c019ce32da79eb517e2742e8f06189a92b4675a2acb84f41d02a6ee40",
+      "python/torch_rdna2/runtime.py": "e465cdeada0ad8fcb9b26cfc2859b6be0631f7c91706be3b47206506b19bfcea",
+      "python/torch_rdna2/sdpa.py": "cdff267e2586487c5598e39ab936eb177360ef106f0d5d3ace0091e4aeb90cf2",
+      "python/torch_rdna2/sparse.py": "edae98e28fe49ef1815fd877b8b0bfab5bc0094652b1aaab5fe0e3af7fa0856c",
+      "python/torch_rdna2/varlen.py": "6b917821d670b16f1907db7ff3d761aac1c963f6e8c97855479cbf610c8b95dd",
+      "scripts/run_comfy_e2e_v03.py": "3bf349ca6a8279ab88784502919d9840e63e5646747aa94215620e5a8d930f1d",
+      "scripts/run_guarded_v03.py": "48936540593f07f30722a62d0f9fdaca8a9f67b60ef0ffb9ad6e2a0fbb6a7d5c",
+      "scripts/v02_bench_common.py": "8c819b58b5030d3ca2816e2b55161e731d3c94abb053ded77615b401b438cb0a",
+      "scripts/v02_local_runtime.py": "e96400aee6c5ee87d33116e853e2efb91cd719f709cc9a7b12af4490b7773bdb",
+      "scripts/v02_runtime_observer.py": "14af50ae740d00a72bd853e0417a5528656bed87054a9269d133183c7f16812b",
+      "scripts/v03_runtime_bridge.py": "58767cf278e5ad153409f5106a00432854d9392589e3cebbe0dab919bd61d124"
+    },
+    "build_manifest.json_sha256": "7add57885ef7d5a53f9446ab23915304a83da742d45a8d226a8b50c96035e04c",
+    "frozen_manifest_v03.json_sha256": "3815434e7f1c288e326dc7311ab67398052d0d13777ce161088ec19773421e10"
+  },
+  "workflow_contract": {
+    "production_target": true,
+    "settings": {
+      "width": 1024,
+      "height": 1024,
+      "batch": 1,
+      "steps": 30,
+      "seed": 20261107,
+      "cfg": 4.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "model": "anima-base-v1.0.safetensors"
+    }
+  },
+  "workflow_file_sha256": "ff2e96430dac62b2bf6a76e2b8de79024921bb2702988505953e5ff0ae8bf804",
+  "copied_input_sha256": {},
+  "original_semantic_sha256": "155ad7e1959d7645dd7ddc4cddfc6b6994c2ee77bd6caacff74330cdd8dd0a26",
+  "effective_semantic_sha256": "155ad7e1959d7645dd7ddc4cddfc6b6994c2ee77bd6caacff74330cdd8dd0a26",
+  "explicit_steps_override": null,
+  "explicit_seed_override": null,
+  "cache_policy": "none: identical full workflow execution for every prompt",
+  "timing_scope": {
+    "sampler": "Synchronized sampler call including model loading/bridge context, excluding preceding zombie eviction and following CPU checkpoint",
+    "decode": "Synchronized VAE node call, excluding following float RGB persistence",
+    "request": "Full workflow HTTP wall time including input/encoder, checkpoint and RGB instrumentation, and final encoding"
+  },
+  "baseline_definition": "Current final binary exact-topology Flash bridge, original eager GGUF Linear",
+  "candidate_definition": "Final Flash/Sage bridge, packed GGUF plus additive FP32 LoRA where supported, fused RMS/RoPE where observed",
+  "dense_fp32_definition": "Original topology and LoRA; FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA. Returned weights and other model operations retain native dtypes, recorded by observations. This is not an entirely FP32 model.",
+  "historical_v02_h3_seconds": {
+    "sampler": 306.1823073639971,
+    "request": 342.2690909340017
+  },
+  "historical_note": "Historical instrumented smoke is contextual only; paired speedup uses measured baseline/candidate arms below."
+}

@@ -1,0 +1,293 @@
+{
+  "schema": "torch-rdna2.legacy_evidence_portability.v03",
+  "scope": "Thirteen inherited root results JSON files required by the handoff public path-privacy scope. These are portable derived diagnostics, not replacements for canonical historical bytes.",
+  "transformation": "Actual project prefix becomes project; remaining private home/storage prefixes become external. Only matched path-prefix bytes change; numeric tokens, measurement values, other strings and formatting are retained.",
+  "embedded_hash_policy": "Original embedded hashes remain unchanged as historical provenance. The mapping below identifies original and portable file hashes; ignored backups retain exact originals.",
+  "files": [
+    {
+      "path": "results/backward_v02_resources.json",
+      "original_sha256": "b010c7f3385b831c3a9f1ef1a36bfd130ff08b7edecde21c896fd7e4009f69a2",
+      "derived_sha256": "59421c056e20e8c97abad61c6bab728917bfb713bd1b3dcf49ee5da42427b223",
+      "original_bytes": 46016,
+      "derived_bytes": 45950,
+      "backup_path": "build/v03_design/legacy_private_originals/results/backward_v02_resources.json",
+      "backup_sha256": "b010c7f3385b831c3a9f1ef1a36bfd130ff08b7edecde21c896fd7e4009f69a2",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "workspace_prefix_removed": 2
+      },
+      "numeric_measurement_leaves_checked": 640,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "3311b65f44408b4c97195c6cafea0c4247facc58",
+      "original_index_blob_oid": "3311b65f44408b4c97195c6cafea0c4247facc58"
+    },
+    {
+      "path": "results/h3_checkpoint_inventory_v02.json",
+      "original_sha256": "e2be3b51a2e30b240e2e56c2244fefd40ce1d103b02b5c4dd9c5384e8c0965a6",
+      "derived_sha256": "3a3d26af8e31440e9b5bc463631df4fc8498ccc1b216c15c207c699388f3b603",
+      "original_bytes": 5531,
+      "derived_bytes": 5528,
+      "backup_path": "build/v03_design/legacy_private_originals/results/h3_checkpoint_inventory_v02.json",
+      "backup_sha256": "e2be3b51a2e30b240e2e56c2244fefd40ce1d103b02b5c4dd9c5384e8c0965a6",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "home_directory_prefix": 1
+      },
+      "numeric_measurement_leaves_checked": 89,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "1b0e3b745932cd01a88bd156b57cda6296c475c5",
+      "original_index_blob_oid": "1b0e3b745932cd01a88bd156b57cda6296c475c5"
+    },
+    {
+      "path": "results/h3_decoder_inventory_v02.json",
+      "original_sha256": "10f4b6981410a9636a6045e7e3383df7ad9b59e3fee15fbbf7fec76121acbf16",
+      "derived_sha256": "ab0ae0b447020575a464a7359fc5ea5fd6a7b20fe32b8f8fa23a1ee6977320b9",
+      "original_bytes": 8525,
+      "derived_bytes": 8519,
+      "backup_path": "build/v03_design/legacy_private_originals/results/h3_decoder_inventory_v02.json",
+      "backup_sha256": "10f4b6981410a9636a6045e7e3383df7ad9b59e3fee15fbbf7fec76121acbf16",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "home_directory_prefix": 2
+      },
+      "numeric_measurement_leaves_checked": 96,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "3a1d632ad2bed9558cc266d1371985e2faee4cf4",
+      "original_index_blob_oid": "3a1d632ad2bed9558cc266d1371985e2faee4cf4"
+    },
+    {
+      "path": "results/h3_fc2_cpu_provenance_v02.json",
+      "original_sha256": "6feab3e869fb51e5cf42a91eded6b7801ccf48565ad15fbe81253460ec2e3083",
+      "derived_sha256": "93d693eefebf1317504d74484f4c29e2a5b3ff9c899415ab214d8d089f0a1be8",
+      "original_bytes": 1025,
+      "derived_bytes": 1022,
+      "backup_path": "build/v03_design/legacy_private_originals/results/h3_fc2_cpu_provenance_v02.json",
+      "backup_sha256": "6feab3e869fb51e5cf42a91eded6b7801ccf48565ad15fbe81253460ec2e3083",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "home_directory_prefix": 1
+      },
+      "numeric_measurement_leaves_checked": 9,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "9f0d8326ddc7992f30d1b7bb86b0a9625f0d75bb",
+      "original_index_blob_oid": "9f0d8326ddc7992f30d1b7bb86b0a9625f0d75bb"
+    },
+    {
+      "path": "results/h3_fc2_gguf_inventory_v02.json",
+      "original_sha256": "b23ba4d9323db0c1e3952578d2964f78efb1f3b15b0ffc80868049a0071124fd",
+      "derived_sha256": "ef21d73525d07ec878be074893ccc9fc2ddabc162eb9fd3fca18e2a60b2255d5",
+      "original_bytes": 561,
+      "derived_bytes": 558,
+      "backup_path": "build/v03_design/legacy_private_originals/results/h3_fc2_gguf_inventory_v02.json",
+      "backup_sha256": "b23ba4d9323db0c1e3952578d2964f78efb1f3b15b0ffc80868049a0071124fd",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "home_directory_prefix": 1
+      },
+      "numeric_measurement_leaves_checked": 8,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "356f69ecd76e1a9ea09bfd7839543d1cb2f05db6",
+      "original_index_blob_oid": "356f69ecd76e1a9ea09bfd7839543d1cb2f05db6"
+    },
+    {
+      "path": "results/prior_art_headtohead_v02.json",
+      "original_sha256": "36c1e54dcb969059a1144dc256e848031db02ccb66e36320203c2c6405b6d942",
+      "derived_sha256": "260e0d155540759b8774b11c160b7e93094ae0f57a4ec208012b5a4cc1be324f",
+      "original_bytes": 79412,
+      "derived_bytes": 79403,
+      "backup_path": "build/v03_design/legacy_private_originals/results/prior_art_headtohead_v02.json",
+      "backup_sha256": "36c1e54dcb969059a1144dc256e848031db02ccb66e36320203c2c6405b6d942",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "mounted_storage_prefix": 3
+      },
+      "numeric_measurement_leaves_checked": 1391,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "733897cb821c7b10e76341a973d8ed67330be31e",
+      "original_index_blob_oid": "733897cb821c7b10e76341a973d8ed67330be31e"
+    },
+    {
+      "path": "results/rmsnorm_autocast_cpu_semantics_v02.json",
+      "original_sha256": "ee7d687a53e52458f375fb6487c54f1abb5f10ac7487c78531128e3c321daf69",
+      "derived_sha256": "132f395cf485bcc32d82dcef6773986020e8f25ffbddb38bcab605ec78b41e3b",
+      "original_bytes": 2459,
+      "derived_bytes": 2450,
+      "backup_path": "build/v03_design/legacy_private_originals/results/rmsnorm_autocast_cpu_semantics_v02.json",
+      "backup_sha256": "ee7d687a53e52458f375fb6487c54f1abb5f10ac7487c78531128e3c321daf69",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "mounted_storage_prefix": 3
+      },
+      "numeric_measurement_leaves_checked": 2,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "ebc6f1e4081c907cf24ac027965f9ef90dfa5803",
+      "original_index_blob_oid": "ebc6f1e4081c907cf24ac027965f9ef90dfa5803"
+    },
+    {
+      "path": "results/sparse_capture_contract_cpu_v02.json",
+      "original_sha256": "139e46007487d3e2da72dd0136a00563cf35d31ef517e8657a4a4cdea549116a",
+      "derived_sha256": "6ae82d9c191956285fb39504f94505dfa549178d9a5522850701ab3afc10814b",
+      "original_bytes": 1726,
+      "derived_bytes": 1723,
+      "backup_path": "build/v03_design/legacy_private_originals/results/sparse_capture_contract_cpu_v02.json",
+      "backup_sha256": "139e46007487d3e2da72dd0136a00563cf35d31ef517e8657a4a4cdea549116a",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "home_directory_prefix": 1
+      },
+      "numeric_measurement_leaves_checked": 4,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "8c8fe5fe9b1ae4f264a27b80648a4e8892e864c9",
+      "original_index_blob_oid": "8c8fe5fe9b1ae4f264a27b80648a4e8892e864c9"
+    },
+    {
+      "path": "results/sparse_sage_v02_abba.json",
+      "original_sha256": "d820f6c0c92f2ce1593cde1ecb389ef8826d66e1cfbb44bd02e322b6db6d82c3",
+      "derived_sha256": "bc15779d282e52dfe50726137070ab5725bb10941710b918cabadf633daed6b3",
+      "original_bytes": 29841,
+      "derived_bytes": 29775,
+      "backup_path": "build/v03_design/legacy_private_originals/results/sparse_sage_v02_abba.json",
+      "backup_sha256": "d820f6c0c92f2ce1593cde1ecb389ef8826d66e1cfbb44bd02e322b6db6d82c3",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "workspace_prefix_removed": 2
+      },
+      "numeric_measurement_leaves_checked": 519,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "c2048d92aa45980b25b6b6d306cb31b22ee99d1d",
+      "original_index_blob_oid": "c2048d92aa45980b25b6b6d306cb31b22ee99d1d"
+    },
+    {
+      "path": "results/sparse_sage_v02_abba_frozen.json",
+      "original_sha256": "247c351660dc01913dedb879d364272b8ce6764de443e89c235bcc925a81fdbd",
+      "derived_sha256": "d0d78e22d3abef84df236b3843cc5a8b887ede77959c2e7463d52626d4d181bf",
+      "original_bytes": 29832,
+      "derived_bytes": 29766,
+      "backup_path": "build/v03_design/legacy_private_originals/results/sparse_sage_v02_abba_frozen.json",
+      "backup_sha256": "247c351660dc01913dedb879d364272b8ce6764de443e89c235bcc925a81fdbd",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "workspace_prefix_removed": 2
+      },
+      "numeric_measurement_leaves_checked": 519,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "7e64d774b56bec0912e78e9777992d811433103d",
+      "original_index_blob_oid": "7e64d774b56bec0912e78e9777992d811433103d"
+    },
+    {
+      "path": "results/sparse_sage_v02_abba_frozen02.json",
+      "original_sha256": "669863886e2bc90037e279269e2e2f51cba32837ce0d2b3523c63ad2a00ce2a5",
+      "derived_sha256": "02bb8d754d6ebb8a3e8d501cac30109eb3aefb1be3eb75f32597534ceab4c563",
+      "original_bytes": 29842,
+      "derived_bytes": 29776,
+      "backup_path": "build/v03_design/legacy_private_originals/results/sparse_sage_v02_abba_frozen02.json",
+      "backup_sha256": "669863886e2bc90037e279269e2e2f51cba32837ce0d2b3523c63ad2a00ce2a5",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "workspace_prefix_removed": 2
+      },
+      "numeric_measurement_leaves_checked": 519,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "edd8525585845a485b6376dff719f439f9a3da78",
+      "original_index_blob_oid": "edd8525585845a485b6376dff719f439f9a3da78"
+    },
+    {
+      "path": "results/sparse_sage_v02_actual_h3.json",
+      "original_sha256": "658802c084d0a217b2ce1ec6c1140fbf6bb69646fb762fb059e786f0ffe32019",
+      "derived_sha256": "2e7c6dde02cde7690577de61a478c8319dae100411aedff357d0233e47233c8e",
+      "original_bytes": 229022,
+      "derived_bytes": 228914,
+      "backup_path": "build/v03_design/legacy_private_originals/results/sparse_sage_v02_actual_h3.json",
+      "backup_sha256": "658802c084d0a217b2ce1ec6c1140fbf6bb69646fb762fb059e786f0ffe32019",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "workspace_prefix_removed": 2,
+        "home_directory_prefix": 14
+      },
+      "numeric_measurement_leaves_checked": 4319,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "956141e451377142c44bce5becead4d6080c1dc2",
+      "original_index_blob_oid": "956141e451377142c44bce5becead4d6080c1dc2"
+    },
+    {
+      "path": "results/sparse_sage_v02_actual_h3_validation.json",
+      "original_sha256": "8c95cdac4277273e163a944ae2b7ca7c566a0c04bb50c261f13fe5408ca8b1ef",
+      "derived_sha256": "0ef3183076ee399e4bd7512b18aea9f5f4dc70f94655cc16fac37b9ed308ead0",
+      "original_bytes": 212919,
+      "derived_bytes": 212877,
+      "backup_path": "build/v03_design/legacy_private_originals/results/sparse_sage_v02_actual_h3_validation.json",
+      "backup_sha256": "8c95cdac4277273e163a944ae2b7ca7c566a0c04bb50c261f13fe5408ca8b1ef",
+      "backup_matches_original": true,
+      "replacement_counts": {
+        "home_directory_prefix": 14
+      },
+      "numeric_measurement_leaves_checked": 4043,
+      "all_numeric_nonstring_and_structure_values_unchanged": true,
+      "nonpath_strings_and_path_suffixes_unchanged": true,
+      "current_canonical_validation_input": false,
+      "original_head_blob_oid": "f475f1e266d6419937c9af4c37d734ce87b98696",
+      "original_index_blob_oid": "f475f1e266d6419937c9af4c37d734ce87b98696"
+    }
+  ],
+  "file_count": 13,
+  "private_paths_after": 0,
+  "numeric_measurement_leaves_checked": 12158,
+  "current_canonical_input_intersection": [],
+  "current_v03_direct_evidence_references_to_targets": [],
+  "frozen_manifest_path": "results/frozen_manifest_v03.json",
+  "frozen_manifest_sha256": "3815434e7f1c288e326dc7311ab67398052d0d13777ce161088ec19773421e10",
+  "canonical_validation_before": {
+    "passed": true,
+    "tests_per_environment": [
+      80,
+      80
+    ],
+    "kernel_code_objects": 2901
+  },
+  "canonical_validation_after": {
+    "passed": true,
+    "tests_per_environment": [
+      80,
+      80
+    ],
+    "kernel_code_objects": 2901
+  },
+  "canonical_validation_input_hashes_unchanged": true,
+  "index_unchanged": true,
+  "staging_or_commit_performed": false,
+  "execution": {
+    "gpu_work": false,
+    "torch_imported": false,
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "CUDA_VISIBLE_DEVICES": ""
+    }
+  },
+  "remaining_scope": "The inherited development index and history still contain machine-local operational scripts/configuration and nested legacy diagnostics. They are not path-free and must not be published through an unrestricted Git archive; a separately enumerated public export must be audited."
+}

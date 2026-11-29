@@ -1,0 +1,22 @@
+{
+  "path": "external/DevSpace/minimax-h3-rdna2-lab01/runtime/ComfyUI/models/unet/MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+  "file_bytes": 14068966496,
+  "tensor_count": 532,
+  "selected": [
+    {
+      "name": "blocks.0.mlp.fc2.weight",
+      "shape_gguf": [
+        14336,
+        5376
+      ],
+      "shape_pytorch": [
+        5376,
+        14336
+      ],
+      "tensor_type_name": "Q5_K",
+      "n_bytes": 52985856,
+      "data_offset": 216208928,
+      "source_tensor_sha256": "bac2813270ffde39205ac8d61a102e286964b7e19135b9d89b81ea2c4989c43b"
+    }
+  ]
+}

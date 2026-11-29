@@ -1,0 +1,13 @@
+{
+  "with_mode": {
+    "raised": true,
+    "type": "TypeError",
+    "message": "GGMLTensor.__init__() missing 2 required keyword-only arguments: 'tensor_type' and 'tensor_shape'"
+  },
+  "temporarily_popped_type": "Tensor",
+  "shape": [
+    8,
+    8
+  ],
+  "cuda_initialized": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "torch_rdna2.cpu_integration.v03",
+  "status": "CPU verified; GPU acceptance pending",
+  "binary_sha256": {
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646",
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2"
+  },
+  "build_manifest_sha256": "3b465f5622a6e4d87830c643454e82964033535b6bf3e065b0ba96c22911316e",
+  "builds": [
+    {
+      "label": "v03-m2-cpu-build02",
+      "job_id": "f042bf09-26a5-472f-91b4-463bf3f8a91a",
+      "code_objects": 2271,
+      "log_sha256": "c5339ba7c5782094714fb31f648f27847aacbf570e47eea45201405703eec694",
+      "returncode": 0,
+      "log": "results/runs/v03-m2-cpu-build02.log"
+    },
+    {
+      "label": "v03-m3-cpu-build01",
+      "job_id": "769b8ddf-ea16-4efb-bc30-13a1b31adada",
+      "code_objects": 2685,
+      "log_sha256": "19ea466fc5a2094b4f91898bfe143658b6882166cfb742cd41c762c987fd7f7f",
+      "returncode": 0,
+      "log": "results/runs/v03-m3-cpu-build01.log"
+    }
+  ],
+  "cpu_sandbox": {
+    "readonly_root": true,
+    "writable_project_only": true,
+    "device_mode": "bwrap --dev /dev; no DRM or KFD devices",
+    "HIP_VISIBLE_DEVICES": "",
+    "ROCR_VISIBLE_DEVICES": "",
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "lock": "/tmp/rdna2_gpu_swarm.lock",
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "new_operator_abi_load_smoke": [
+    {
+      "torch": "2.11.0+rocm10.0.0",
+      "hip": "7.15.26333",
+      "cuda_initialized": false,
+      "kernel_sha256": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646",
+      "abi3_sha256": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+      "new_schema_count": 8,
+      "all_meta_registered": true
+    },
+    {
+      "torch": "2.12.0+rocm10.2.0a20261011",
+      "hip": "7.17.26405",
+      "cuda_initialized": false,
+      "kernel_sha256": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646",
+      "abi3_sha256": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+      "new_schema_count": 8,
+      "all_meta_registered": true
+    }
+  ],
+  "static_resource_audit": "results/v03_integrated_resource_audit01.json",
+  "gpu_pre_gate_rejection": "results/runs/v03-m2-build01.json",
+  "gpu_acceptance": false,
+  "note": "CPU-only device-hidden build and ABI registration do not establish GPU correctness, performance, dual full-suite acceptance, or E2E completion. No frozen manifest is produced by this record."
+}

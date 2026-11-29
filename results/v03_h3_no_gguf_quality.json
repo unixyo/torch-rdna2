@@ -1,0 +1,3133 @@
+{
+  "schema": "torch-rdna2.h3_no_gguf_quality.v03",
+  "workload": "h3",
+  "scope": "Completed H3 no-GGUF diagnostic: measured arms 1/2 repeat and each against original main Dense FP32 arm 6; all 124 original decoded float RGB frames.",
+  "diagnostic_configuration": {
+    "packed_gguf_adapter": false,
+    "native_gguf_and_lora": true,
+    "attention": "sage_v35",
+    "fused_norm_retained": true,
+    "warmup_index_excluded": 0,
+    "measured_indices": [
+      1,
+      2
+    ]
+  },
+  "guard_evidence": {
+    "main": {
+      "path": "results/runs/v03-h3-e2e01.json",
+      "sha256": "d35d6b860dd983c2c391b0fb0e1f6c9fe55248175cdc3110a96efd35399a4746",
+      "log_path": "results/runs/v03-h3-e2e01.log",
+      "log_sha256": "de8e971ff262a7f34c7938d34264df0e942fac16289bbefd71ea34400a19b113",
+      "accepted": true,
+      "returncode": 0,
+      "gates": {
+        "pre": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repositories_checked": 10,
+          "protected_drift": 0
+        },
+        "post": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repositories_checked": 10,
+          "protected_drift": 0
+        }
+      },
+      "binary_pair_matches_frozen": true
+    },
+    "no_gguf": {
+      "path": "results/runs/v03-h3-no-gguf01.json",
+      "sha256": "12b4d111e2e8c4c410a5d510b96281e0422668a1ffb5ecde04c55ece1241377d",
+      "log_path": "results/runs/v03-h3-no-gguf01.log",
+      "log_sha256": "58fd3d74a1cb0602cfbd33ea26e7d973000b7580cea08594ec5c6162f98e7983",
+      "accepted": true,
+      "returncode": 0,
+      "gates": {
+        "pre": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repositories_checked": 10,
+          "protected_drift": 0
+        },
+        "post": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repositories_checked": 10,
+          "protected_drift": 0
+        }
+      },
+      "binary_pair_matches_frozen": true
+    }
+  },
+  "input_evidence_sha256": {
+    "results/frozen_manifest_v03.json": "3815434e7f1c288e326dc7311ab67398052d0d13777ce161088ec19773421e10",
+    "results/build_manifest.json": "7add57885ef7d5a53f9446ab23915304a83da742d45a8d226a8b50c96035e04c",
+    "scripts/v03_runtime_bridge.py": "58767cf278e5ad153409f5106a00432854d9392589e3cebbe0dab919bd61d124",
+    "scripts/run_comfy_e2e_v03.py": "3bf349ca6a8279ab88784502919d9840e63e5646747aa94215620e5a8d930f1d",
+    "results/runs/v03-h3-e2e01.json": "d35d6b860dd983c2c391b0fb0e1f6c9fe55248175cdc3110a96efd35399a4746",
+    "results/e2e_v03/h3_pair01/case.json": "a6b99a8ebeeaf0880bbd3c5ccc063affd113f050d7deee92a61b346c8ac3b8b4",
+    "results/e2e_v03/h3_pair01/runs.json": "2246dfb2e70112c1eaee085f764c49eb4d36480d0507dc65f88e471007b8fa63",
+    "results/e2e_v03/h3_pair01/summary.json": "86149b52d22fe3842840770430a28b1c71386026a2eaa46af29a0779c3fcfb71",
+    "results/runs/v03-h3-no-gguf01.json": "12b4d111e2e8c4c410a5d510b96281e0422668a1ffb5ecde04c55ece1241377d",
+    "results/e2e_v03/h3_no_gguf01/case.json": "eeabc4a05accbbe1e75bcad8beb99f21ea9107573d14ed75153c19f39171402d",
+    "results/e2e_v03/h3_no_gguf01/runs.json": "8d21449136748f9640a0ab81f17989c4059e4e6787bb8d5b4dd51b2938369e1d",
+    "results/e2e_v03/h3_no_gguf01/summary.json": "8998d6329a56b981dab3697188be13ee6d2d74ac4f8e4973f1e382418ac95be4"
+  },
+  "matching_graph_input_and_frozen_proof": true,
+  "semantic_graph_sha256": "671a42210252437436ee5eefe3a533c68d4a7e4d79320c1c4b6ef836db394308",
+  "copied_input_sha256": {
+    "h3_face_crop_square1373.png": "c2dc50a8e697563b7c217b9342bb0d6095c3476d2982b526f0a6d6878f239f99"
+  },
+  "workflow_settings": {
+    "width": 640,
+    "height": 640,
+    "frames": 124,
+    "steps": 4,
+    "seed": 42,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "lora_name": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+    "lora_strength": 0.85,
+    "quantized_model": "minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+    "dequant_dtype": "bfloat16",
+    "patch_dtype": "default",
+    "input_image": "h3_face_crop_square1373.png"
+  },
+  "frozen_manifest_path": "results/frozen_manifest_v03.json",
+  "frozen_manifest_sha256": "3815434e7f1c288e326dc7311ab67398052d0d13777ce161088ec19773421e10",
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "comparison_routine_path": "scripts/v03_runtime_bridge.py",
+  "comparison_routine_sha256": "58767cf278e5ad153409f5106a00432854d9392589e3cebbe0dab919bd61d124",
+  "comparison_routine": "Existing compare_float_rgb loaded unchanged from its AST; no runtime or GPU module imported.",
+  "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; other operations and returned weights use observed native model dtypes.",
+  "reference_observed_weight_dtypes": [
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        32
+      ],
+      "quant_type": "F32",
+      "calls": 4
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        32,
+        5376
+      ],
+      "quant_type": "Q4_0",
+      "calls": 4
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        96
+      ],
+      "quant_type": "F32",
+      "calls": 4
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        96,
+        5376
+      ],
+      "quant_type": "Q4_0",
+      "calls": 4
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        5376
+      ],
+      "quant_type": "F32",
+      "calls": 9
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        5376,
+        32
+      ],
+      "quant_type": "Q4_0",
+      "calls": 4
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        5376,
+        96
+      ],
+      "quant_type": "Q4_0",
+      "calls": 4
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        5376,
+        5120
+      ],
+      "quant_type": "Q4_0",
+      "calls": 1
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        5376,
+        7168
+      ],
+      "quant_type": "Q4_0",
+      "calls": 202
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        5376,
+        14336
+      ],
+      "quant_type": "Q4_0",
+      "calls": 202
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        21504,
+        5376
+      ],
+      "quant_type": "Q4_0",
+      "calls": 202
+    },
+    {
+      "requested_dtype": "torch.float32",
+      "returned_dtype": "torch.float32",
+      "shape": [
+        28672,
+        5376
+      ],
+      "quant_type": "Q4_0",
+      "calls": 202
+    }
+  ],
+  "sources": {
+    "no_gguf:1": {
+      "run_index": 1,
+      "mode": "candidate",
+      "warmup": false,
+      "runs_path": "results/e2e_v03/h3_no_gguf01/runs.json",
+      "raw_file": "results/e2e_v03/h3_no_gguf01/raw_rgb/01_candidate.npy",
+      "shape": [
+        124,
+        640,
+        640,
+        3
+      ],
+      "dtype": "float32",
+      "rgb_payload_sha256": "6905e259aee06faa03a0b38fca6c925c0529b8be0d0ed6876caecfba0353db92",
+      "rgb_payload_sha256_reverified": "6905e259aee06faa03a0b38fca6c925c0529b8be0d0ed6876caecfba0353db92",
+      "payload_sha_matches_run_record": true,
+      "npy_file_bytes": 609484928,
+      "semantic_graph_sha256": "671a42210252437436ee5eefe3a533c68d4a7e4d79320c1c4b6ef836db394308",
+      "run_record_canonical_sha256": "aa364b20c793e8c8634ac10c2d05401b3847c71c730a598c5bad992f954106a9",
+      "sampler_checkpoint": "results/e2e_v03/h3_no_gguf01/sampler_01.pt",
+      "sampler_tensors": [
+        {
+          "name": "output.result.0.samples.tensors.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "579617bfccf722fb983c4f18d672f9b312a35797fe317fdc497b1702101506b0"
+        },
+        {
+          "name": "output.result.0.samples.tensors.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "e0f4ee576d6a32d26260a1e8f56004be8bea60e783e8e6901caa14c58daf0eba"
+        },
+        {
+          "name": "output.result.1.samples.tensors.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "29bba274772e9933b5ca8ea43203baebf5a1e93fea8d2102685ec538e83e9607"
+        },
+        {
+          "name": "output.result.1.samples.tensors.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "329eb6d9cbb4dd125de0b2b7666544fb89bb2980dd7b9ee8c7c3bb7b0b9c498e"
+        }
+      ]
+    },
+    "no_gguf:2": {
+      "run_index": 2,
+      "mode": "candidate",
+      "warmup": false,
+      "runs_path": "results/e2e_v03/h3_no_gguf01/runs.json",
+      "raw_file": "results/e2e_v03/h3_no_gguf01/raw_rgb/02_candidate.npy",
+      "shape": [
+        124,
+        640,
+        640,
+        3
+      ],
+      "dtype": "float32",
+      "rgb_payload_sha256": "a7b86693d244ba19385db336ab02417c1ed1eeddd1010e412bbf764c7abdebc3",
+      "rgb_payload_sha256_reverified": "a7b86693d244ba19385db336ab02417c1ed1eeddd1010e412bbf764c7abdebc3",
+      "payload_sha_matches_run_record": true,
+      "npy_file_bytes": 609484928,
+      "semantic_graph_sha256": "671a42210252437436ee5eefe3a533c68d4a7e4d79320c1c4b6ef836db394308",
+      "run_record_canonical_sha256": "ffc4bb5198e831e7259d72fee734c896391aba514d4d7c46c5087011ed4c1b83",
+      "sampler_checkpoint": "results/e2e_v03/h3_no_gguf01/sampler_02.pt",
+      "sampler_tensors": [
+        {
+          "name": "output.result.0.samples.tensors.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "d44204c0d509b6b09fdfc5bf0f5afcaaa44d9505805e5bad67465839ac942b7e"
+        },
+        {
+          "name": "output.result.0.samples.tensors.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "c34ccb8244a94dbd97a340d276371d5da2aef43cf275f788ff7e9963c5f23fd8"
+        },
+        {
+          "name": "output.result.1.samples.tensors.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "e7b7a25c645117a8268be0a36c912a94cea06105ee96a8fd60e4a62ed34f03ab"
+        },
+        {
+          "name": "output.result.1.samples.tensors.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "5f3cf944e828471721058cc7623761f5e0ee5ad0ee5f406ab12049981e287fdf"
+        }
+      ]
+    },
+    "main:6": {
+      "run_index": 6,
+      "mode": "dense_fp32",
+      "warmup": false,
+      "runs_path": "results/e2e_v03/h3_pair01/runs.json",
+      "raw_file": "results/e2e_v03/h3_pair01/raw_rgb/06_dense_fp32.npy",
+      "shape": [
+        124,
+        640,
+        640,
+        3
+      ],
+      "dtype": "float32",
+      "rgb_payload_sha256": "ee8341bf6d46b8d118ad57bd8c5e5e41789e6ecc54d6e150e0e99a3de4055f1c",
+      "rgb_payload_sha256_reverified": "ee8341bf6d46b8d118ad57bd8c5e5e41789e6ecc54d6e150e0e99a3de4055f1c",
+      "payload_sha_matches_run_record": true,
+      "npy_file_bytes": 609484928,
+      "semantic_graph_sha256": "671a42210252437436ee5eefe3a533c68d4a7e4d79320c1c4b6ef836db394308",
+      "run_record_canonical_sha256": "189d4e81a21750ee286cf7cf35943e03113bfae25d9d4749e6afdcffac3a3376",
+      "sampler_checkpoint": "results/e2e_v03/h3_pair01/sampler_06.pt",
+      "sampler_tensors": [
+        {
+          "name": "output.result.0.samples.tensors.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "c3eae0d68a38bed87a6cb048da6aad881ce31662a6b4b9917433ae91ddb3aee7"
+        },
+        {
+          "name": "output.result.0.samples.tensors.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "184975c9f7a000c7b4a7b5c1f4cf09b4162fe0d932bdfef9597db5e826a98c87"
+        },
+        {
+          "name": "output.result.1.samples.tensors.0",
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "3ff5d9851f4724cff4c7d0488b8ca5767ce2ccfb9e81fa184a4f407675810086"
+        },
+        {
+          "name": "output.result.1.samples.tensors.1",
+          "shape": [
+            1,
+            32,
+            2,
+            207
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "sha256": "77f5ae908f84033a0feae7f39fdfee181e62500ce09a5e73c75f8f0b8aef1357"
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "frames": [
+        {
+          "frame": 0,
+          "mse": 2.7325129853650192e-05,
+          "psnr_db": 45.63437765532341,
+          "ssim": 0.9985092338968582
+        },
+        {
+          "frame": 1,
+          "mse": 3.6784081246443274e-05,
+          "psnr_db": 44.34340086830478,
+          "ssim": 0.9980346652968034
+        },
+        {
+          "frame": 2,
+          "mse": 4.005284749576879e-05,
+          "psnr_db": 43.973666029819995,
+          "ssim": 0.9979223027161152
+        },
+        {
+          "frame": 3,
+          "mse": 4.312396168342887e-05,
+          "psnr_db": 43.65281348511967,
+          "ssim": 0.9978443611507525
+        },
+        {
+          "frame": 4,
+          "mse": 4.5324166717750054e-05,
+          "psnr_db": 43.43670171638624,
+          "ssim": 0.9978040958061835
+        },
+        {
+          "frame": 5,
+          "mse": 5.826848532909378e-05,
+          "psnr_db": 42.34566271111261,
+          "ssim": 0.997621436288369
+        },
+        {
+          "frame": 6,
+          "mse": 6.532749719642411e-05,
+          "psnr_db": 41.849039800254566,
+          "ssim": 0.9974581591142935
+        },
+        {
+          "frame": 7,
+          "mse": 7.371078733988945e-05,
+          "psnr_db": 41.32468949870082,
+          "ssim": 0.997269137920441
+        },
+        {
+          "frame": 8,
+          "mse": 8.657714042361853e-05,
+          "psnr_db": 40.62596762698796,
+          "ssim": 0.9970627877755484
+        },
+        {
+          "frame": 9,
+          "mse": 0.00010027426367584248,
+          "psnr_db": 39.988105184033344,
+          "ssim": 0.9966095424106463
+        },
+        {
+          "frame": 10,
+          "mse": 0.00011483989422132042,
+          "psnr_db": 39.399072162026826,
+          "ssim": 0.9962542912457742
+        },
+        {
+          "frame": 11,
+          "mse": 0.00013160005787221687,
+          "psnr_db": 38.80743919737421,
+          "ssim": 0.9958909995101823
+        },
+        {
+          "frame": 12,
+          "mse": 0.0001491756170593443,
+          "psnr_db": 38.263021570373155,
+          "ssim": 0.9954353754930171
+        },
+        {
+          "frame": 13,
+          "mse": 0.00016282603598514114,
+          "psnr_db": 37.882761499344795,
+          "ssim": 0.9947545470236309
+        },
+        {
+          "frame": 14,
+          "mse": 0.0001742188471919595,
+          "psnr_db": 37.58904864318553,
+          "ssim": 0.9944758648883256
+        },
+        {
+          "frame": 15,
+          "mse": 0.00018873284419367085,
+          "psnr_db": 37.24152515251855,
+          "ssim": 0.9941014264766798
+        },
+        {
+          "frame": 16,
+          "mse": 0.00019416588396178002,
+          "psnr_db": 37.11827075708808,
+          "ssim": 0.9939097937633865
+        },
+        {
+          "frame": 17,
+          "mse": 0.0002587262011672463,
+          "psnr_db": 35.87159588113147,
+          "ssim": 0.9922425529756743
+        },
+        {
+          "frame": 18,
+          "mse": 0.0001889181987792315,
+          "psnr_db": 37.23726203810824,
+          "ssim": 0.9933663410592578
+        },
+        {
+          "frame": 19,
+          "mse": 0.00018995241128463334,
+          "psnr_db": 37.21355189074443,
+          "ssim": 0.9934748684351179
+        },
+        {
+          "frame": 20,
+          "mse": 0.00019945453955811862,
+          "psnr_db": 37.00156074758476,
+          "ssim": 0.993283741512585
+        },
+        {
+          "frame": 21,
+          "mse": 0.00020127765496515617,
+          "psnr_db": 36.9620443606007,
+          "ssim": 0.9930862682903288
+        },
+        {
+          "frame": 22,
+          "mse": 0.00021003239043160645,
+          "psnr_db": 36.777137247852345,
+          "ssim": 0.9927827455366873
+        },
+        {
+          "frame": 23,
+          "mse": 0.0002153581968540233,
+          "psnr_db": 36.66838593691379,
+          "ssim": 0.9927210003729227
+        },
+        {
+          "frame": 24,
+          "mse": 0.00022598847632306055,
+          "psnr_db": 36.459137059716426,
+          "ssim": 0.9925575920797266
+        },
+        {
+          "frame": 25,
+          "mse": 0.00022164178135310463,
+          "psnr_db": 36.54348368037874,
+          "ssim": 0.9925713679306643
+        },
+        {
+          "frame": 26,
+          "mse": 0.00020054060218200787,
+          "psnr_db": 36.97797685296032,
+          "ssim": 0.9931807460677738
+        },
+        {
+          "frame": 27,
+          "mse": 0.000204028267861071,
+          "psnr_db": 36.90309657448675,
+          "ssim": 0.9930520867841784
+        },
+        {
+          "frame": 28,
+          "mse": 0.00021330986810690368,
+          "psnr_db": 36.70989052824166,
+          "ssim": 0.992797957405203
+        },
+        {
+          "frame": 29,
+          "mse": 0.000213271111001177,
+          "psnr_db": 36.71067968659716,
+          "ssim": 0.9927134016764421
+        },
+        {
+          "frame": 30,
+          "mse": 0.0002245045455221226,
+          "psnr_db": 36.48774861452683,
+          "ssim": 0.9923469162722072
+        },
+        {
+          "frame": 31,
+          "mse": 0.00023708016795821813,
+          "psnr_db": 36.25104773759232,
+          "ssim": 0.9921310822441621
+        },
+        {
+          "frame": 32,
+          "mse": 0.00024339062069315062,
+          "psnr_db": 36.13696161766158,
+          "ssim": 0.9919891329297007
+        },
+        {
+          "frame": 33,
+          "mse": 0.00023564846284080204,
+          "psnr_db": 36.27735388842749,
+          "ssim": 0.9920727611790322
+        },
+        {
+          "frame": 34,
+          "mse": 0.00027899841160621496,
+          "psnr_db": 35.54398269244752,
+          "ssim": 0.9914227339991594
+        },
+        {
+          "frame": 35,
+          "mse": 0.00021878466061657669,
+          "psnr_db": 36.59983130433245,
+          "ssim": 0.9927022550324395
+        },
+        {
+          "frame": 36,
+          "mse": 0.00021811444469496482,
+          "psnr_db": 36.613155721856856,
+          "ssim": 0.9929325966996488
+        },
+        {
+          "frame": 37,
+          "mse": 0.0002250803116970534,
+          "psnr_db": 36.476624920953654,
+          "ssim": 0.9928678704098965
+        },
+        {
+          "frame": 38,
+          "mse": 0.00023134148112705075,
+          "psnr_db": 36.35746488243753,
+          "ssim": 0.992616045209508
+        },
+        {
+          "frame": 39,
+          "mse": 0.0002132453558416678,
+          "psnr_db": 36.71120418328315,
+          "ssim": 0.9931752648161888
+        },
+        {
+          "frame": 40,
+          "mse": 0.00021522478480039405,
+          "psnr_db": 36.671077177535615,
+          "ssim": 0.9933247327065938
+        },
+        {
+          "frame": 41,
+          "mse": 0.00021991055193068394,
+          "psnr_db": 36.577539314608394,
+          "ssim": 0.993379088780436
+        },
+        {
+          "frame": 42,
+          "mse": 0.00021924860648743174,
+          "psnr_db": 36.590631582663335,
+          "ssim": 0.9934365729666809
+        },
+        {
+          "frame": 43,
+          "mse": 0.0002048188713703952,
+          "psnr_db": 36.88630031317045,
+          "ssim": 0.9937653398428177
+        },
+        {
+          "frame": 44,
+          "mse": 0.0002200133852445707,
+          "psnr_db": 36.575508966276956,
+          "ssim": 0.9935096964956743
+        },
+        {
+          "frame": 45,
+          "mse": 0.00023813538173187468,
+          "psnr_db": 36.23176073098591,
+          "ssim": 0.9931830675592158
+        },
+        {
+          "frame": 46,
+          "mse": 0.0002533000787838089,
+          "psnr_db": 35.96364675131015,
+          "ssim": 0.9928229412579805
+        },
+        {
+          "frame": 47,
+          "mse": 0.0002569445602297597,
+          "psnr_db": 35.901605723248124,
+          "ssim": 0.9923712245369087
+        },
+        {
+          "frame": 48,
+          "mse": 0.0002904135738166492,
+          "psnr_db": 35.369830887436336,
+          "ssim": 0.9916283980652336
+        },
+        {
+          "frame": 49,
+          "mse": 0.00032466754441231406,
+          "psnr_db": 34.885611237150435,
+          "ssim": 0.9908309618170507
+        },
+        {
+          "frame": 50,
+          "mse": 0.0003549636256505866,
+          "psnr_db": 34.49816148321248,
+          "ssim": 0.9900758625521052
+        },
+        {
+          "frame": 51,
+          "mse": 0.0005246798095012651,
+          "psnr_db": 32.80105647810238,
+          "ssim": 0.9862935957706992
+        },
+        {
+          "frame": 52,
+          "mse": 0.00042476778682816035,
+          "psnr_db": 33.71848426326875,
+          "ssim": 0.987251485735202
+        },
+        {
+          "frame": 53,
+          "mse": 0.00046498585484262405,
+          "psnr_db": 33.32560258415923,
+          "ssim": 0.9864034268275245
+        },
+        {
+          "frame": 54,
+          "mse": 0.0005232953990247375,
+          "psnr_db": 32.81253083695176,
+          "ssim": 0.9850758995992058
+        },
+        {
+          "frame": 55,
+          "mse": 0.0005718532944256358,
+          "psnr_db": 32.42715372593973,
+          "ssim": 0.9835722449256697
+        },
+        {
+          "frame": 56,
+          "mse": 0.0005926721193583948,
+          "psnr_db": 32.27185502478546,
+          "ssim": 0.9818035841137973
+        },
+        {
+          "frame": 57,
+          "mse": 0.0006462587298911434,
+          "psnr_db": 31.895935772551482,
+          "ssim": 0.9805772119112919
+        },
+        {
+          "frame": 58,
+          "mse": 0.0006860436940442923,
+          "psnr_db": 31.636482232465674,
+          "ssim": 0.9798366549622652
+        },
+        {
+          "frame": 59,
+          "mse": 0.0007143047991545928,
+          "psnr_db": 31.46116431998717,
+          "ssim": 0.9788245677559761
+        },
+        {
+          "frame": 60,
+          "mse": 0.0006792143681373032,
+          "psnr_db": 31.679931355780834,
+          "ssim": 0.9797681668460199
+        },
+        {
+          "frame": 61,
+          "mse": 0.0006800729008814867,
+          "psnr_db": 31.6744453030323,
+          "ssim": 0.9801847927721372
+        },
+        {
+          "frame": 62,
+          "mse": 0.0006823403472778574,
+          "psnr_db": 31.659989478142446,
+          "ssim": 0.9802483224309083
+        },
+        {
+          "frame": 63,
+          "mse": 0.0006773552433432565,
+          "psnr_db": 31.69183503013521,
+          "ssim": 0.9801866325695288
+        },
+        {
+          "frame": 64,
+          "mse": 0.0006284864006746687,
+          "psnr_db": 32.01704115234742,
+          "ssim": 0.9813684521919389
+        },
+        {
+          "frame": 65,
+          "mse": 0.0006105837594457223,
+          "psnr_db": 32.142547514243645,
+          "ssim": 0.9820724112380963
+        },
+        {
+          "frame": 66,
+          "mse": 0.0006234460926000168,
+          "psnr_db": 32.05201092624066,
+          "ssim": 0.9820436341927461
+        },
+        {
+          "frame": 67,
+          "mse": 0.0005866298575221248,
+          "psnr_db": 32.31635836638268,
+          "ssim": 0.9827092144032084
+        },
+        {
+          "frame": 68,
+          "mse": 0.0006357384243095253,
+          "psnr_db": 31.96721538827072,
+          "ssim": 0.9821866113410357
+        },
+        {
+          "frame": 69,
+          "mse": 0.00039436006621878313,
+          "psnr_db": 34.041070691336934,
+          "ssim": 0.9869738134296865
+        },
+        {
+          "frame": 70,
+          "mse": 0.00033544345772765335,
+          "psnr_db": 34.74380673904333,
+          "ssim": 0.9885013450007787
+        },
+        {
+          "frame": 71,
+          "mse": 0.0003091474932332553,
+          "psnr_db": 35.09834270689862,
+          "ssim": 0.9894240448042538
+        },
+        {
+          "frame": 72,
+          "mse": 0.00029484554416001806,
+          "psnr_db": 35.304054310923426,
+          "ssim": 0.9897473457080598
+        },
+        {
+          "frame": 73,
+          "mse": 0.0002461260719806093,
+          "psnr_db": 36.088423793180226,
+          "ssim": 0.9912138743821718
+        },
+        {
+          "frame": 74,
+          "mse": 0.00022460291402068844,
+          "psnr_db": 36.48584613457929,
+          "ssim": 0.9917219342515251
+        },
+        {
+          "frame": 75,
+          "mse": 0.00022312122428288497,
+          "psnr_db": 36.51459115729088,
+          "ssim": 0.9918045176625198
+        },
+        {
+          "frame": 76,
+          "mse": 0.00025410609981796545,
+          "psnr_db": 35.94984909583685,
+          "ssim": 0.9911471392393776
+        },
+        {
+          "frame": 77,
+          "mse": 0.00026540981379220613,
+          "psnr_db": 35.76083022703673,
+          "ssim": 0.9904349163235451
+        },
+        {
+          "frame": 78,
+          "mse": 0.0003270437446493359,
+          "psnr_db": 34.85394153183159,
+          "ssim": 0.9889465913351693
+        },
+        {
+          "frame": 79,
+          "mse": 0.0003686939989321535,
+          "psnr_db": 34.33333931154017,
+          "ssim": 0.9881029305579035
+        },
+        {
+          "frame": 80,
+          "mse": 0.000497944984916313,
+          "psnr_db": 33.02818637294709,
+          "ssim": 0.9848698655833501
+        },
+        {
+          "frame": 81,
+          "mse": 0.0005441991981031185,
+          "psnr_db": 32.642421025041614,
+          "ssim": 0.9823049472165905
+        },
+        {
+          "frame": 82,
+          "mse": 0.00067190578610744,
+          "psnr_db": 31.726916189732016,
+          "ssim": 0.9790713859373547
+        },
+        {
+          "frame": 83,
+          "mse": 0.0007639335276208536,
+          "psnr_db": 31.169444291774532,
+          "ssim": 0.9766406158771004
+        },
+        {
+          "frame": 84,
+          "mse": 0.0009301387921319863,
+          "psnr_db": 30.314522426722036,
+          "ssim": 0.9724283660032023
+        },
+        {
+          "frame": 85,
+          "mse": 0.0012971846271088827,
+          "psnr_db": 28.869982067777755,
+          "ssim": 0.9632542119084727
+        },
+        {
+          "frame": 86,
+          "mse": 0.0010500156130687343,
+          "psnr_db": 29.788042431975054,
+          "ssim": 0.9665788325009113
+        },
+        {
+          "frame": 87,
+          "mse": 0.001151421426020242,
+          "psnr_db": 29.38765693314285,
+          "ssim": 0.9639530014251269
+        },
+        {
+          "frame": 88,
+          "mse": 0.0012646103663614438,
+          "psnr_db": 28.980432624760507,
+          "ssim": 0.9615235121093637
+        },
+        {
+          "frame": 89,
+          "mse": 0.0014112583620203626,
+          "psnr_db": 28.50393471767743,
+          "ssim": 0.9574258406814063
+        },
+        {
+          "frame": 90,
+          "mse": 0.0016421376037118343,
+          "psnr_db": 27.8459045377636,
+          "ssim": 0.9510996248164093
+        },
+        {
+          "frame": 91,
+          "mse": 0.0017264437944171569,
+          "psnr_db": 27.628475558443938,
+          "ssim": 0.9499896548235149
+        },
+        {
+          "frame": 92,
+          "mse": 0.0017526251390357738,
+          "psnr_db": 27.563109632315225,
+          "ssim": 0.9500614572618687
+        },
+        {
+          "frame": 93,
+          "mse": 0.0017746616311759334,
+          "psnr_db": 27.508844401985474,
+          "ssim": 0.9494859004148652
+        },
+        {
+          "frame": 94,
+          "mse": 0.0016122039026038892,
+          "psnr_db": 27.925800319009134,
+          "ssim": 0.9529163624503354
+        },
+        {
+          "frame": 95,
+          "mse": 0.0015282357566461428,
+          "psnr_db": 28.158096431997627,
+          "ssim": 0.9547954303659003
+        },
+        {
+          "frame": 96,
+          "mse": 0.0014356108677750538,
+          "psnr_db": 28.42963262656385,
+          "ssim": 0.9568287215306736
+        },
+        {
+          "frame": 97,
+          "mse": 0.001318575675297949,
+          "psnr_db": 28.798949402572,
+          "ssim": 0.9595602057934639
+        },
+        {
+          "frame": 98,
+          "mse": 0.0010764777228526616,
+          "psnr_db": 29.679949532462246,
+          "ssim": 0.9658285753405581
+        },
+        {
+          "frame": 99,
+          "mse": 0.0009895953958825392,
+          "psnr_db": 30.04542333940232,
+          "ssim": 0.9684521169665467
+        },
+        {
+          "frame": 100,
+          "mse": 0.0009075260432375506,
+          "psnr_db": 30.421409031821305,
+          "ssim": 0.9708091767907757
+        },
+        {
+          "frame": 101,
+          "mse": 0.0008356380231885404,
+          "psnr_db": 30.779818069812592,
+          "ssim": 0.9726060630427228
+        },
+        {
+          "frame": 102,
+          "mse": 0.0009145741406589397,
+          "psnr_db": 30.387810823429355,
+          "ssim": 0.972485380412581
+        },
+        {
+          "frame": 103,
+          "mse": 0.0006051148428704948,
+          "psnr_db": 32.18162194121461,
+          "ssim": 0.9794448148545963
+        },
+        {
+          "frame": 104,
+          "mse": 0.0005154764595604401,
+          "psnr_db": 32.87791163002072,
+          "ssim": 0.9822807053448582
+        },
+        {
+          "frame": 105,
+          "mse": 0.000500410618770966,
+          "psnr_db": 33.006734831019095,
+          "ssim": 0.9830713972694648
+        },
+        {
+          "frame": 106,
+          "mse": 0.0005125924105463122,
+          "psnr_db": 32.90227828277131,
+          "ssim": 0.9829264468639308
+        },
+        {
+          "frame": 107,
+          "mse": 0.0004905620539109904,
+          "psnr_db": 33.0930604849495,
+          "ssim": 0.9838289756231768
+        },
+        {
+          "frame": 108,
+          "mse": 0.0005385603360768373,
+          "psnr_db": 32.68765634692181,
+          "ssim": 0.983105575050269
+        },
+        {
+          "frame": 109,
+          "mse": 0.0005464823553186436,
+          "psnr_db": 32.62423855876139,
+          "ssim": 0.9833673543610132
+        },
+        {
+          "frame": 110,
+          "mse": 0.0005592489515451871,
+          "psnr_db": 32.523948214263555,
+          "ssim": 0.9831926832165561
+        },
+        {
+          "frame": 111,
+          "mse": 0.0005087268198968245,
+          "psnr_db": 32.93515365914628,
+          "ssim": 0.9848575049588653
+        },
+        {
+          "frame": 112,
+          "mse": 0.0004972892348604428,
+          "psnr_db": 33.03390942117685,
+          "ssim": 0.9854398849296703
+        },
+        {
+          "frame": 113,
+          "mse": 0.0004529186148188802,
+          "psnr_db": 33.439798295776136,
+          "ssim": 0.9865489360169934
+        },
+        {
+          "frame": 114,
+          "mse": 0.00041506167519935047,
+          "psnr_db": 33.81887365435847,
+          "ssim": 0.9872913891065682
+        },
+        {
+          "frame": 115,
+          "mse": 0.00030335751102966794,
+          "psnr_db": 35.18045247601901,
+          "ssim": 0.990031153735725
+        },
+        {
+          "frame": 116,
+          "mse": 0.0002592963321675664,
+          "psnr_db": 35.86203626426378,
+          "ssim": 0.9912612327100144
+        },
+        {
+          "frame": 117,
+          "mse": 0.00020561777289467503,
+          "psnr_db": 36.869393491296435,
+          "ssim": 0.992708712494229
+        },
+        {
+          "frame": 118,
+          "mse": 0.0001774627274063121,
+          "psnr_db": 37.5089284813879,
+          "ssim": 0.9934648392859726
+        },
+        {
+          "frame": 119,
+          "mse": 0.00016442853473656275,
+          "psnr_db": 37.8402281329669,
+          "ssim": 0.9940791996710543
+        },
+        {
+          "frame": 120,
+          "mse": 0.00010744759092386556,
+          "psnr_db": 39.68803317354488,
+          "ssim": 0.9958646816920684
+        },
+        {
+          "frame": 121,
+          "mse": 0.00010007873836364395,
+          "psnr_db": 39.99658178186352,
+          "ssim": 0.9960776481176054
+        },
+        {
+          "frame": 122,
+          "mse": 9.921672722101093e-05,
+          "psnr_db": 40.034151027714884,
+          "ssim": 0.9961591015410435
+        },
+        {
+          "frame": 123,
+          "mse": 0.00010027725277524448,
+          "psnr_db": 39.98797572608666,
+          "ssim": 0.9961416914555284
+        }
+      ],
+      "frame_count": 124,
+      "psnr_from_all_frame_mse_db": 33.26185412117539,
+      "minimum_frame_psnr_db": 27.508844401985474,
+      "mean_frame_ssim": 0.9854347723879899,
+      "minimum_frame_ssim": 0.9494859004148652,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "comparison": "no_gguf_repeat",
+      "scope": "same_mode_repeat",
+      "source_keys": [
+        "no_gguf:1",
+        "no_gguf:2"
+      ],
+      "warmups_excluded": true,
+      "same_semantic_graph_and_input": true,
+      "sampler_inventory_equal": true,
+      "sampler_tensors": [
+        {
+          "name": "output.result.0.samples.tensors.0",
+          "left": {
+            "name": "output.result.0.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "579617bfccf722fb983c4f18d672f9b312a35797fe317fdc497b1702101506b0"
+          },
+          "right": {
+            "name": "output.result.0.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "d44204c0d509b6b09fdfc5bf0f5afcaaa44d9505805e5bad67465839ac942b7e"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.0.samples.tensors.1",
+          "left": {
+            "name": "output.result.0.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "e0f4ee576d6a32d26260a1e8f56004be8bea60e783e8e6901caa14c58daf0eba"
+          },
+          "right": {
+            "name": "output.result.0.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "c34ccb8244a94dbd97a340d276371d5da2aef43cf275f788ff7e9963c5f23fd8"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.1.samples.tensors.0",
+          "left": {
+            "name": "output.result.1.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "29bba274772e9933b5ca8ea43203baebf5a1e93fea8d2102685ec538e83e9607"
+          },
+          "right": {
+            "name": "output.result.1.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "e7b7a25c645117a8268be0a36c912a94cea06105ee96a8fd60e4a62ed34f03ab"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.1.samples.tensors.1",
+          "left": {
+            "name": "output.result.1.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "329eb6d9cbb4dd125de0b2b7666544fb89bb2980dd7b9ee8c7c3bb7b0b9c498e"
+          },
+          "right": {
+            "name": "output.result.1.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "5f3cf944e828471721058cc7623761f5e0ee5ad0ee5f406ab12049981e287fdf"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        }
+      ],
+      "sampler_tensors_bitwise_equal": false,
+      "decoded_rgb_bitwise_equal": false,
+      "observed_difference_location": "A difference is already present in the recorded sampler tensor output. The RGB difference cannot be attributed solely to the decoder from these records.",
+      "cpu_comparison_wall_s": 7.777119477002998
+    },
+    {
+      "frames": [
+        {
+          "frame": 0,
+          "mse": 3.5726487464661e-05,
+          "psnr_db": 44.470096804027406,
+          "ssim": 0.9984270476486121
+        },
+        {
+          "frame": 1,
+          "mse": 4.236691826861251e-05,
+          "psnr_db": 43.72973125038693,
+          "ssim": 0.9981329627310732
+        },
+        {
+          "frame": 2,
+          "mse": 4.53665535519336e-05,
+          "psnr_db": 43.432642123634764,
+          "ssim": 0.998061784245609
+        },
+        {
+          "frame": 3,
+          "mse": 4.815674033155268e-05,
+          "psnr_db": 43.173429175959626,
+          "ssim": 0.9980120062809886
+        },
+        {
+          "frame": 4,
+          "mse": 4.935604545386095e-05,
+          "psnr_db": 43.066596444846965,
+          "ssim": 0.9979834884017647
+        },
+        {
+          "frame": 5,
+          "mse": 5.2825265869946315e-05,
+          "psnr_db": 42.7715830846287,
+          "ssim": 0.9979532170207176
+        },
+        {
+          "frame": 6,
+          "mse": 5.593568782455088e-05,
+          "psnr_db": 42.52311017159836,
+          "ssim": 0.9978999224712432
+        },
+        {
+          "frame": 7,
+          "mse": 5.872837430694798e-05,
+          "psnr_db": 42.31152020939669,
+          "ssim": 0.9978508772231535
+        },
+        {
+          "frame": 8,
+          "mse": 6.203588919730743e-05,
+          "psnr_db": 42.07356988390277,
+          "ssim": 0.9978094548564617
+        },
+        {
+          "frame": 9,
+          "mse": 6.948649548622603e-05,
+          "psnr_db": 41.58099591175255,
+          "ssim": 0.9974474870558786
+        },
+        {
+          "frame": 10,
+          "mse": 7.535226550352339e-05,
+          "psnr_db": 41.229036858724,
+          "ssim": 0.9973393277071215
+        },
+        {
+          "frame": 11,
+          "mse": 8.07985488624443e-05,
+          "psnr_db": 40.92596439060714,
+          "ssim": 0.9972527229832611
+        },
+        {
+          "frame": 12,
+          "mse": 8.59933801584104e-05,
+          "psnr_db": 40.65534979818398,
+          "ssim": 0.9971765510486974
+        },
+        {
+          "frame": 13,
+          "mse": 9.201341505152698e-05,
+          "psnr_db": 40.361488502835044,
+          "ssim": 0.9968748182504639
+        },
+        {
+          "frame": 14,
+          "mse": 0.00010210914570146718,
+          "psnr_db": 39.909353573274245,
+          "ssim": 0.9966658745010772
+        },
+        {
+          "frame": 15,
+          "mse": 0.00011313484386835779,
+          "psnr_db": 39.46403618158338,
+          "ssim": 0.9964192378871526
+        },
+        {
+          "frame": 16,
+          "mse": 0.00012196318829375002,
+          "psnr_db": 39.13771231073763,
+          "ssim": 0.9961646855525188
+        },
+        {
+          "frame": 17,
+          "mse": 0.0001872046549127737,
+          "psnr_db": 37.27683356571219,
+          "ssim": 0.9945055535998416
+        },
+        {
+          "frame": 18,
+          "mse": 0.00019223890322263824,
+          "psnr_db": 37.16158719970047,
+          "ssim": 0.9941648648795521
+        },
+        {
+          "frame": 19,
+          "mse": 0.00039379128657981104,
+          "psnr_db": 34.04733897726018,
+          "ssim": 0.991619976347271
+        },
+        {
+          "frame": 20,
+          "mse": 0.0006602638057453515,
+          "psnr_db": 31.80282509172397,
+          "ssim": 0.9890917313664105
+        },
+        {
+          "frame": 21,
+          "mse": 0.0008805126298760169,
+          "psnr_db": 30.55264410229217,
+          "ssim": 0.9872130181754475
+        },
+        {
+          "frame": 22,
+          "mse": 0.0012008305901297185,
+          "psnr_db": 29.20518257344298,
+          "ssim": 0.9844918283145768
+        },
+        {
+          "frame": 23,
+          "mse": 0.0015408074449912228,
+          "psnr_db": 28.122516317571872,
+          "ssim": 0.9833081332568036
+        },
+        {
+          "frame": 24,
+          "mse": 0.0019049299633862515,
+          "psnr_db": 27.201209869563524,
+          "ssim": 0.9817561080284306
+        },
+        {
+          "frame": 25,
+          "mse": 0.0022228882123919956,
+          "psnr_db": 26.53082377139976,
+          "ssim": 0.9804462500086649
+        },
+        {
+          "frame": 26,
+          "mse": 0.0024231532907489427,
+          "psnr_db": 26.156191111532053,
+          "ssim": 0.9790679173851723
+        },
+        {
+          "frame": 27,
+          "mse": 0.00248947191520992,
+          "psnr_db": 26.038927688214027,
+          "ssim": 0.9787212448806182
+        },
+        {
+          "frame": 28,
+          "mse": 0.00241996346324194,
+          "psnr_db": 26.161911909750224,
+          "ssim": 0.9785355321690532
+        },
+        {
+          "frame": 29,
+          "mse": 0.0021481725490576,
+          "psnr_db": 26.679308374539154,
+          "ssim": 0.9788462640683299
+        },
+        {
+          "frame": 30,
+          "mse": 0.0017204083103806785,
+          "psnr_db": 27.64368468266426,
+          "ssim": 0.9802809935214057
+        },
+        {
+          "frame": 31,
+          "mse": 0.0011828059989303823,
+          "psnr_db": 29.270864814947906,
+          "ssim": 0.9812492521529538
+        },
+        {
+          "frame": 32,
+          "mse": 0.0006477710496037358,
+          "psnr_db": 31.885784655235888,
+          "ssim": 0.9843069351356716
+        },
+        {
+          "frame": 33,
+          "mse": 0.0005249650286798364,
+          "psnr_db": 32.79869626798312,
+          "ssim": 0.9852699479008227
+        },
+        {
+          "frame": 34,
+          "mse": 0.0006043431032878977,
+          "psnr_db": 32.18716429659358,
+          "ssim": 0.9836086758189322
+        },
+        {
+          "frame": 35,
+          "mse": 0.0005179128781252439,
+          "psnr_db": 32.85743289929789,
+          "ssim": 0.9848888998433336
+        },
+        {
+          "frame": 36,
+          "mse": 0.0005503770840870425,
+          "psnr_db": 32.593396570067966,
+          "ssim": 0.9846317824590756
+        },
+        {
+          "frame": 37,
+          "mse": 0.0005866746191405414,
+          "psnr_db": 32.3160269993032,
+          "ssim": 0.9841650203569984
+        },
+        {
+          "frame": 38,
+          "mse": 0.0006103453291817725,
+          "psnr_db": 32.144243746239965,
+          "ssim": 0.9836264150652938
+        },
+        {
+          "frame": 39,
+          "mse": 0.0006213034124209989,
+          "psnr_db": 32.06696261079401,
+          "ssim": 0.9834526954751522
+        },
+        {
+          "frame": 40,
+          "mse": 0.0006763097568949106,
+          "psnr_db": 31.698543471080676,
+          "ssim": 0.98276894252452
+        },
+        {
+          "frame": 41,
+          "mse": 0.0007233094886158365,
+          "psnr_db": 31.40675837645219,
+          "ssim": 0.9821553379436451
+        },
+        {
+          "frame": 42,
+          "mse": 0.0007503006094855885,
+          "psnr_db": 31.247647007627894,
+          "ssim": 0.9815688176049713
+        },
+        {
+          "frame": 43,
+          "mse": 0.0007173292091912294,
+          "psnr_db": 31.44281484608174,
+          "ssim": 0.9818163494011118
+        },
+        {
+          "frame": 44,
+          "mse": 0.0007547550062300685,
+          "psnr_db": 31.221939976544725,
+          "ssim": 0.9814240828083884
+        },
+        {
+          "frame": 45,
+          "mse": 0.0007948823230992369,
+          "psnr_db": 30.996971609176693,
+          "ssim": 0.9807509379562905
+        },
+        {
+          "frame": 46,
+          "mse": 0.0008218732971061595,
+          "psnr_db": 30.851951296727815,
+          "ssim": 0.9800492968338251
+        },
+        {
+          "frame": 47,
+          "mse": 0.0007593726409867343,
+          "psnr_db": 31.195450538679776,
+          "ssim": 0.9810021964946535
+        },
+        {
+          "frame": 48,
+          "mse": 0.0007885093255785647,
+          "psnr_db": 31.031931659706377,
+          "ssim": 0.980800086046641
+        },
+        {
+          "frame": 49,
+          "mse": 0.0008026128861544611,
+          "psnr_db": 30.954938718376035,
+          "ssim": 0.9807294417307736
+        },
+        {
+          "frame": 50,
+          "mse": 0.0008064363581559915,
+          "psnr_db": 30.934299003050914,
+          "ssim": 0.9805162672447872
+        },
+        {
+          "frame": 51,
+          "mse": 0.000966856036940029,
+          "psnr_db": 30.146381867412423,
+          "ssim": 0.9779246866883589
+        },
+        {
+          "frame": 52,
+          "mse": 0.0007092324254833019,
+          "psnr_db": 31.492114170551115,
+          "ssim": 0.9817391782546486
+        },
+        {
+          "frame": 53,
+          "mse": 0.0007097452883687418,
+          "psnr_db": 31.48897481848598,
+          "ssim": 0.9822355052750584
+        },
+        {
+          "frame": 54,
+          "mse": 0.0007298971487570733,
+          "psnr_db": 31.367383328579287,
+          "ssim": 0.9821218000680303
+        },
+        {
+          "frame": 55,
+          "mse": 0.0007556324181691611,
+          "psnr_db": 31.216894182330435,
+          "ssim": 0.9812681343662342
+        },
+        {
+          "frame": 56,
+          "mse": 0.0007496565458914803,
+          "psnr_db": 31.25137662458534,
+          "ssim": 0.9806803144585164
+        },
+        {
+          "frame": 57,
+          "mse": 0.0007517011838787931,
+          "psnr_db": 31.23954765768775,
+          "ssim": 0.9808380595672556
+        },
+        {
+          "frame": 58,
+          "mse": 0.0007557734432248746,
+          "psnr_db": 31.216083726247813,
+          "ssim": 0.9809991318183716
+        },
+        {
+          "frame": 59,
+          "mse": 0.000783440516177622,
+          "psnr_db": 31.059939723626133,
+          "ssim": 0.980039088431321
+        },
+        {
+          "frame": 60,
+          "mse": 0.0008121259083371679,
+          "psnr_db": 30.903766344816475,
+          "ssim": 0.9788284903632042
+        },
+        {
+          "frame": 61,
+          "mse": 0.0009616070037487574,
+          "psnr_db": 30.170023821982813,
+          "ssim": 0.9766377036687958
+        },
+        {
+          "frame": 62,
+          "mse": 0.001091474300393163,
+          "psnr_db": 29.619864856340314,
+          "ssim": 0.9751184594518402
+        },
+        {
+          "frame": 63,
+          "mse": 0.0014255058710190944,
+          "psnr_db": 28.46030989686724,
+          "ssim": 0.9725644882604122
+        },
+        {
+          "frame": 64,
+          "mse": 0.0014521060008983713,
+          "psnr_db": 28.380016798308674,
+          "ssim": 0.9718221517216262
+        },
+        {
+          "frame": 65,
+          "mse": 0.0014047770638547859,
+          "psnr_db": 28.523925922143256,
+          "ssim": 0.9712963464040496
+        },
+        {
+          "frame": 66,
+          "mse": 0.0013209636055542962,
+          "psnr_db": 28.79109147657749,
+          "ssim": 0.9711066870686823
+        },
+        {
+          "frame": 67,
+          "mse": 0.001298994307781217,
+          "psnr_db": 28.86392752009823,
+          "ssim": 0.9703855329169339
+        },
+        {
+          "frame": 68,
+          "mse": 0.0014563145578487644,
+          "psnr_db": 28.367448091004395,
+          "ssim": 0.9674377040653883
+        },
+        {
+          "frame": 69,
+          "mse": 0.0009073592064340932,
+          "psnr_db": 30.4222074988686,
+          "ssim": 0.9754258502778127
+        },
+        {
+          "frame": 70,
+          "mse": 0.0007984316865168449,
+          "psnr_db": 30.977622359912914,
+          "ssim": 0.9771077675663121
+        },
+        {
+          "frame": 71,
+          "mse": 0.000772879148087921,
+          "psnr_db": 31.11888409602743,
+          "ssim": 0.9773068762486864
+        },
+        {
+          "frame": 72,
+          "mse": 0.0007579659075326547,
+          "psnr_db": 31.203503280136196,
+          "ssim": 0.9772006780521791
+        },
+        {
+          "frame": 73,
+          "mse": 0.0006990516357458324,
+          "psnr_db": 31.554907437232128,
+          "ssim": 0.9781442088020741
+        },
+        {
+          "frame": 74,
+          "mse": 0.0007040990317982385,
+          "psnr_db": 31.52366252876705,
+          "ssim": 0.9783777162809587
+        },
+        {
+          "frame": 75,
+          "mse": 0.0007040202162493414,
+          "psnr_db": 31.524148697222707,
+          "ssim": 0.9784738007897559
+        },
+        {
+          "frame": 76,
+          "mse": 0.0007354919203502272,
+          "psnr_db": 31.334220937951667,
+          "ssim": 0.9781586617235579
+        },
+        {
+          "frame": 77,
+          "mse": 0.0006977674357194482,
+          "psnr_db": 31.5628930261126,
+          "ssim": 0.9786378599637432
+        },
+        {
+          "frame": 78,
+          "mse": 0.0007239093804035686,
+          "psnr_db": 31.403157957557024,
+          "ssim": 0.9781721490816551
+        },
+        {
+          "frame": 79,
+          "mse": 0.0007281195619540772,
+          "psnr_db": 31.377973008607967,
+          "ssim": 0.9781856595134423
+        },
+        {
+          "frame": 80,
+          "mse": 0.0007905958356887347,
+          "psnr_db": 31.020454775495452,
+          "ssim": 0.9767877713697819
+        },
+        {
+          "frame": 81,
+          "mse": 0.0007833687283592035,
+          "psnr_db": 31.060337692345527,
+          "ssim": 0.9754770358881103
+        },
+        {
+          "frame": 82,
+          "mse": 0.000814749355110389,
+          "psnr_db": 30.889759746150247,
+          "ssim": 0.9748921042009984
+        },
+        {
+          "frame": 83,
+          "mse": 0.0008413623040375513,
+          "psnr_db": 30.75016949788975,
+          "ssim": 0.9740160557050023
+        },
+        {
+          "frame": 84,
+          "mse": 0.0009169357542545721,
+          "psnr_db": 30.376610924108665,
+          "ssim": 0.9719671235745303
+        },
+        {
+          "frame": 85,
+          "mse": 0.0011491489166431455,
+          "psnr_db": 29.39623688034331,
+          "ssim": 0.9660938042329249
+        },
+        {
+          "frame": 86,
+          "mse": 0.0009091414269589563,
+          "psnr_db": 30.413685522342846,
+          "ssim": 0.9693746827579764
+        },
+        {
+          "frame": 87,
+          "mse": 0.0009705124020891833,
+          "psnr_db": 30.12998910430712,
+          "ssim": 0.9680121787180624
+        },
+        {
+          "frame": 88,
+          "mse": 0.001040051967952394,
+          "psnr_db": 29.829449599020926,
+          "ssim": 0.9665789590709604
+        },
+        {
+          "frame": 89,
+          "mse": 0.0011402708534786984,
+          "psnr_db": 29.42991976558708,
+          "ssim": 0.9634656268688323
+        },
+        {
+          "frame": 90,
+          "mse": 0.0013389904668040325,
+          "psnr_db": 28.732225150187173,
+          "ssim": 0.9578885599759854
+        },
+        {
+          "frame": 91,
+          "mse": 0.0014463742023397281,
+          "psnr_db": 28.397193329150458,
+          "ssim": 0.9560723483186538
+        },
+        {
+          "frame": 92,
+          "mse": 0.0015066996139393774,
+          "psnr_db": 28.21973323008534,
+          "ssim": 0.9551405748738414
+        },
+        {
+          "frame": 93,
+          "mse": 0.001584637488190028,
+          "psnr_db": 28.00070074067969,
+          "ssim": 0.9533453461771494
+        },
+        {
+          "frame": 94,
+          "mse": 0.0014569527701906756,
+          "psnr_db": 28.36554526457895,
+          "ssim": 0.9552387067141899
+        },
+        {
+          "frame": 95,
+          "mse": 0.0014606801156268113,
+          "psnr_db": 28.354448827850565,
+          "ssim": 0.9556271541103305
+        },
+        {
+          "frame": 96,
+          "mse": 0.0014472759604166198,
+          "psnr_db": 28.39448651562805,
+          "ssim": 0.9561092227513147
+        },
+        {
+          "frame": 97,
+          "mse": 0.0014063150261113325,
+          "psnr_db": 28.519173828887965,
+          "ssim": 0.9570564084847656
+        },
+        {
+          "frame": 98,
+          "mse": 0.0012544634791125026,
+          "psnr_db": 29.015419776740323,
+          "ssim": 0.9602099531187341
+        },
+        {
+          "frame": 99,
+          "mse": 0.001171191420529129,
+          "psnr_db": 29.313721176641877,
+          "ssim": 0.9626224347858715
+        },
+        {
+          "frame": 100,
+          "mse": 0.001119673890075146,
+          "psnr_db": 29.50908449083127,
+          "ssim": 0.9641687059923788
+        },
+        {
+          "frame": 101,
+          "mse": 0.0010598193082757617,
+          "psnr_db": 29.747681725729322,
+          "ssim": 0.9657546877426684
+        },
+        {
+          "frame": 102,
+          "mse": 0.001257535035899913,
+          "psnr_db": 29.004799063229015,
+          "ssim": 0.9644555420479981
+        },
+        {
+          "frame": 103,
+          "mse": 0.0007663057811349698,
+          "psnr_db": 31.155978980430188,
+          "ssim": 0.974661552734927
+        },
+        {
+          "frame": 104,
+          "mse": 0.0006481445515650046,
+          "psnr_db": 31.883281253855365,
+          "ssim": 0.9781932680478581
+        },
+        {
+          "frame": 105,
+          "mse": 0.0005754631967892883,
+          "psnr_db": 32.39982446043608,
+          "ssim": 0.9806998039267325
+        },
+        {
+          "frame": 106,
+          "mse": 0.0005300914673372489,
+          "psnr_db": 32.75649186375673,
+          "ssim": 0.982281760762406
+        },
+        {
+          "frame": 107,
+          "mse": 0.0004588821029044641,
+          "psnr_db": 33.38298880116199,
+          "ssim": 0.9849327362899829
+        },
+        {
+          "frame": 108,
+          "mse": 0.0004349272540936009,
+          "psnr_db": 33.61583377040114,
+          "ssim": 0.9860658777325919
+        },
+        {
+          "frame": 109,
+          "mse": 0.00039817001070959287,
+          "psnr_db": 33.99931453183055,
+          "ssim": 0.9874308626916815
+        },
+        {
+          "frame": 110,
+          "mse": 0.000381876984248031,
+          "psnr_db": 34.18076515796069,
+          "ssim": 0.988025495237192
+        },
+        {
+          "frame": 111,
+          "mse": 0.0003005145754838934,
+          "psnr_db": 35.22134459106452,
+          "ssim": 0.9906342515781414
+        },
+        {
+          "frame": 112,
+          "mse": 0.00027250819207801997,
+          "psnr_db": 35.64620437531183,
+          "ssim": 0.9915417769498012
+        },
+        {
+          "frame": 113,
+          "mse": 0.00023815136899099336,
+          "psnr_db": 36.23146917643781,
+          "ssim": 0.9924965876614849
+        },
+        {
+          "frame": 114,
+          "mse": 0.00021230475378390993,
+          "psnr_db": 36.73040281297938,
+          "ssim": 0.9930671202643865
+        },
+        {
+          "frame": 115,
+          "mse": 0.00015833806194337228,
+          "psnr_db": 38.00414675124803,
+          "ssim": 0.9945814055150572
+        },
+        {
+          "frame": 116,
+          "mse": 0.00014826249260340246,
+          "psnr_db": 38.28968702751958,
+          "ssim": 0.9949087315840585
+        },
+        {
+          "frame": 117,
+          "mse": 0.00013796638100528358,
+          "psnr_db": 38.60226727530964,
+          "ssim": 0.9951630144348498
+        },
+        {
+          "frame": 118,
+          "mse": 0.00013126240872928603,
+          "psnr_db": 38.81859630490195,
+          "ssim": 0.9953095298338518
+        },
+        {
+          "frame": 119,
+          "mse": 0.00014504308172049753,
+          "psnr_db": 38.38502981389185,
+          "ssim": 0.9951403246524847
+        },
+        {
+          "frame": 120,
+          "mse": 0.00011159478945123097,
+          "psnr_db": 39.52356082866244,
+          "ssim": 0.9959683287557576
+        },
+        {
+          "frame": 121,
+          "mse": 0.00011237790370753347,
+          "psnr_db": 39.49319073475698,
+          "ssim": 0.9959162223246277
+        },
+        {
+          "frame": 122,
+          "mse": 0.00011521990867421242,
+          "psnr_db": 39.3847247334054,
+          "ssim": 0.99581279416628
+        },
+        {
+          "frame": 123,
+          "mse": 0.00011560875322930167,
+          "psnr_db": 39.37009282392411,
+          "ssim": 0.9957472782003316
+        }
+      ],
+      "frame_count": 124,
+      "psnr_from_all_frame_mse_db": 31.13678355228889,
+      "minimum_frame_psnr_db": 26.038927688214027,
+      "mean_frame_ssim": 0.981334440843868,
+      "minimum_frame_ssim": 0.9533453461771494,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "comparison": "no_gguf_1_vs_main_dense_fp32_6",
+      "scope": "dense_fp32_reference_quality",
+      "source_keys": [
+        "no_gguf:1",
+        "main:6"
+      ],
+      "warmups_excluded": true,
+      "same_semantic_graph_and_input": true,
+      "sampler_inventory_equal": true,
+      "sampler_tensors": [
+        {
+          "name": "output.result.0.samples.tensors.0",
+          "left": {
+            "name": "output.result.0.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "579617bfccf722fb983c4f18d672f9b312a35797fe317fdc497b1702101506b0"
+          },
+          "right": {
+            "name": "output.result.0.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "c3eae0d68a38bed87a6cb048da6aad881ce31662a6b4b9917433ae91ddb3aee7"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.0.samples.tensors.1",
+          "left": {
+            "name": "output.result.0.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "e0f4ee576d6a32d26260a1e8f56004be8bea60e783e8e6901caa14c58daf0eba"
+          },
+          "right": {
+            "name": "output.result.0.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "184975c9f7a000c7b4a7b5c1f4cf09b4162fe0d932bdfef9597db5e826a98c87"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.1.samples.tensors.0",
+          "left": {
+            "name": "output.result.1.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "29bba274772e9933b5ca8ea43203baebf5a1e93fea8d2102685ec538e83e9607"
+          },
+          "right": {
+            "name": "output.result.1.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "3ff5d9851f4724cff4c7d0488b8ca5767ce2ccfb9e81fa184a4f407675810086"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.1.samples.tensors.1",
+          "left": {
+            "name": "output.result.1.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "329eb6d9cbb4dd125de0b2b7666544fb89bb2980dd7b9ee8c7c3bb7b0b9c498e"
+          },
+          "right": {
+            "name": "output.result.1.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "77f5ae908f84033a0feae7f39fdfee181e62500ce09a5e73c75f8f0b8aef1357"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        }
+      ],
+      "sampler_tensors_bitwise_equal": false,
+      "decoded_rgb_bitwise_equal": false,
+      "observed_difference_location": "A difference is already present in the recorded sampler tensor output. The RGB difference cannot be attributed solely to the decoder from these records.",
+      "cpu_comparison_wall_s": 7.939934786001686
+    },
+    {
+      "frames": [
+        {
+          "frame": 0,
+          "mse": 3.952220960224556e-05,
+          "psnr_db": 44.031587829296306,
+          "ssim": 0.9981124166905478
+        },
+        {
+          "frame": 1,
+          "mse": 5.3778252702363896e-05,
+          "psnr_db": 42.69393312452046,
+          "ssim": 0.9975443375328734
+        },
+        {
+          "frame": 2,
+          "mse": 6.0058111470157676e-05,
+          "psnr_db": 42.214283283305875,
+          "ssim": 0.9974000211125209
+        },
+        {
+          "frame": 3,
+          "mse": 6.581039652702533e-05,
+          "psnr_db": 41.81705492439934,
+          "ssim": 0.99726938211006
+        },
+        {
+          "frame": 4,
+          "mse": 6.965330656788264e-05,
+          "psnr_db": 41.570582620095855,
+          "ssim": 0.9971853965707366
+        },
+        {
+          "frame": 5,
+          "mse": 8.55455833394813e-05,
+          "psnr_db": 40.67802407873983,
+          "ssim": 0.9969297484943039
+        },
+        {
+          "frame": 6,
+          "mse": 9.460410061833032e-05,
+          "psnr_db": 40.240900386794266,
+          "ssim": 0.9967428500344602
+        },
+        {
+          "frame": 7,
+          "mse": 0.00010316314033355459,
+          "psnr_db": 39.86475446208624,
+          "ssim": 0.9965711394643202
+        },
+        {
+          "frame": 8,
+          "mse": 0.00011281570418917195,
+          "psnr_db": 39.47630441416667,
+          "ssim": 0.9964029062442491
+        },
+        {
+          "frame": 9,
+          "mse": 0.00012880107721448624,
+          "psnr_db": 38.900805047840414,
+          "ssim": 0.995851452332232
+        },
+        {
+          "frame": 10,
+          "mse": 0.00014592700882748555,
+          "psnr_db": 38.3586431948988,
+          "ssim": 0.9954463819427747
+        },
+        {
+          "frame": 11,
+          "mse": 0.0001639515816615592,
+          "psnr_db": 37.85284389280837,
+          "ssim": 0.9950608046544891
+        },
+        {
+          "frame": 12,
+          "mse": 0.0001828785214265412,
+          "psnr_db": 37.378372982069415,
+          "ssim": 0.9946055512548071
+        },
+        {
+          "frame": 13,
+          "mse": 0.00020992446357030685,
+          "psnr_db": 36.779369479135006,
+          "ssim": 0.9935864832190096
+        },
+        {
+          "frame": 14,
+          "mse": 0.00023190706007783594,
+          "psnr_db": 36.34686029688131,
+          "ssim": 0.9931133189138573
+        },
+        {
+          "frame": 15,
+          "mse": 0.0002683961596126016,
+          "psnr_db": 35.712237026274416,
+          "ssim": 0.9922836247000546
+        },
+        {
+          "frame": 16,
+          "mse": 0.00029457093950395594,
+          "psnr_db": 35.30810100112524,
+          "ssim": 0.9915827039268053
+        },
+        {
+          "frame": 17,
+          "mse": 0.0004233916301840653,
+          "psnr_db": 33.73257731580668,
+          "ssim": 0.9886088354743294
+        },
+        {
+          "frame": 18,
+          "mse": 0.00036704735439851543,
+          "psnr_db": 34.35277901886132,
+          "ssim": 0.9894247261448182
+        },
+        {
+          "frame": 19,
+          "mse": 0.0005871336293580674,
+          "psnr_db": 32.3126304374708,
+          "ssim": 0.9867192996076914
+        },
+        {
+          "frame": 20,
+          "mse": 0.000858914184404788,
+          "psnr_db": 30.660502251108028,
+          "ssim": 0.9841380330919856
+        },
+        {
+          "frame": 21,
+          "mse": 0.001078232236410715,
+          "psnr_db": 29.67287688009141,
+          "ssim": 0.9821935516993378
+        },
+        {
+          "frame": 22,
+          "mse": 0.0013914020693891007,
+          "psnr_db": 28.565473550651888,
+          "ssim": 0.9798890342127442
+        },
+        {
+          "frame": 23,
+          "mse": 0.0017253557858265397,
+          "psnr_db": 27.631213354378097,
+          "ssim": 0.9789801652617187
+        },
+        {
+          "frame": 24,
+          "mse": 0.002083887773538863,
+          "psnr_db": 26.811256733980336,
+          "ssim": 0.9775951294509222
+        },
+        {
+          "frame": 25,
+          "mse": 0.0023735846462971696,
+          "psnr_db": 26.245952759471898,
+          "ssim": 0.9765934919305852
+        },
+        {
+          "frame": 26,
+          "mse": 0.0025457242191745375,
+          "psnr_db": 25.941886456854604,
+          "ssim": 0.9762342846330488
+        },
+        {
+          "frame": 27,
+          "mse": 0.0025939437440361574,
+          "psnr_db": 25.860394468793864,
+          "ssim": 0.976254979199205
+        },
+        {
+          "frame": 28,
+          "mse": 0.0024965544338757697,
+          "psnr_db": 26.026589603222096,
+          "ssim": 0.9764470430581756
+        },
+        {
+          "frame": 29,
+          "mse": 0.002178606909095103,
+          "psnr_db": 26.618211234074387,
+          "ssim": 0.9775934131821907
+        },
+        {
+          "frame": 30,
+          "mse": 0.0016905980701657482,
+          "psnr_db": 27.719596311114888,
+          "ssim": 0.9806524227389246
+        },
+        {
+          "frame": 31,
+          "mse": 0.0011151220128060113,
+          "psnr_db": 29.526776110110646,
+          "ssim": 0.9822101934763581
+        },
+        {
+          "frame": 32,
+          "mse": 0.0005480416068920865,
+          "psnr_db": 32.61186468965068,
+          "ssim": 0.9863471165402186
+        },
+        {
+          "frame": 33,
+          "mse": 0.00042367663223613053,
+          "psnr_db": 33.72965488726805,
+          "ssim": 0.9876669812232952
+        },
+        {
+          "frame": 34,
+          "mse": 0.000451096458048777,
+          "psnr_db": 33.45730582913175,
+          "ssim": 0.9873876084581056
+        },
+        {
+          "frame": 35,
+          "mse": 0.0003471472318348187,
+          "psnr_db": 34.594862934742764,
+          "ssim": 0.9896109010567988
+        },
+        {
+          "frame": 36,
+          "mse": 0.0003493805085925664,
+          "psnr_db": 34.56701327306189,
+          "ssim": 0.9897664343380349
+        },
+        {
+          "frame": 37,
+          "mse": 0.0003555284014026911,
+          "psnr_db": 34.49125699913737,
+          "ssim": 0.9897227066265768
+        },
+        {
+          "frame": 38,
+          "mse": 0.0003619518001790638,
+          "psnr_db": 34.41349259052415,
+          "ssim": 0.9893451667102346
+        },
+        {
+          "frame": 39,
+          "mse": 0.0003602944264706259,
+          "psnr_db": 34.433424560894046,
+          "ssim": 0.9889675056382701
+        },
+        {
+          "frame": 40,
+          "mse": 0.00039253409602316456,
+          "psnr_db": 34.061226138955746,
+          "ssim": 0.9883493914682965
+        },
+        {
+          "frame": 41,
+          "mse": 0.00042173358980815293,
+          "psnr_db": 33.74961807362244,
+          "ssim": 0.987791753014863
+        },
+        {
+          "frame": 42,
+          "mse": 0.0004470671421668635,
+          "psnr_db": 33.49627248047427,
+          "ssim": 0.9872017925566784
+        },
+        {
+          "frame": 43,
+          "mse": 0.000443438772071905,
+          "psnr_db": 33.531663370205344,
+          "ssim": 0.9865203435695095
+        },
+        {
+          "frame": 44,
+          "mse": 0.0004867676383127762,
+          "psnr_db": 33.126783026058334,
+          "ssim": 0.9855746753933919
+        },
+        {
+          "frame": 45,
+          "mse": 0.0005226232226021988,
+          "psnr_db": 32.818112964381704,
+          "ssim": 0.9847587469613535
+        },
+        {
+          "frame": 46,
+          "mse": 0.000563105115233832,
+          "psnr_db": 32.49410527520052,
+          "ssim": 0.9835851106711762
+        },
+        {
+          "frame": 47,
+          "mse": 0.0005643180262981207,
+          "psnr_db": 32.48476076618558,
+          "ssim": 0.9830893943367814
+        },
+        {
+          "frame": 48,
+          "mse": 0.0006269377340169294,
+          "psnr_db": 32.02775590135274,
+          "ssim": 0.9818841697945118
+        },
+        {
+          "frame": 49,
+          "mse": 0.0006885433925463383,
+          "psnr_db": 31.620686849646464,
+          "ssim": 0.9805994620831704
+        },
+        {
+          "frame": 50,
+          "mse": 0.0007155197861409365,
+          "psnr_db": 31.45378352270361,
+          "ssim": 0.9797502695376316
+        },
+        {
+          "frame": 51,
+          "mse": 0.0009515200311410802,
+          "psnr_db": 30.215820646313297,
+          "ssim": 0.9744976120859102
+        },
+        {
+          "frame": 52,
+          "mse": 0.0007258863256190858,
+          "psnr_db": 31.39131384839451,
+          "ssim": 0.9778984773125649
+        },
+        {
+          "frame": 53,
+          "mse": 0.0007602474389042158,
+          "psnr_db": 31.190450342178853,
+          "ssim": 0.9775324793630739
+        },
+        {
+          "frame": 54,
+          "mse": 0.0008242726040621819,
+          "psnr_db": 30.839291343457198,
+          "ssim": 0.9764185002592033
+        },
+        {
+          "frame": 55,
+          "mse": 0.0008713969287933484,
+          "psnr_db": 30.597839750526084,
+          "ssim": 0.9749516396001097
+        },
+        {
+          "frame": 56,
+          "mse": 0.0008765640465806938,
+          "psnr_db": 30.572163464721896,
+          "ssim": 0.9734860604289174
+        },
+        {
+          "frame": 57,
+          "mse": 0.0009096536845851633,
+          "psnr_db": 30.41123917019636,
+          "ssim": 0.9727306757355111
+        },
+        {
+          "frame": 58,
+          "mse": 0.0009395729072686887,
+          "psnr_db": 30.270695146630004,
+          "ssim": 0.9725248711548834
+        },
+        {
+          "frame": 59,
+          "mse": 0.0010147764748846017,
+          "psnr_db": 29.93629609391013,
+          "ssim": 0.9707689156589225
+        },
+        {
+          "frame": 60,
+          "mse": 0.0009592317035399023,
+          "psnr_db": 30.180764758173602,
+          "ssim": 0.972051383375687
+        },
+        {
+          "frame": 61,
+          "mse": 0.001123480806037438,
+          "psnr_db": 29.494343428293938,
+          "ssim": 0.9701681443534914
+        },
+        {
+          "frame": 62,
+          "mse": 0.0012832853205488012,
+          "psnr_db": 28.91676773583201,
+          "ssim": 0.9687779562008207
+        },
+        {
+          "frame": 63,
+          "mse": 0.0016276378465119566,
+          "psnr_db": 27.884422203054775,
+          "ssim": 0.9672133169550208
+        },
+        {
+          "frame": 64,
+          "mse": 0.001633451666851501,
+          "psnr_db": 27.868937115896692,
+          "ssim": 0.9675330538139659
+        },
+        {
+          "frame": 65,
+          "mse": 0.0015678058208167093,
+          "psnr_db": 28.047077274742556,
+          "ssim": 0.9679842819982063
+        },
+        {
+          "frame": 66,
+          "mse": 0.0014949469015984307,
+          "psnr_db": 28.25374232591946,
+          "ssim": 0.9679886696092895
+        },
+        {
+          "frame": 67,
+          "mse": 0.001450892884241441,
+          "psnr_db": 28.38364649243893,
+          "ssim": 0.9677919753377876
+        },
+        {
+          "frame": 68,
+          "mse": 0.0016259612864732628,
+          "psnr_db": 27.888897990071364,
+          "ssim": 0.9643919135584955
+        },
+        {
+          "frame": 69,
+          "mse": 0.0010468603731752265,
+          "psnr_db": 29.80111239241188,
+          "ssim": 0.9733966024634562
+        },
+        {
+          "frame": 70,
+          "mse": 0.000868070303273516,
+          "psnr_db": 30.614451007597538,
+          "ssim": 0.9762398362041607
+        },
+        {
+          "frame": 71,
+          "mse": 0.0008212386443070528,
+          "psnr_db": 30.855306226058392,
+          "ssim": 0.9770414139539495
+        },
+        {
+          "frame": 72,
+          "mse": 0.0008022123216709735,
+          "psnr_db": 30.957106717078812,
+          "ssim": 0.9770139033214498
+        },
+        {
+          "frame": 73,
+          "mse": 0.0007243766064554281,
+          "psnr_db": 31.40035583553134,
+          "ssim": 0.978003744624667
+        },
+        {
+          "frame": 74,
+          "mse": 0.0007176219016964927,
+          "psnr_db": 31.441043151691197,
+          "ssim": 0.9783778051511335
+        },
+        {
+          "frame": 75,
+          "mse": 0.000724832642900746,
+          "psnr_db": 31.397622564012767,
+          "ssim": 0.9782988684992966
+        },
+        {
+          "frame": 76,
+          "mse": 0.0007610832761958478,
+          "psnr_db": 31.18567821003893,
+          "ssim": 0.9776744679992925
+        },
+        {
+          "frame": 77,
+          "mse": 0.0007024782348467132,
+          "psnr_db": 31.533671271273718,
+          "ssim": 0.9785739167743635
+        },
+        {
+          "frame": 78,
+          "mse": 0.0007177853752930534,
+          "psnr_db": 31.44005394559801,
+          "ssim": 0.9782624720796523
+        },
+        {
+          "frame": 79,
+          "mse": 0.000725799412019756,
+          "psnr_db": 31.391833879633474,
+          "ssim": 0.978115640495475
+        },
+        {
+          "frame": 80,
+          "mse": 0.0007853551793752184,
+          "psnr_db": 31.04933887768244,
+          "ssim": 0.9769419646046443
+        },
+        {
+          "frame": 81,
+          "mse": 0.0007480696299044607,
+          "psnr_db": 31.26057976365641,
+          "ssim": 0.9764366752555008
+        },
+        {
+          "frame": 82,
+          "mse": 0.0007733021106693178,
+          "psnr_db": 31.11650804446564,
+          "ssim": 0.9760940599504592
+        },
+        {
+          "frame": 83,
+          "mse": 0.0007794891066537672,
+          "psnr_db": 31.081899496902974,
+          "ssim": 0.9759043375741827
+        },
+        {
+          "frame": 84,
+          "mse": 0.0008249030529776221,
+          "psnr_db": 30.835970890632588,
+          "ssim": 0.9751688697177642
+        },
+        {
+          "frame": 85,
+          "mse": 0.000983200431771462,
+          "psnr_db": 30.073579394015837,
+          "ssim": 0.9715677404369295
+        },
+        {
+          "frame": 86,
+          "mse": 0.0006972896458799163,
+          "psnr_db": 31.565867836271533,
+          "ssim": 0.9771040885096512
+        },
+        {
+          "frame": 87,
+          "mse": 0.0006443201971528327,
+          "psnr_db": 31.908982548486776,
+          "ssim": 0.979041829205628
+        },
+        {
+          "frame": 88,
+          "mse": 0.000641390377059924,
+          "psnr_db": 31.928775601873184,
+          "ssim": 0.9796854495775527
+        },
+        {
+          "frame": 89,
+          "mse": 0.0006434892311189238,
+          "psnr_db": 31.91458716676862,
+          "ssim": 0.9796189298691362
+        },
+        {
+          "frame": 90,
+          "mse": 0.0006441315746491263,
+          "psnr_db": 31.910254116657203,
+          "ssim": 0.9802451051941187
+        },
+        {
+          "frame": 91,
+          "mse": 0.0006424621219189244,
+          "psnr_db": 31.9215247224028,
+          "ssim": 0.98092269759736
+        },
+        {
+          "frame": 92,
+          "mse": 0.0006508073470572167,
+          "psnr_db": 31.865475528949872,
+          "ssim": 0.9812472327908692
+        },
+        {
+          "frame": 93,
+          "mse": 0.0006302122280901775,
+          "psnr_db": 32.005131744077076,
+          "ssim": 0.9819033342987629
+        },
+        {
+          "frame": 94,
+          "mse": 0.0005474067227322051,
+          "psnr_db": 32.61689873298617,
+          "ssim": 0.983759798597511
+        },
+        {
+          "frame": 95,
+          "mse": 0.0004938822171160856,
+          "psnr_db": 33.063766109054555,
+          "ssim": 0.9844038913233184
+        },
+        {
+          "frame": 96,
+          "mse": 0.0004476539186555708,
+          "psnr_db": 33.49057609444181,
+          "ssim": 0.9852547848307367
+        },
+        {
+          "frame": 97,
+          "mse": 0.000439671402842015,
+          "psnr_db": 33.56871780893372,
+          "ssim": 0.9853438393927086
+        },
+        {
+          "frame": 98,
+          "mse": 0.000385507621958469,
+          "psnr_db": 34.139670309936186,
+          "ssim": 0.9866186602245317
+        },
+        {
+          "frame": 99,
+          "mse": 0.00037021785379754297,
+          "psnr_db": 34.31542641177964,
+          "ssim": 0.987124462058773
+        },
+        {
+          "frame": 100,
+          "mse": 0.0003676395100090022,
+          "psnr_db": 34.345778213968515,
+          "ssim": 0.9872995184633312
+        },
+        {
+          "frame": 101,
+          "mse": 0.0003573291200992075,
+          "psnr_db": 34.469315900582075,
+          "ssim": 0.9875514217090257
+        },
+        {
+          "frame": 102,
+          "mse": 0.00041432088709529645,
+          "psnr_db": 33.82663172128752,
+          "ssim": 0.9867882220574814
+        },
+        {
+          "frame": 103,
+          "mse": 0.00025182475199087294,
+          "psnr_db": 35.98901585090982,
+          "ssim": 0.9903743532094228
+        },
+        {
+          "frame": 104,
+          "mse": 0.00023791284414751294,
+          "psnr_db": 36.23582111170746,
+          "ssim": 0.990951141332009
+        },
+        {
+          "frame": 105,
+          "mse": 0.00022967955436257098,
+          "psnr_db": 36.38877663153766,
+          "ssim": 0.9912217977940739
+        },
+        {
+          "frame": 106,
+          "mse": 0.00024133075841840547,
+          "psnr_db": 36.173873222682765,
+          "ssim": 0.9907118721748319
+        },
+        {
+          "frame": 107,
+          "mse": 0.0002250941559534951,
+          "psnr_db": 36.476357802997725,
+          "ssim": 0.9916086007596863
+        },
+        {
+          "frame": 108,
+          "mse": 0.00023480812080000488,
+          "psnr_db": 36.2928688716189,
+          "ssim": 0.9915361077573226
+        },
+        {
+          "frame": 109,
+          "mse": 0.00023997143446291688,
+          "psnr_db": 36.19840452427886,
+          "ssim": 0.9915332153468052
+        },
+        {
+          "frame": 110,
+          "mse": 0.0002487085881074785,
+          "psnr_db": 36.043092179335574,
+          "ssim": 0.9912499948879624
+        },
+        {
+          "frame": 111,
+          "mse": 0.00022357092620677656,
+          "psnr_db": 36.50584673991911,
+          "ssim": 0.9919319071331638
+        },
+        {
+          "frame": 112,
+          "mse": 0.00023714436247554898,
+          "psnr_db": 36.24987195173451,
+          "ssim": 0.9916977085108494
+        },
+        {
+          "frame": 113,
+          "mse": 0.0002367604131994375,
+          "psnr_db": 36.256909107593195,
+          "ssim": 0.9918650549280019
+        },
+        {
+          "frame": 114,
+          "mse": 0.00023553978346103904,
+          "psnr_db": 36.279357285419465,
+          "ssim": 0.9917743087647057
+        },
+        {
+          "frame": 115,
+          "mse": 0.0001879549712112522,
+          "psnr_db": 37.259461831661106,
+          "ssim": 0.99316322621061
+        },
+        {
+          "frame": 116,
+          "mse": 0.00017399257592221347,
+          "psnr_db": 37.5946928220477,
+          "ssim": 0.993673839670838
+        },
+        {
+          "frame": 117,
+          "mse": 0.00015026101707028844,
+          "psnr_db": 38.23153675881466,
+          "ssim": 0.9944404740574843
+        },
+        {
+          "frame": 118,
+          "mse": 0.00013636699480921324,
+          "psnr_db": 38.65290730168789,
+          "ssim": 0.9948907540997054
+        },
+        {
+          "frame": 119,
+          "mse": 0.00013516797640856907,
+          "psnr_db": 38.691261879535595,
+          "ssim": 0.9955311056912096
+        },
+        {
+          "frame": 120,
+          "mse": 9.393721242012301e-05,
+          "psnr_db": 40.27162331618396,
+          "ssim": 0.9964681440117862
+        },
+        {
+          "frame": 121,
+          "mse": 9.218098876163763e-05,
+          "psnr_db": 40.35358637810326,
+          "ssim": 0.9965829554671976
+        },
+        {
+          "frame": 122,
+          "mse": 9.53669987193903e-05,
+          "psnr_db": 40.20601884767446,
+          "ssim": 0.9965445349408006
+        },
+        {
+          "frame": 123,
+          "mse": 9.811540547324559e-05,
+          "psnr_db": 40.082627970365365,
+          "ssim": 0.9964611250028654
+        }
+      ],
+      "frame_count": 124,
+      "psnr_from_all_frame_mse_db": 31.79283837623838,
+      "minimum_frame_psnr_db": 25.860394468793864,
+      "mean_frame_ssim": 0.9841378256911218,
+      "minimum_frame_ssim": 0.9643919135584955,
+      "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+      "comparison": "no_gguf_2_vs_main_dense_fp32_6",
+      "scope": "dense_fp32_reference_quality",
+      "source_keys": [
+        "no_gguf:2",
+        "main:6"
+      ],
+      "warmups_excluded": true,
+      "same_semantic_graph_and_input": true,
+      "sampler_inventory_equal": true,
+      "sampler_tensors": [
+        {
+          "name": "output.result.0.samples.tensors.0",
+          "left": {
+            "name": "output.result.0.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "d44204c0d509b6b09fdfc5bf0f5afcaaa44d9505805e5bad67465839ac942b7e"
+          },
+          "right": {
+            "name": "output.result.0.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "c3eae0d68a38bed87a6cb048da6aad881ce31662a6b4b9917433ae91ddb3aee7"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.0.samples.tensors.1",
+          "left": {
+            "name": "output.result.0.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "c34ccb8244a94dbd97a340d276371d5da2aef43cf275f788ff7e9963c5f23fd8"
+          },
+          "right": {
+            "name": "output.result.0.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "184975c9f7a000c7b4a7b5c1f4cf09b4162fe0d932bdfef9597db5e826a98c87"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.1.samples.tensors.0",
+          "left": {
+            "name": "output.result.1.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "e7b7a25c645117a8268be0a36c912a94cea06105ee96a8fd60e4a62ed34f03ab"
+          },
+          "right": {
+            "name": "output.result.1.samples.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "3ff5d9851f4724cff4c7d0488b8ca5767ce2ccfb9e81fa184a4f407675810086"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        },
+        {
+          "name": "output.result.1.samples.tensors.1",
+          "left": {
+            "name": "output.result.1.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "5f3cf944e828471721058cc7623761f5e0ee5ad0ee5f406ab12049981e287fdf"
+          },
+          "right": {
+            "name": "output.result.1.samples.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "sha256": "77f5ae908f84033a0feae7f39fdfee181e62500ce09a5e73c75f8f0b8aef1357"
+          },
+          "metadata_equal": true,
+          "sha256_equal": false
+        }
+      ],
+      "sampler_tensors_bitwise_equal": false,
+      "decoded_rgb_bitwise_equal": false,
+      "observed_difference_location": "A difference is already present in the recorded sampler tensor output. The RGB difference cannot be attributed solely to the decoder from these records.",
+      "cpu_comparison_wall_s": 7.672094716996071
+    }
+  ],
+  "execution": {
+    "gpu_work": false,
+    "torch_imported": false,
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "source_rgb_payload_hashes_reverified": true
+  },
+  "canonical_proofs_runs_inputs_and_rgb_unchanged": true,
+  "interpretation": "This one no-GGUF ablation measures repeat and reference quality for the fixed prompt/seed. It can localize dependence on the disabled path, but does not by itself identify a kernel bug or prove quantization amplification. Candidate Sage attention also applies during decoding; GGUF and fused norm changes are sampler-scoped."
+}

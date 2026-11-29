@@ -1,0 +1,75 @@
+{
+  "schema": 3,
+  "label": "v03-m1-bench02",
+  "command": [
+    "external/python",
+    "-B",
+    "scripts/bench_gguf_v03.py",
+    "--q4-gguf",
+    "external/minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+    "--q5-gguf",
+    "external/MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+    "--dequant-py",
+    "external/dequant.py",
+    "--captured-qkv",
+    "results/e2e_v02/h3_capture24/h3_qkv.pt",
+    "--out",
+    "results/v03_gguf_bench02.json",
+    "--layers",
+    "blocks.0.attn.qkv_proj.weight",
+    "--m-sizes",
+    "4800",
+    "--oracle-m",
+    "128",
+    "--rounds",
+    "2"
+  ],
+  "time_start": 1795943471.2848444,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 0,
+  "allow_binary_change": false,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795943471.5573385,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "ca0a872574a86de0060f32e0dd8e9a6685d985b1386c29c83c92c30437af0bf7"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "post": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "binary_sha256_after": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "ca0a872574a86de0060f32e0dd8e9a6685d985b1386c29c83c92c30437af0bf7"
+  },
+  "binaries_unchanged": true,
+  "time_end": 1795943477.6292593,
+  "log_sha256": "e6c1d816bfd7fc06dadcc23ae7e4d6182ad7f4fe5d5841f84d02d630cab623cc"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "signature": "(self, x, timestep, model_options={}, seed=None)",
+    "bound_keys": [
+      "self",
+      "x",
+      "timestep",
+      "model_options",
+      "seed"
+    ],
+    "x_type": "torch.Tensor",
+    "x_components": [
+      {
+        "path": "x",
+        "shape": [
+          1,
+          1,
+          1434048
+        ],
+        "dtype": "torch.float32"
+      }
+    ],
+    "video_candidates": 0,
+    "sampler_video_components": [
+      {
+        "path": "latent_image.tensors.0",
+        "shape": [
+          1,
+          24,
+          37,
+          40,
+          40
+        ],
+        "dtype": "torch.float32"
+      }
+    ],
+    "tracker_active": false
+  }
+]

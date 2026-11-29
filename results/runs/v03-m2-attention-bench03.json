@@ -1,0 +1,63 @@
+{
+  "schema": 3,
+  "label": "v03-m2-attention-bench03",
+  "command": [
+    "external/python",
+    "-B",
+    "scripts/bench_attention_v03.py",
+    "--rounds",
+    "3",
+    "--warmup",
+    "2",
+    "--output",
+    "results/v03_attention_bench03.json"
+  ],
+  "time_start": 1795946117.823164,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 0,
+  "allow_binary_change": false,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795946117.8232129,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "post": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "binary_sha256_after": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "binaries_unchanged": true,
+  "time_end": 1795946181.492609,
+  "log_sha256": "6656025e198d7eb14b9ea7aceb741c8d7431909bfd01f5d0599d29c7baed3d76"
+}

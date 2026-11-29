@@ -1,0 +1,57 @@
+{
+  "wall_s": 306.1823073639971,
+  "tensors": [
+    {
+      "path": "output.result.0.samples.tensors.0",
+      "shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "dtype": "torch.float32",
+      "finite": true,
+      "sha256": "54c801ee3f8006f0b03fd2eb529bda6c7b92ab2c09b849eabe7f3124c5a9ba48"
+    },
+    {
+      "path": "output.result.0.samples.tensors.1",
+      "shape": [
+        1,
+        32,
+        2,
+        207
+      ],
+      "dtype": "torch.float32",
+      "finite": true,
+      "sha256": "50b1ec63b090b8e7f0bbee8e6a17d420ba9d02c8951a9711cd4d36598795f7ae"
+    },
+    {
+      "path": "output.result.1.samples.tensors.0",
+      "shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "dtype": "torch.float32",
+      "finite": true,
+      "sha256": "4b263329289dc7893e57d4a4cee6638d6f42397c959c7029acc5e852c8d08895"
+    },
+    {
+      "path": "output.result.1.samples.tensors.1",
+      "shape": [
+        1,
+        32,
+        2,
+        207
+      ],
+      "dtype": "torch.float32",
+      "finite": true,
+      "sha256": "47c68b8f09a514eec015ab3dcfa7164240f75ec1a77153fbe1db5a5f0d366a39"
+    }
+  ],
+  "container_type": "comfy_api.latest._io.NodeOutput",
+  "observed": true
+}

@@ -1,0 +1,18 @@
+{
+  "lora_public_contract": null,
+  "bridge": {
+    "runtime": {
+      "fp32_reference_public_aliases": 2,
+      "fused_norm_public_aliases": 2
+    },
+    "attention_shapes": [],
+    "attention_shape_note": "Public entrypoint observations may include nested wrappers; dispatch counters count kernels separately.",
+    "reference_weight_observations": [],
+    "reference_precision_scope": "FP32 GGUF intermediate dequant/patch and FP32 dense SDPA only. Returned weight dtype and all other native model dtypes are observed, not assumed FP32.",
+    "gguf": null,
+    "lora_public_contract": null
+  },
+  "sampler_class": "SamplerCustomAdvanced",
+  "sampler_function": "EXECUTE_NORMALIZED",
+  "decode_class": "VAEDecodeTiled"
+}

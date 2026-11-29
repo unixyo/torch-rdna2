@@ -1,0 +1,60 @@
+[
+  {
+    "forward_ordinal": 0,
+    "signature": "(x, attention_mask=None, embeds=None, num_tokens=None, intermediate_output=None, final_layer_norm_intermediate=True, dtype=None, position_ids=None, embeds_info=[], past_key_values=None, input_ids=None, deepstack_embeds=None, visual_pos_masks=None, decode_buffers=None)",
+    "input_components": [
+      {
+        "argument": ".embeds",
+        "shape": [
+          1,
+          586,
+          5120
+        ],
+        "dtype": "torch.float32"
+      }
+    ],
+    "argument_types": {
+      "x": {
+        "type": "builtins.NoneType",
+        "nested_container_attributes": []
+      },
+      "attention_mask": {
+        "type": "builtins.NoneType",
+        "nested_container_attributes": []
+      },
+      "embeds": {
+        "type": "torch.Tensor",
+        "nested_container_attributes": []
+      },
+      "num_tokens": {
+        "type": "builtins.list",
+        "nested_container_attributes": []
+      },
+      "intermediate_output": {
+        "type": "builtins.NoneType",
+        "nested_container_attributes": []
+      },
+      "dtype": {
+        "type": "torch.dtype",
+        "nested_container_attributes": []
+      },
+      "position_ids": {
+        "type": "torch.Tensor",
+        "nested_container_attributes": []
+      },
+      "embeds_info": {
+        "type": "builtins.list",
+        "nested_container_attributes": []
+      },
+      "deepstack_embeds": {
+        "type": "builtins.list",
+        "nested_container_attributes": []
+      },
+      "visual_pos_masks": {
+        "type": "torch.Tensor",
+        "nested_container_attributes": []
+      }
+    },
+    "video_candidate_count": 0
+  }
+]

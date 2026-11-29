@@ -1,0 +1,297 @@
+{
+  "added_regression": "All 81 combinations of D in 64/128/256, three activation dtypes and all nine Q/K gamma dtype pairs, using partial rotary prefixes and unequal Q/K head counts; existing shared-QKV test retained.",
+  "affected_variant": {
+    "activation_dtype": "float32",
+    "active_lanes": [
+      0,
+      15
+    ],
+    "architecture": "gfx1030",
+    "head_dim": 128,
+    "pair_iteration": 1,
+    "q_gamma_dtype": "bfloat16",
+    "rot_dim": 96
+  },
+  "controlled_diagnostics": [
+    {
+      "case": "a",
+      "log": "results/runs/v03-m3-fusion-diag-a01.log",
+      "observed": "finite",
+      "sha256": "5e521214c3039903976c7671f54bd1113e922574dd1ca048b285fe723912f0db"
+    },
+    {
+      "case": "b",
+      "log": "results/runs/v03-m3-fusion-diag-b01.log",
+      "observed": "finite",
+      "sha256": "16f581b4b8b535496b5c104f15529a67b2515dc81896a30a77fd457f3e3e35c5"
+    },
+    {
+      "case": "c",
+      "log": "results/runs/v03-m3-fusion-diag-c01.log",
+      "observed": "finite",
+      "sha256": "4bf19ba3fde9f4981976d425e78ba59df76180e1eae09bdd3c5b27ff6c94976c"
+    },
+    {
+      "case": "d",
+      "log": "results/runs/v03-m3-fusion-diag-d01.log",
+      "observed": "aperture_crash",
+      "sha256": "d69f5f2c02ed5b076c0e155f43a90864f694ec0e5401c4d7c12c8e5da6ad949c"
+    },
+    {
+      "case": "e",
+      "log": "results/runs/v03-m3-fusion-diag-e01.log",
+      "observed": "finite",
+      "sha256": "b2fce60fce15c440f8a0f12a79b71d86e2be9877679a8b22b127aa5f5a096619"
+    },
+    {
+      "case": "f",
+      "log": "results/runs/v03-m3-fusion-diag-f01.log",
+      "observed": "aperture_crash",
+      "sha256": "f8bfb4385bb5ab3716664697af926ab357ffb0f538706da9af07549f5d22185d"
+    }
+  ],
+  "cpu_validation": {
+    "gpu_executed_by_this_script": false,
+    "python_ast": "passed"
+  },
+  "disassembly": {
+    "path": "build/v03_design/norm_crash/f32_d128.isa",
+    "sha256": "064bb2efbe0ee2f1c62bb9713159cbfc5969f8abac59942cbc4dca825ba0ebd3",
+    "symbol": "_ZN12_GLOBAL__N_121head_rmsnorm_rope_v03ILi128ELi0EEEvPvS1_PKvS3_PKfNS_8NRStrideES6_S6_mmmiiiiiiif"
+  },
+  "failing_binary_pair": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646"
+  },
+  "failing_object": {
+    "path": "build/obj/head_norm_rope.o",
+    "preserved_copy": "build/v03_design/norm_crash/head_norm_rope_bad.o",
+    "sha256": "5d705f7dbbfb3f0d8bedaec205cd0ad1c8e94a708ec44b0afc510b06202fc1da"
+  },
+  "fix": "Static templates for activation, Q gamma and K gamma types; Q/K select at kernel entry calls a row routine with compile-time gamma type. One Q+K launch and public C/Python API retained.",
+  "host_argument_check": "CPU-only fake HIP host stub verified all 19 original kernel arguments and dispatch dimensions; no HIP runtime was loaded.",
+  "instruction_excerpts": [
+    {
+      "address_range": [
+        "000000008D18",
+        "000000008D50"
+      ],
+      "instructions": [
+        "v_add_co_u32 v7, vcc_lo, v2, v6                           ",
+        "v_add_co_ci_u32_e64 v8, null, 0, v15, vcc_lo              ",
+        "v_lshlrev_b64 v[7:8], 1, v[7:8]                           ",
+        "v_add_co_u32 v7, vcc_lo, s13, v7                          ",
+        "v_add_co_ci_u32_e64 v8, null, s7, v8, vcc_lo              ",
+        "global_load_ushort v7, v[7:8], off offset:64              ",
+        "s_waitcnt vmcnt(0)                                        ",
+        "v_lshlrev_b32_e32 v22, 16, v7                             ",
+        "s_cbranch_execnz 65493                                    "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008CA8",
+        "000000008CBC"
+      ],
+      "instructions": [
+        "v_mov_b32_e32 v7, 0                                       ",
+        "s_cmp_lt_i32 s4, 1                                        ",
+        "s_mov_b32 s6, 0                                           ",
+        "s_cbranch_scc1 55                                         ",
+        "s_cmp_eq_u32 s4, 1                                        ",
+        "s_cbranch_scc0 56                                         "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008DA0",
+        "000000008DC8"
+      ],
+      "instructions": [
+        "s_mov_b32 s10, -1                                         ",
+        "s_branch 5                                                ",
+        "v_mov_b32_e32 v9, v7                                      ",
+        "v_mov_b32_e32 v8, v6                                      ",
+        "s_cmp_lg_u32 s4, 0                                        ",
+        "s_mov_b32 s6, -1                                          ",
+        "s_cselect_b32 s10, -1, 0                                  ",
+        "s_andn2_b32 vcc_lo, exec_lo, s10                          ",
+        "s_cbranch_vccz 88                                         ",
+        "s_andn2_b32 vcc_lo, exec_lo, s6                           ",
+        "s_cbranch_vccnz 18                                        "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008F24",
+        "000000008F70"
+      ],
+      "instructions": [
+        "v_add_co_u32 v23, vcc_lo, v2, v6                          ",
+        "v_add_co_ci_u32_e64 v24, null, 0, v15, vcc_lo             ",
+        "v_add_co_u32 v23, vcc_lo, v23, s12                        ",
+        "v_add_co_ci_u32_e64 v24, null, 0, v24, vcc_lo             ",
+        "v_lshlrev_b64 v[23:24], 1, v[23:24]                       ",
+        "v_add_co_u32 v23, vcc_lo, s13, v23                        ",
+        "v_add_co_ci_u32_e64 v24, null, s7, v24, vcc_lo            ",
+        "global_load_ushort v23, v[23:24], off offset:64           ",
+        "s_waitcnt vmcnt(0)                                        ",
+        "v_lshlrev_b32_e32 v23, 16, v23                            ",
+        "s_cbranch_execz 65431                                     ",
+        "s_branch 65448                                            "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008E14",
+        "000000008EBC"
+      ],
+      "instructions": [
+        "s_waitcnt lgkmcnt(0)                                      ",
+        "v_mad_u64_u32 v[24:25], null, s14, v20, 0                 ",
+        "v_mul_f32_e32 v19, v14, v19                               ",
+        "v_mad_u64_u32 v[25:26], null, s15, v20, v[25:26]          ",
+        "v_lshlrev_b64 v[6:7], 2, v[24:25]                         ",
+        "v_add_co_u32 v6, vcc_lo, v3, v6                           ",
+        "v_add_co_ci_u32_e64 v7, null, v21, v7, vcc_lo             ",
+        "v_add_co_u32 v3, vcc_lo, v4, v8                           ",
+        "v_add_co_ci_u32_e64 v4, null, v5, v9, vcc_lo              ",
+        "global_load_dwordx2 v[20:21], v[6:7], off                 ",
+        "v_mul_f32_e32 v5, v14, v18                                ",
+        "s_waitcnt vmcnt(1)                                        ",
+        "v_mul_f32_e32 v18, v19, v23                               ",
+        "v_lshlrev_b64 v[3:4], 2, v[3:4]                           ",
+        "v_mul_f32_e32 v19, v5, v22                                ",
+        "v_add_co_u32 v8, vcc_lo, s25, v3                          ",
+        "v_add_co_ci_u32_e64 v9, null, s24, v4, vcc_lo             ",
+        "v_add_co_u32 v3, vcc_lo, s5, v3                           ",
+        "v_add_co_ci_u32_e64 v4, null, s8, v4, vcc_lo              ",
+        "s_waitcnt vmcnt(0)                                        ",
+        "v_mul_f32_e32 v5, v18, v21                                ",
+        "v_fmac_f32_e32 v5, v19, v20                               ",
+        "global_store_dword v[8:9], v5, off offset:128             ",
+        "global_load_dwordx2 v[5:6], v[6:7], off offset:8          ",
+        "s_waitcnt vmcnt(0)                                        ",
+        "v_mul_f32_e32 v6, v18, v6                                 ",
+        "v_fmac_f32_e32 v6, v19, v5                                ",
+        "global_store_dword v[3:4], v6, off offset:128             "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008D04",
+        "000000008D08"
+      ],
+      "instructions": [
+        "v_mov_b32_e32 v9, 0                                       ",
+        "v_mov_b32_e32 v8, v6                                      "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008DA8",
+        "000000008DAC"
+      ],
+      "instructions": [
+        "v_mov_b32_e32 v9, v7                                      ",
+        "v_mov_b32_e32 v8, v6                                      "
+      ]
+    },
+    {
+      "address_range": [
+        "000000008E0C",
+        "000000008E10"
+      ],
+      "instructions": [
+        "v_mov_b32_e32 v9, v7                                      ",
+        "v_mov_b32_e32 v8, v6                                      "
+      ]
+    }
+  ],
+  "observed_instruction_path": [
+    "0x8d18",
+    "0x8d50",
+    "0x8ca8",
+    "0x8cbc",
+    "0x8da0",
+    "0x8dc0",
+    "0x8f24",
+    "0x8f70",
+    "0x8e14",
+    "0x8e44",
+    "0x8e4c",
+    "0x8e68",
+    "0x8ea0"
+  ],
+  "register_def_use": {
+    "expected": "At 0x8e44/0x8e4c, v8:v9 must be the 64-bit feature lane index (lane,0), before adding the per-row element offset in v4:v5.",
+    "observed_bf16_path": "The BF16 first gamma load uses v7:v8 as its address at 0x8d18..0x8d40. The branch path into the BF16 second gamma load at 0x8f24, then 0x8e14, bypasses every intervening v8=lane and v9=0 initialization. v8 therefore retains a gamma-address high word and v9 retains a prior floating-point calculation. They are consumed as an element offset at 0x8e44/0x8e4c, shifted by two at 0x8e68, and used for the global store at 0x8ea0.",
+    "other_dtype_paths": "The FP16 path defines v9=0 at 0x8d04 and v8=v6 at 0x8d08. The FP32 path defines them at 0x8da8/0x8dac or 0x8e0c/0x8e10.",
+    "scope": "This records the observed machine-code path. It does not attribute the defect to a particular compiler pass."
+  },
+  "schema": "torch-rdna2-v03-fusion-codegen-failure-v1",
+  "source": {
+    "failing_sha256": "3143c14439b2c4ec3c5be634a86432ea63fb7f3fb8cf9ab07814db367693cbc0",
+    "fixed_sha256": "89fd9d3575527d7f2c4e356235d5294a7110b2769e93bab43a183ea2a645cf42",
+    "path": "csrc/hip/head_norm_rope.hip"
+  },
+  "status": "fixed_gpu_regression_validated",
+  "validated_fix": {
+    "binary_pair": {
+      "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+      "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+    },
+    "build_guards": [
+      {
+        "path": "results/runs/v03-m3-fusion-build02.json",
+        "sha256": "3fabbae43780cbfdb84918af754d66085800fd602ffc1d020e88b560b50c6016"
+      }
+    ],
+    "build_manifest": {
+      "all_spills_scratch_warnings_zero": true,
+      "arches": [
+        "gfx1030",
+        "gfx1031",
+        "gfx1032"
+      ],
+      "path": "results/build_manifest.json",
+      "sha256": "7add57885ef7d5a53f9446ab23915304a83da742d45a8d226a8b50c96035e04c",
+      "total_kernel_code_objects": 2901
+    },
+    "execution_scope": "GPU correctness validated on gfx1030; all three gfx1030/gfx1031/gfx1032 code objects passed resource audits.",
+    "fusion_tu": {
+      "kernel_code_objects": 243,
+      "max_lds": 0,
+      "max_sgpr": 52,
+      "max_vgpr": 50,
+      "scratch_gt0_count": 0,
+      "sgpr_spill_count": 0,
+      "vgpr_spill_count": 0,
+      "warning_count": 0
+    },
+    "guard": {
+      "binary_pair_unchanged": true,
+      "path": "results/runs/v03-m3-sequence-tests02.json",
+      "post_drift": 0,
+      "post_vram_mib": 16.39,
+      "pre_drift": 0,
+      "pre_vram_mib": 16.39,
+      "protected_repositories": 10,
+      "returncode": 0,
+      "sha256": "df96e3aca9be8a7a2880e67983d75bbe41abc93c69ed0d64d0bf267ddb493a50"
+    },
+    "source_sha256": "89fd9d3575527d7f2c4e356235d5294a7110b2769e93bab43a183ea2a645cf42",
+    "test_log": {
+      "errors": 0,
+      "failures": 0,
+      "gamma_route_subtests": 81,
+      "path": "results/runs/v03-m3-sequence-tests02.log",
+      "seconds": 0.97,
+      "sha256": "9870bc542f1bdec95cee68ab28f0381b6d71c2c65b7049c3471b7a8531277bc0",
+      "skips": 0,
+      "tests_run": 8,
+      "warnings": 0
+    },
+    "tests_sha256": "70cf5408a062e29c8a0a0c673322a9b0534bd3811ee980fde11e7e4ce65b480d"
+  }
+}

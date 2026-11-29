@@ -1,0 +1,20 @@
+{
+  "native_values_exact": true,
+  "full_QKV_order_verified": true,
+  "global_complement_preserved": true,
+  "overlap_rejected": true,
+  "accumulate_rejected": true,
+  "duplicate_rejected": true,
+  "reversed_indices_rejected": true,
+  "noncontiguous_rejected": true,
+  "preserved": {
+    "grid": [
+      37,
+      20,
+      20
+    ],
+    "prefix": 400,
+    "actual_mask_sha256": "21dddf6c34ec8794906f7a949fed7e90ae802ca2fc7cffcee6761301bb4c422f"
+  },
+  "cuda_initialized": false
+}

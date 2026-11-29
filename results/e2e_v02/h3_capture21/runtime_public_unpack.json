@@ -1,0 +1,610 @@
+[
+  {
+    "verified": true,
+    "component_index": 0,
+    "event": {
+      "event": 18,
+      "kind": "public_unpack_latents",
+      "forward_ordinal": -1,
+      "layer_index": null,
+      "input_shape": [
+        1,
+        1,
+        1434048
+      ],
+      "actual_latent_shapes": [
+        [
+          1,
+          24,
+          37,
+          40,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          207
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          24,
+          37,
+          40,
+          40
+        ],
+        [
+          1,
+          32,
+          2,
+          207
+        ]
+      ],
+      "linked_packed_input": true,
+      "component_index": 0,
+      "component_offset": 0,
+      "component_stride": [
+        1420800,
+        59200,
+        1600,
+        40,
+        1
+      ],
+      "same_storage": true,
+      "verified": true
+    },
+    "preceding_boundary_events": [
+      {
+        "event": 1,
+        "kind": "sampler_packed_predictor_input",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "path": "CFGGuider.predict_noise.x",
+        "shape": [
+          1,
+          1,
+          1434048
+        ],
+        "dtype": "torch.float32",
+        "components": [
+          {
+            "path": "latent_image.tensors.0",
+            "shape": [
+              1,
+              24,
+              37,
+              40,
+              40
+            ],
+            "dtype": "torch.float32"
+          },
+          {
+            "path": "latent_image.tensors.1",
+            "shape": [
+              1,
+              32,
+              2,
+              207
+            ],
+            "dtype": "torch.float32"
+          }
+        ]
+      },
+      {
+        "event": 2,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.zeros_like.default",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ]
+      },
+      {
+        "event": 3,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.zeros_like.default",
+        "schema": "aten::zeros_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": []
+      },
+      {
+        "event": 4,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.ones_like.default",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ]
+      },
+      {
+        "event": 5,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.ones_like.default",
+        "schema": "aten::ones_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": []
+      },
+      {
+        "event": 6,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.ones_like.default",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ]
+      },
+      {
+        "event": 7,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.ones_like.default",
+        "schema": "aten::ones_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": []
+      },
+      {
+        "event": 8,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.zeros_like.default",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ]
+      },
+      {
+        "event": 9,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.zeros_like.default",
+        "schema": "aten::zeros_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": []
+      },
+      {
+        "event": 10,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.ones_like.default",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ]
+      },
+      {
+        "event": 11,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.ones_like.default",
+        "schema": "aten::ones_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": []
+      },
+      {
+        "event": 12,
+        "kind": "packed_single_input_concat_identity",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.cat.default",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1434048
+        ]
+      },
+      {
+        "event": 13,
+        "kind": "packed_positionwise",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.to.dtype",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1434048
+        ]
+      },
+      {
+        "event": 14,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.slice.Tensor",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [
+          {
+            "index": 1,
+            "value": 2
+          },
+          {
+            "index": 2,
+            "value": 0
+          },
+          {
+            "index": 3,
+            "value": 1420800
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1420800
+          ]
+        ]
+      },
+      {
+        "event": 15,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.slice.Tensor",
+        "schema": "aten::slice.Tensor(Tensor(a) self, int dim=0, SymInt? start=None, SymInt? end=None, SymInt step=1) -> Tensor(a)",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            1420800
+          ]
+        ],
+        "scalar_arguments": [
+          {
+            "index": 1,
+            "value": 2
+          },
+          {
+            "index": 2,
+            "value": 0
+          },
+          {
+            "index": 3,
+            "value": 1420800
+          }
+        ]
+      },
+      {
+        "event": 16,
+        "kind": "unhandled_packed_operation",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.slice.Tensor",
+        "input_shape": [
+          1,
+          1,
+          1434048
+        ],
+        "input_shapes": [
+          [
+            1,
+            1,
+            1434048
+          ]
+        ],
+        "scalar_arguments": [
+          {
+            "index": 1,
+            "value": 2
+          },
+          {
+            "index": 2,
+            "value": 1420800
+          },
+          {
+            "index": 3,
+            "value": 9223372036854775807
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            13248
+          ]
+        ]
+      },
+      {
+        "event": 17,
+        "kind": "lineage_dropped",
+        "forward_ordinal": -1,
+        "layer_index": null,
+        "op": "aten.slice.Tensor",
+        "schema": "aten::slice.Tensor(Tensor(a) self, int dim=0, SymInt? start=None, SymInt? end=None, SymInt step=1) -> Tensor(a)",
+        "known_inputs": [
+          {
+            "path": ".0.0",
+            "shape": [
+              1,
+              1,
+              1434048
+            ],
+            "metadata": {
+              "packed_source": true,
+              "origin": {
+                "boundary": 1,
+                "argument": "CFGGuider.predict_noise.x",
+                "forward_ordinal": null
+              }
+            }
+          }
+        ],
+        "output_shapes": [
+          [
+            1,
+            1,
+            13248
+          ]
+        ],
+        "scalar_arguments": [
+          {
+            "index": 1,
+            "value": 2
+          },
+          {
+            "index": 2,
+            "value": 1420800
+          },
+          {
+            "index": 3,
+            "value": 9223372036854775807
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "schema": 3,
+  "label": "v03-m3-fusion-diag-f01",
+  "command": [
+    "external/python",
+    "-B",
+    "build/v03_design/diagnose_fusion.py",
+    "f"
+  ],
+  "time_start": 1795945776.4776855,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 134,
+  "allow_binary_change": false,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795945776.4777265,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "post": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "binary_sha256_after": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646"
+  },
+  "binaries_unchanged": true,
+  "time_end": 1795945778.464385,
+  "log_sha256": "f8bfb4385bb5ab3716664697af926ab357ffb0f538706da9af07549f5d22185d"
+}

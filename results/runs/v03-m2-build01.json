@@ -1,0 +1,42 @@
+{
+  "schema": 3,
+  "label": "v03-m2-build01",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/build.py",
+    "--jobs",
+    "4",
+    "--python",
+    "external/python"
+  ],
+  "time_start": 1795943989.5811753,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 90,
+  "allow_binary_change": true,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795943989.5812356,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "59027266cac41a3b9b629becb44d403e4079b1bbd13b51581dc7b29727eea9d9"
+  },
+  "pre": {
+    "returncode": 3,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 170.19 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "ERROR: dGPU VRAM gate failed (170.19 > 50.0 MiB)\n",
+    "attempts": [
+      {
+        "returncode": 3,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 170.19 MiB (gate <= 50.0 MiB)\n",
+        "stderr": "ERROR: dGPU VRAM gate failed (170.19 > 50.0 MiB)\n"
+      }
+    ]
+  },
+  "time_end": 1795943989.717911
+}

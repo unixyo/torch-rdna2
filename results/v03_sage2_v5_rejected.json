@@ -1,0 +1,75 @@
+{
+  "schema": "torch_rdna2.sage2_v5.resource_rejection.v03",
+  "gate": "all gfx1030/gfx1031/gfx1032 require zero VGPR/SGPR spills, zero scratch, zero warnings",
+  "build_flags": [
+    "-O3",
+    "-fno-strict-aliasing",
+    "-fPIC",
+    "-c",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-Wno-unused-function",
+    "-Rpass-analysis=kernel-resource-usage",
+    "--offload-arch=gfx1030",
+    "--offload-arch=gfx1031",
+    "--offload-arch=gfx1032"
+  ],
+  "bitcode_workaround": true,
+  "experiments": [
+    {
+      "name": "bm128_bn128_pv8cols",
+      "revision": "initial",
+      "source_sha256": "2467f4dfff439b739409dada4e8d3b726f5c456143877c790a8193d81eebf061",
+      "architectures": [
+        "gfx1030",
+        "gfx1031",
+        "gfx1032"
+      ],
+      "status": "rejected_not_linked_not_gpu_executed",
+      "resources": {
+        "kernel_code_objects": 39,
+        "vgpr_spill_count": 9,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 9,
+        "warning_count": 18,
+        "max_vgpr": 256,
+        "max_sgpr": 66,
+        "max_lds": 32768,
+        "max_vgpr_spill": 2,
+        "max_sgpr_spill": 0,
+        "max_scratch_bytes_per_lane": 12
+      },
+      "log_sha256": "fd5761f66eb64bc1e817f3aec87eb6ac960842fa25e25a3e49631215ab83170f"
+    },
+    {
+      "name": "bm128_bn128_pv4cols",
+      "revision": "final",
+      "source_sha256": "4e0a89c932ff92732b9741c0c9be747fe629a7bf33e7e99ba35e54d9c4273345",
+      "architectures": [
+        "gfx1030",
+        "gfx1031",
+        "gfx1032"
+      ],
+      "status": "rejected_not_linked_not_gpu_executed",
+      "resources": {
+        "kernel_code_objects": 39,
+        "vgpr_spill_count": 18,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 18,
+        "warning_count": 0,
+        "max_vgpr": 256,
+        "max_sgpr": 62,
+        "max_lds": 32768,
+        "max_vgpr_spill": 178,
+        "max_sgpr_spill": 0,
+        "max_scratch_bytes_per_lane": 608
+      },
+      "log_sha256": "a3f96901e6a8b23bd67d758c17aff97787b5bae6ff05d97b27b6af36945d017a"
+    }
+  ],
+  "decision": "No Sage2 v5 public mode or linked kernel; keep existing Sage2 v4 opt-in.",
+  "timing_or_quality_claim": null,
+  "interpretation": "Reducing per-call INT32 PV columns did not constrain compiler live ranges; final scheduling increased spilling.",
+  "initial_resource_reproduced_on_cpu": true
+}

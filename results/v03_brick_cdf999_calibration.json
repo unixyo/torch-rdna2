@@ -1,0 +1,90 @@
+{
+  "schema": "torch_rdna2.brick_quality_calibration.v03",
+  "quality_only": true,
+  "speed_claim": null,
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "binary_sha256": {
+    "kernel": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646",
+    "abi3": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2"
+  },
+  "capture_sha256": "d678c875871315e0e1c7b1204f5c490d315a39fa5d28ec4d553896b1015ae014",
+  "shape": [
+    1,
+    56,
+    16200,
+    128
+  ],
+  "dtype": "torch.float32",
+  "grid": [
+    37,
+    20,
+    20
+  ],
+  "prefix": 1400,
+  "evaluation_only": true,
+  "captured_schedule": {
+    "step_index": 1,
+    "total_steps": 4,
+    "block_index": 4,
+    "total_blocks": 50
+  },
+  "evaluation_schedule": {
+    "step_index": 2,
+    "total_steps": 4,
+    "block_index": 25,
+    "total_blocks": 50
+  },
+  "production_schedule_policy": {
+    "warmup_fraction": 0.25,
+    "boundary_blocks": 2
+  },
+  "cdf_threshold": 0.999,
+  "actual_sparsity": 0.1940026125339842,
+  "candidate_full_vs_exact": {
+    "finite": true,
+    "nrmse": 0.02801094576716423,
+    "cosine": 0.9996082782745361,
+    "snr_db": 31.05344454646592,
+    "max_row_nrmse": 2.2378149032592773,
+    "max_absolute": 9.493718147277832
+  },
+  "strict_quality": {
+    "path": "dense_quality_fallback",
+    "mode": "cdf",
+    "brick": [
+      4,
+      4,
+      4
+    ],
+    "query_block": 64,
+    "key_block": 64,
+    "sequence_length": 16200,
+    "padded_length": 17408,
+    "padding_tokens": 1208,
+    "requested_sparsity": null,
+    "cdf_threshold": 0.999,
+    "actual_sparsity": 0.1940026125339842,
+    "plan_fingerprint": "e73ac3896f6201cf3cb6b790a4c14082b2ca303868377d2788a87d16267d7417",
+    "quality_mode": "sampled_dense_gate",
+    "quality_passed": false,
+    "quality": {
+      "finite": true,
+      "nrmse": 0.031640503015818146,
+      "cosine": 0.9994996925764515,
+      "max_row_nrmse": 1.280013918876648,
+      "min_row_cosine": 0.4936472773551941
+    },
+    "quality_sample_rows": 32
+  },
+  "returned_full_vs_exact": {
+    "finite": true,
+    "nrmse": 0.0,
+    "cosine": 1.0,
+    "snr_db": 600.0,
+    "max_row_nrmse": 0.0,
+    "max_absolute": 0.0
+  },
+  "decision": "strict_gate_rejected",
+  "scope": "One verified captured layer, no full-video quality or timing claim."
+}

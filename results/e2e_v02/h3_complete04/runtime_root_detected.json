@@ -1,0 +1,28 @@
+{
+  "class": "comfy.text_encoders.llama.Llama2_",
+  "blocks_attribute": "layers",
+  "num_layers": 50,
+  "public_metadata": {},
+  "inventory": [
+    {
+      "class": "comfy.text_encoders.qwen3vl.Qwen3VLVisionModel",
+      "module_lists": [
+        {
+          "name": "blocks",
+          "length": 27,
+          "container_type": "ModuleList"
+        }
+      ]
+    },
+    {
+      "class": "comfy.text_encoders.llama.Llama2_",
+      "module_lists": [
+        {
+          "name": "layers",
+          "length": 50,
+          "container_type": "ModuleList"
+        }
+      ]
+    }
+  ]
+}

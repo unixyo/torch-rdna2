@@ -1,0 +1,264 @@
+{
+  "shape_q": [
+    1,
+    56,
+    16200,
+    128
+  ],
+  "shape_k": [
+    1,
+    56,
+    16200,
+    128
+  ],
+  "forward_ordinal": 0,
+  "layer_index": 0,
+  "lineage": {
+    "verified": false,
+    "reason": "Q/K/V token lineage missing",
+    "known_qkv": [
+      null,
+      null,
+      null
+    ]
+  },
+  "events": [
+    {
+      "event": 1,
+      "kind": "unlinked_model_video_input",
+      "forward_ordinal": 0,
+      "layer_index": null,
+      "argument": ".x.0",
+      "shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "event": 2,
+      "kind": "identity_zero_padding",
+      "forward_ordinal": 0,
+      "layer_index": null,
+      "op": "aten.pad.default",
+      "input_shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "circular"
+    },
+    {
+      "event": 3,
+      "kind": "unhandled_operation",
+      "forward_ordinal": 0,
+      "layer_index": null,
+      "op": "aten.to.dtype",
+      "known_inputs": [
+        {
+          "shape": [
+            1,
+            24,
+            37,
+            40,
+            40
+          ],
+          "axis": null,
+          "axes": [
+            [
+              {
+                "base": "batch",
+                "extent": 1,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "channel",
+                "extent": 24,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "time",
+                "extent": 37,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "height",
+                "extent": 40,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "width",
+                "extent": 40,
+                "part": "whole"
+              }
+            ]
+          ]
+        }
+      ],
+      "output_shapes": [
+        [
+          1,
+          24,
+          37,
+          40,
+          40
+        ]
+      ],
+      "scalar_arguments": []
+    },
+    {
+      "event": 4,
+      "kind": "reshape_preserves_order",
+      "forward_ordinal": 0,
+      "layer_index": null,
+      "op": "aten.reshape.default",
+      "input_shape": [
+        1,
+        24,
+        37,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        24,
+        37,
+        1,
+        20,
+        2,
+        20,
+        2
+      ]
+    },
+    {
+      "event": 5,
+      "kind": "unhandled_operation",
+      "forward_ordinal": 0,
+      "layer_index": null,
+      "op": "aten.einsum.default",
+      "known_inputs": [
+        {
+          "shape": [
+            1,
+            24,
+            37,
+            1,
+            20,
+            2,
+            20,
+            2
+          ],
+          "axis": null,
+          "axes": [
+            [
+              {
+                "base": "batch",
+                "extent": 1,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "channel",
+                "extent": 24,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "time",
+                "extent": 37,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "unit",
+                "extent": 1,
+                "part": "whole"
+              }
+            ],
+            [
+              {
+                "base": "height",
+                "extent": 20,
+                "part": "outer"
+              }
+            ],
+            [
+              {
+                "base": "height",
+                "extent": 2,
+                "part": "inner"
+              }
+            ],
+            [
+              {
+                "base": "width",
+                "extent": 20,
+                "part": "outer"
+              }
+            ],
+            [
+              {
+                "base": "width",
+                "extent": 2,
+                "part": "inner"
+              }
+            ]
+          ]
+        }
+      ],
+      "output_shapes": [
+        [
+          1,
+          37,
+          20,
+          20,
+          24,
+          1,
+          2,
+          2
+        ]
+      ],
+      "scalar_arguments": [
+        {
+          "argument": 0,
+          "value": "nctrhpwq->nthwcrpq"
+        }
+      ]
+    }
+  ],
+  "unsupported": {
+    "aten.to.dtype": 1,
+    "aten.einsum.default": 1
+  }
+}

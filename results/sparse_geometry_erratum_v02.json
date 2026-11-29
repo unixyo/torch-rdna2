@@ -1,0 +1,169 @@
+{
+  "schema": "torch_rdna2.sparse_geometry_provenance_erratum.v1",
+  "created_utc": "2026-11-29T06:02:11.037151+00:00",
+  "scope": "CPU-only metadata correction; frozen benchmark files and numerical/timing results are unchanged",
+  "reason": "The H3 benchmark used the handoff-requested S16100 H56 with a representative grid37x20x20 and prefix1300. Matching an earlier local report did not establish actual H3 patchification or Q/K/V token order. Labeling that grid as non-synthetic was an incorrect provenance flag.",
+  "correct_interpretation": "Both H3 and Wan benchmark grids are synthetic configurations. This does not change the documented synthetic activation scope. Real H3 S16200 does not prove a prefix1400 or the absence of an audio/text suffix.",
+  "corrections": [
+    {
+      "file": "results/sparse_sage_v02_abba.json",
+      "preserved_sha256": "d820f6c0c92f2ce1593cde1ecb389ef8826d66e1cfbb44bd02e322b6db6d82c3",
+      "json_pointer": "/cases/0/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.5,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba.json",
+      "preserved_sha256": "d820f6c0c92f2ce1593cde1ecb389ef8826d66e1cfbb44bd02e322b6db6d82c3",
+      "json_pointer": "/cases/1/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.65,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba.json",
+      "preserved_sha256": "d820f6c0c92f2ce1593cde1ecb389ef8826d66e1cfbb44bd02e322b6db6d82c3",
+      "json_pointer": "/cases/2/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.75,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba_frozen.json",
+      "preserved_sha256": "247c351660dc01913dedb879d364272b8ce6764de443e89c235bcc925a81fdbd",
+      "json_pointer": "/cases/0/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.5,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba_frozen.json",
+      "preserved_sha256": "247c351660dc01913dedb879d364272b8ce6764de443e89c235bcc925a81fdbd",
+      "json_pointer": "/cases/1/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.65,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba_frozen.json",
+      "preserved_sha256": "247c351660dc01913dedb879d364272b8ce6764de443e89c235bcc925a81fdbd",
+      "json_pointer": "/cases/2/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.75,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba_frozen02.json",
+      "preserved_sha256": "669863886e2bc90037e279269e2e2f51cba32837ce0d2b3523c63ad2a00ce2a5",
+      "json_pointer": "/cases/0/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.5,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba_frozen02.json",
+      "preserved_sha256": "669863886e2bc90037e279269e2e2f51cba32837ce0d2b3523c63ad2a00ce2a5",
+      "json_pointer": "/cases/1/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.65,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    },
+    {
+      "file": "results/sparse_sage_v02_abba_frozen02.json",
+      "preserved_sha256": "669863886e2bc90037e279269e2e2f51cba32837ce0d2b3523c63ad2a00ce2a5",
+      "json_pointer": "/cases/2/video_grid_is_synthetic",
+      "case": "H3_shape_S16100_H56",
+      "requested_sparsity": 0.75,
+      "recorded_value": false,
+      "correct_interpretation": true,
+      "recorded_video_grid": [
+        37,
+        20,
+        20
+      ],
+      "recorded_prefix_tokens": 1300
+    }
+  ],
+  "code_change": {
+    "file": "scripts/bench_sparse_sage_v02.py",
+    "previous_sha256": "5ec7371b7bca0bcc8e8c6fae9472b092a8804210c1dc9d16c2e3601590d73d8b",
+    "corrected_sha256": "ec72a9605232f258221cdf39384ac6ddc8805cb1462dee3c35582b2cba84fe57",
+    "change": "Set H3 tuple video_grid_is_synthetic=True and clarify both synthetic grid comments; verified-capture tuples remain non-synthetic only after validate_capture."
+  },
+  "cpu_verification": {
+    "method": "Python AST inspection of future synthetic result flags, without importing Torch or querying CUDA",
+    "future_synthetic_case_flags": {
+      "H3_shape_S16100_H56": true,
+      "Wan_shape_S24000_H40": true
+    },
+    "gpu_measurement_repeated": false
+  },
+  "frozen02_results_unchanged": {
+    "case_count": 6,
+    "quality_gate": {
+      "accepted": 0,
+      "checked": 6,
+      "reject_rate": 1.0
+    },
+    "all_usable_sparse_speedup_vs_sage_null": true,
+    "all_bitwise_deterministic": true
+  },
+  "raw_files_modified": false
+}

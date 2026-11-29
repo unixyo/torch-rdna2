@@ -1,0 +1,627 @@
+{
+  "schema": "torch-rdna2.portable_build_logs.v03",
+  "release": "0.3.0",
+  "frozen_manifest_path": "results/frozen_manifest_v03.json",
+  "frozen_manifest_sha256": "3815434e7f1c288e326dc7311ab67398052d0d13777ce161088ec19773421e10",
+  "frozen_binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "bbd79f432456d25fd63003966801dba3249dcf9aaeb8751b8c7b66947890a4b2",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "9d67d7f5b5f1fa77b0abfcc992aa7d787ee100b360ea1a3adf38ab2f8dcefafb"
+  },
+  "normalization": {
+    "operation": "Remove the exact repository-root prefix followed by a slash",
+    "prefix_class": "workspace",
+    "private_prefix_value_recorded": false,
+    "replacement": "",
+    "other_changes": "None; UTF-8 diagnostic bytes after that substitution are retained"
+  },
+  "scope": {
+    "canonical": "Ignored local build/logs originals retain their sealed SHA-256 values and remain the inputs to freeze_v03.py.",
+    "portable": "These derivative copies support public diagnostic review; their SHA-256 values intentionally differ where a private prefix was removed.",
+    "validation_limit": "A source-only checkout plus these copies cannot reproduce the canonical raw-log or binary hashes. Canonical verification requires the original frozen binary pair and original raw logs.",
+    "no_execution": "CPU-only export; no build, test-suite rerun, model execution, or GPU work."
+  },
+  "log_count": 19,
+  "original_total_bytes": 4308663,
+  "portable_total_bytes": 3230076,
+  "workspace_prefix_replacements": 26307,
+  "outside_workspace_private_path_count": 0,
+  "portable_private_path_count": 0,
+  "kernel_code_objects_before": 2901,
+  "kernel_code_objects_after": 2901,
+  "all_original_hashes_match_frozen": true,
+  "all_function_names_and_resource_vectors_identical": true,
+  "all_spill_and_scratch_values_zero": true,
+  "warning_error_count": 0,
+  "canonical_manifest_and_logs_unchanged": true,
+  "logs": [
+    {
+      "original_path": "build/logs/applio_rdna2_applio_full.log",
+      "original_sha256": "d5f99c4f7a2dba019923052ccb5b4b846798a66c599c6d47c340e43adaeb8085",
+      "original_bytes": 946920,
+      "frozen_expected_sha256": "d5f99c4f7a2dba019923052ccb5b4b846798a66c599c6d47c340e43adaeb8085",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/applio_rdna2_applio_full.log",
+      "portable_sha256": "c909bfc6af0f9d14ab1bba2b50d361958f02ba7cd21093c38e042db02dc590ad",
+      "portable_bytes": 708423,
+      "workspace_prefix_replacements": 5817,
+      "original_private_path_count": 5817,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 639,
+      "function_name_count_after": 639,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 639,
+        "sgpr_spill_count": 639,
+        "scratch_gt0_count": 639
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 639,
+        "sgpr_spill_count": 639,
+        "scratch_gt0_count": 639
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/convrot_k16k.log",
+      "original_sha256": "960b1c3fb8769a373c8a7c5b511e9d17e279b9355632a641ff3863796c83419a",
+      "original_bytes": 302976,
+      "frozen_expected_sha256": "960b1c3fb8769a373c8a7c5b511e9d17e279b9355632a641ff3863796c83419a",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/convrot_k16k.log",
+      "portable_sha256": "24c24eec45753198b2806e3693cde03750ab5b5fb06208c42fb089fc3523715a",
+      "portable_bytes": 223272,
+      "workspace_prefix_replacements": 1944,
+      "original_private_path_count": 1944,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 216,
+      "function_name_count_after": 216,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 216,
+        "sgpr_spill_count": 216,
+        "scratch_gt0_count": 216
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 216,
+        "sgpr_spill_count": 216,
+        "scratch_gt0_count": 216
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/diffusion_rdna2_attention_v3.log",
+      "original_sha256": "bebf726678f71e0cd33b651044caf6c2a644784adbd810e8e42d03e73335de7b",
+      "original_bytes": 252381,
+      "frozen_expected_sha256": "bebf726678f71e0cd33b651044caf6c2a644784adbd810e8e42d03e73335de7b",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/diffusion_rdna2_attention_v3.log",
+      "portable_sha256": "a00fface6012710a55e75a10f259832efa230cec82303e5b5e131bf1bdb1a6f7",
+      "portable_bytes": 192603,
+      "workspace_prefix_replacements": 1458,
+      "original_private_path_count": 1458,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 162,
+      "function_name_count_after": 162,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 162,
+        "sgpr_spill_count": 162,
+        "scratch_gt0_count": 162
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 162,
+        "sgpr_spill_count": 162,
+        "scratch_gt0_count": 162
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/diffusion_rdna2_attention_v4.log",
+      "original_sha256": "4d3b8addf2e4d6b33e9f12860dd8acbf211e32a654c3cabe54b101ad8e1402ab",
+      "original_bytes": 121671,
+      "frozen_expected_sha256": "4d3b8addf2e4d6b33e9f12860dd8acbf211e32a654c3cabe54b101ad8e1402ab",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/diffusion_rdna2_attention_v4.log",
+      "portable_sha256": "53603ddb03662a58ecdba3da3b72f1af74e02d072651bd183a6c9c48e4eb15d1",
+      "portable_bytes": 92889,
+      "workspace_prefix_replacements": 702,
+      "original_private_path_count": 702,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 78,
+      "function_name_count_after": 78,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 78,
+        "sgpr_spill_count": 78,
+        "scratch_gt0_count": 78
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 78,
+        "sgpr_spill_count": 78,
+        "scratch_gt0_count": 78
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/diffusion_rdna2_diffusion.log",
+      "original_sha256": "da6ed01cb5f855ec3b9a5bea4457f60d13f19d8658588a4d70bb97977622be0d",
+      "original_bytes": 1052772,
+      "frozen_expected_sha256": "da6ed01cb5f855ec3b9a5bea4457f60d13f19d8658588a4d70bb97977622be0d",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/diffusion_rdna2_diffusion.log",
+      "portable_sha256": "4815e9f7f62fa8f9d0b760d9e29da9b37002d6e2a6590f6a5730e87acd6492c3",
+      "portable_bytes": 794349,
+      "workspace_prefix_replacements": 6303,
+      "original_private_path_count": 6303,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 687,
+      "function_name_count_after": 687,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 687,
+        "sgpr_spill_count": 687,
+        "scratch_gt0_count": 687
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 687,
+        "sgpr_spill_count": 687,
+        "scratch_gt0_count": 687
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/diffusion_rdna2_idol_attention_v3.log",
+      "original_sha256": "0991ad39e0836ccd10a4e29aa070a6811213302952f47ba4fc4bffce3ba711d6",
+      "original_bytes": 85440,
+      "frozen_expected_sha256": "0991ad39e0836ccd10a4e29aa070a6811213302952f47ba4fc4bffce3ba711d6",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/diffusion_rdna2_idol_attention_v3.log",
+      "portable_sha256": "0689db43d44a36cd07798d44635f873647028c1af476693321ca6253c2fe4ca2",
+      "portable_bytes": 65514,
+      "workspace_prefix_replacements": 486,
+      "original_private_path_count": 486,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 54,
+      "function_name_count_after": 54,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 54,
+        "sgpr_spill_count": 54,
+        "scratch_gt0_count": 54
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 54,
+        "sgpr_spill_count": 54,
+        "scratch_gt0_count": 54
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/gguf_w4a8_gemm.log",
+      "original_sha256": "a1abae1cf13370431d43c4d1ba83bfd6377e34861faf8c302282de401bbf3c6c",
+      "original_bytes": 62976,
+      "frozen_expected_sha256": "a1abae1cf13370431d43c4d1ba83bfd6377e34861faf8c302282de401bbf3c6c",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/gguf_w4a8_gemm.log",
+      "portable_sha256": "fcf83abd89e1d0aa5729930b455cdbc598d3cddf33dfa3a727c1f1dcbfcbcb96",
+      "portable_bytes": 46371,
+      "workspace_prefix_replacements": 405,
+      "original_private_path_count": 405,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 45,
+      "function_name_count_after": 45,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 45,
+        "sgpr_spill_count": 45,
+        "scratch_gt0_count": 45
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 45,
+        "sgpr_spill_count": 45,
+        "scratch_gt0_count": 45
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/head_norm_rope.log",
+      "original_sha256": "e38bffff142eb0cc6d4ee27b68969e7a601f4140b68ccd2b73e1631d632c4e56",
+      "original_bytes": 344241,
+      "frozen_expected_sha256": "e38bffff142eb0cc6d4ee27b68969e7a601f4140b68ccd2b73e1631d632c4e56",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/head_norm_rope.log",
+      "portable_sha256": "407ea64d50c7d7659895029111260a1eada8b2d07d97eb4921e1b1ffba2f9a27",
+      "portable_bytes": 254574,
+      "workspace_prefix_replacements": 2187,
+      "original_private_path_count": 2187,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 243,
+      "function_name_count_after": 243,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 243,
+        "sgpr_spill_count": 243,
+        "scratch_gt0_count": 243
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 243,
+        "sgpr_spill_count": 243,
+        "scratch_gt0_count": 243
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/norm_optim.log",
+      "original_sha256": "f0960d97b8d9f34d82f2323ab9327c0d7d42c7741f3b46b71d73082fd21db6ed",
+      "original_bytes": 20220,
+      "frozen_expected_sha256": "f0960d97b8d9f34d82f2323ab9327c0d7d42c7741f3b46b71d73082fd21db6ed",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/norm_optim.log",
+      "portable_sha256": "f9d4673bb6979a68d38b467dfe77df4cf0bee01249efd70f6f87a30ae0e06256",
+      "portable_bytes": 14685,
+      "workspace_prefix_replacements": 135,
+      "original_private_path_count": 135,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 15,
+      "function_name_count_after": 15,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 15,
+        "sgpr_spill_count": 15,
+        "scratch_gt0_count": 15
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 15,
+        "sgpr_spill_count": 15,
+        "scratch_gt0_count": 15
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/runtime_info.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "frozen_expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/runtime_info.log",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_bytes": 0,
+      "workspace_prefix_replacements": 0,
+      "original_private_path_count": 0,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 0,
+      "function_name_count_after": 0,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sage_v35.log",
+      "original_sha256": "a01a9c2ee0eca030676c620ea97e3102940d0578ac76cb056db2767534911d7e",
+      "original_bytes": 45744,
+      "frozen_expected_sha256": "a01a9c2ee0eca030676c620ea97e3102940d0578ac76cb056db2767534911d7e",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sage_v35.log",
+      "portable_sha256": "1acf6425076d596e606cb79fb75edd3bc0f4679553a1fb1829270dbce26d8903",
+      "portable_bytes": 33567,
+      "workspace_prefix_replacements": 297,
+      "original_private_path_count": 297,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 33,
+      "function_name_count_after": 33,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 33,
+        "sgpr_spill_count": 33,
+        "scratch_gt0_count": 33
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 33,
+        "sgpr_spill_count": 33,
+        "scratch_gt0_count": 33
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sdpa_block_sparse_sage_v3.log",
+      "original_sha256": "2fbd2ff3161712ee417a80c8732cd647b75c1a59e442660e625309092860d3ae",
+      "original_bytes": 18516,
+      "frozen_expected_sha256": "2fbd2ff3161712ee417a80c8732cd647b75c1a59e442660e625309092860d3ae",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sdpa_block_sparse_sage_v3.log",
+      "portable_sha256": "1cd08e206a54033288458e93eb9783aea65e2a9ad3c16d4c4c591012fbd5538e",
+      "portable_bytes": 14088,
+      "workspace_prefix_replacements": 108,
+      "original_private_path_count": 108,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 12,
+      "function_name_count_after": 12,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 12,
+        "sgpr_spill_count": 12,
+        "scratch_gt0_count": 12
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 12,
+        "sgpr_spill_count": 12,
+        "scratch_gt0_count": 12
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sdpa_flash_bwd.log",
+      "original_sha256": "c7653bfa2ccb4160fd9a33690a50eb885c12613454b80b9b8bc030d15b7a8396",
+      "original_bytes": 273729,
+      "frozen_expected_sha256": "c7653bfa2ccb4160fd9a33690a50eb885c12613454b80b9b8bc030d15b7a8396",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sdpa_flash_bwd.log",
+      "portable_sha256": "1181cbb09c4b9a7be3ad7fb04cdd93368bd9b6c1e7689f0f56418ec08f94b6ef",
+      "portable_bytes": 204972,
+      "workspace_prefix_replacements": 1677,
+      "original_private_path_count": 1677,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 186,
+      "function_name_count_after": 186,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 186,
+        "sgpr_spill_count": 186,
+        "scratch_gt0_count": 186
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 186,
+        "sgpr_spill_count": 186,
+        "scratch_gt0_count": 186
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sdpa_flash_v02_d128.log",
+      "original_sha256": "097da196491007e20a0c914bf2509dc6d37b8d281e846952b5f48c9bde12044f",
+      "original_bytes": 270966,
+      "frozen_expected_sha256": "097da196491007e20a0c914bf2509dc6d37b8d281e846952b5f48c9bde12044f",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sdpa_flash_v02_d128.log",
+      "portable_sha256": "a1aa6f7080ca23a7ac0851bfba7cd3bca84af086f458f882fdd18d9c71e53d93",
+      "portable_bytes": 204546,
+      "workspace_prefix_replacements": 1620,
+      "original_private_path_count": 1620,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 180,
+      "function_name_count_after": 180,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 180,
+        "sgpr_spill_count": 180,
+        "scratch_gt0_count": 180
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 180,
+        "sgpr_spill_count": 180,
+        "scratch_gt0_count": 180
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sdpa_flash_v2.log",
+      "original_sha256": "220d2a438f04e65a87b8b3c93baa221be42d9597ccad0bc4f2db8cd0661ef2a3",
+      "original_bytes": 364854,
+      "frozen_expected_sha256": "220d2a438f04e65a87b8b3c93baa221be42d9597ccad0bc4f2db8cd0661ef2a3",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sdpa_flash_v2.log",
+      "portable_sha256": "e5e007bc8d30b89b9a461c9a64b79b5f1a14bc97f7b8e8031cfbe4cd25fa9f49",
+      "portable_bytes": 271866,
+      "workspace_prefix_replacements": 2268,
+      "original_private_path_count": 2268,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 252,
+      "function_name_count_after": 252,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 252,
+        "sgpr_spill_count": 252,
+        "scratch_gt0_count": 252
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 252,
+        "sgpr_spill_count": 252,
+        "scratch_gt0_count": 252
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sdpa_sequence_v03.log",
+      "original_sha256": "bd3a851a960896573539d513e9516a69e4d119185cd0f849da45426609c2b8c4",
+      "original_bytes": 4362,
+      "frozen_expected_sha256": "bd3a851a960896573539d513e9516a69e4d119185cd0f849da45426609c2b8c4",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sdpa_sequence_v03.log",
+      "portable_sha256": "a749f57d2ac944aef706f926e7abb7be9e08d01a70079f64787bd95c22484474",
+      "portable_bytes": 3255,
+      "workspace_prefix_replacements": 27,
+      "original_private_path_count": 27,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 3,
+      "function_name_count_after": 3,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 3,
+        "sgpr_spill_count": 3,
+        "scratch_gt0_count": 3
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 3,
+        "sgpr_spill_count": 3,
+        "scratch_gt0_count": 3
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/seplab_rdna2_seplab.log",
+      "original_sha256": "d866a9509d5e53530cc26ab8c89616fabf91365a5101ba62564dc1c62f2757f8",
+      "original_bytes": 88272,
+      "frozen_expected_sha256": "d866a9509d5e53530cc26ab8c89616fabf91365a5101ba62564dc1c62f2757f8",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/seplab_rdna2_seplab.log",
+      "portable_sha256": "7647334c342db7aac355cc031d21a01a62d604dd93ed5073f29ea547dae1f471",
+      "portable_bytes": 65763,
+      "workspace_prefix_replacements": 549,
+      "original_private_path_count": 549,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 60,
+      "function_name_count_after": 60,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 60,
+        "sgpr_spill_count": 60,
+        "scratch_gt0_count": 60
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 60,
+        "sgpr_spill_count": 60,
+        "scratch_gt0_count": 60
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/sparge_brick_v03.log",
+      "original_sha256": "8d08f482c5d444f6dc0d5e774f786d25014566f0355547d7af126e70ea44e3b8",
+      "original_bytes": 52623,
+      "frozen_expected_sha256": "8d08f482c5d444f6dc0d5e774f786d25014566f0355547d7af126e70ea44e3b8",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/sparge_brick_v03.log",
+      "portable_sha256": "add45ff4482fc1dc26e142d433b18d66af309723bd78a001e2cf03a66495ce3e",
+      "portable_bytes": 39339,
+      "workspace_prefix_replacements": 324,
+      "original_private_path_count": 324,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 36,
+      "function_name_count_after": 36,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 36,
+        "sgpr_spill_count": 36,
+        "scratch_gt0_count": 36
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 36,
+        "sgpr_spill_count": 36,
+        "scratch_gt0_count": 36
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    },
+    {
+      "original_path": "build/logs/stable_ops_cpp.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "frozen_expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_matches_frozen": true,
+      "portable_path": "results/build_logs_v03/stable_ops_cpp.log",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_bytes": 0,
+      "workspace_prefix_replacements": 0,
+      "original_private_path_count": 0,
+      "outside_workspace_private_path_count": 0,
+      "portable_private_path_count": 0,
+      "function_name_count_before": 0,
+      "function_name_count_after": 0,
+      "function_names_identical": true,
+      "resource_value_counts_before": {
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0
+      },
+      "resource_value_counts_after": {
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0
+      },
+      "resource_vectors_identical": true,
+      "all_spill_and_scratch_values_zero": true,
+      "warning_error_count_before": 0,
+      "warning_error_count_after": 0
+    }
+  ]
+}

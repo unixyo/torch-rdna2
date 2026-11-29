@@ -164,7 +164,7 @@ class TestV021FastPathAndDynamicSpargeGPU(unittest.TestCase):
         lut0, cnt0, sp0 = build_dynamic_sparse_lut(q, k, config=cfg0)
         self.assertAlmostEqual(sp0, 0.0, places=6)
         out_sp0 = _raw_sparse_sage(q, k, v, lut0, cnt0, scale=128 ** -0.5, lut_per_head=True)
-        out_dense_sage = torch_rdna2.sage_attention(q, k, v, mode="sage_v3")
+        out_dense_sage = torch_rdna2.sage_attention(q, k, v, mode="sage_v3_legacy")
         self.assertTrue(torch.equal(out_sp0, out_dense_sage), "sparsity=0 dynamic LUT must match Sage v3 bitwise")
 
         # 2) Top-K with prefix_tokens and CDF mode invariants + masked FP32 oracle parity

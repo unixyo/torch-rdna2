@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 unixyo
+#include "sdpa_sequence_v03.h"
 // Native strided/GQA backward. Default D128: 128 threads, 64x64 score tile.
 // 2*32*68*4 + 64*34*4 = 26112 LDS bytes; two workgroups fit in 64 KiB.
 // An 8x4 score microtile amortizes LDS reads; dQ prefetch overlaps the next D64 stage.
@@ -65,11 +66,13 @@ __device__ __forceinline__ void bwd3_load_rowpaired(
     }
 }
 
-template<int D>
+template<int D,bool PACKED=false>
 __launch_bounds__(256)
 __global__ void fa2_bwd_preprocess_v3(
     const __half* __restrict__ O, const __half* __restrict__ dO,
-    float* __restrict__ Delta, int Hq, int NQ, Bwd3Stride os, Bwd3Stride dos) {
+    float* __restrict__ Delta, int Hq, int NQ, Bwd3Stride os, Bwd3Stride dos,
+    Rdna2SequenceV03 seq) {
+    if constexpr(PACKED) if(*seq.status!=0)return;
     const int row=blockIdx.x*8+(threadIdx.x>>5), lane=threadIdx.x&31;
     const int bh=blockIdx.y, b=bh/Hq, h=bh%Hq;
     if(row>=NQ) return;
@@ -86,7 +89,7 @@ __global__ void fa2_bwd_preprocess_v3(
     if(lane==0) Delta[static_cast<size_t>(bh)*NQ+row]=acc;
 }
 
-template <int D, bool CAUSAL, bool SPLIT_ST_DPT, int THREADS, int BN>
+template <int D, bool CAUSAL, bool SPLIT_ST_DPT, int THREADS, int BN, bool PACKED=false, bool WINDOW=false>
 __launch_bounds__(THREADS)
 __global__ void fa2_bwd_dkdv_v3(
     const __half* __restrict__ Q,
@@ -99,7 +102,7 @@ __global__ void fa2_bwd_dkdv_v3(
     __half* __restrict__ dV,
     int NQ, int NK, float sm_scale, int Hq, int Hk,
     Bwd3Stride qs, Bwd3Stride ks, Bwd3Stride vs, Bwd3Stride dos,
-    Bwd3Stride dks, Bwd3Stride dvs
+    Bwd3Stride dks, Bwd3Stride dvs, Rdna2SequenceV03 seq
 ) {
     constexpr int BM = 64;
     constexpr int PS = BN == 32 ? 33 : 34;
@@ -107,19 +110,26 @@ __global__ void fa2_bwd_dkdv_v3(
     constexpr int DC = D / 16;
     const float sm_scale_log2e = sm_scale * 1.4426950408889634f;
 
-    const int kblk = blockIdx.x;
-    const int bkh = blockIdx.y;
+    const int kblk = CAUSAL ? static_cast<int>(blockIdx.y) : static_cast<int>(blockIdx.x);
+    const int bkh  = CAUSAL ? static_cast<int>(blockIdx.x) : static_cast<int>(blockIdx.y);
     const int b = bkh / Hk, kh = bkh % Hk;
+    int q0=0,k0=0;
+    if constexpr(PACKED) {
+        if(*seq.status!=0)return;
+        q0=seq.cu_q[b];k0=seq.cu_k[b];
+        NQ=seq.cu_q[b+1]-q0;NK=seq.cu_k[b+1]-k0;
+        if(kblk*BN>=NK)return;
+    }
     const int G = Hq / Hk;
     const int tid = threadIdx.x;
     const int ty = tid >> 4;
     const int tx = tid & 15;
 
     const int k_start = kblk * BN;
-    const size_t k_base = b * ks.b + kh * ks.h;
-    const size_t v_base = b * vs.b + kh * vs.h;
-    const size_t dk_base = b * dks.b + kh * dks.h;
-    const size_t dv_base = b * dvs.b + kh * dvs.h;
+    const size_t k_base = (PACKED ? static_cast<size_t>(k0)*ks.s : b*ks.b) + kh*ks.h;
+    const size_t v_base = (PACKED ? static_cast<size_t>(k0)*vs.s : b*vs.b) + kh*vs.h;
+    const size_t dk_base = (PACKED ? static_cast<size_t>(k0)*dks.s : b*dks.b) + kh*dks.h;
+    const size_t dv_base = (PACKED ? static_cast<size_t>(k0)*dvs.s : b*dvs.b) + kh*dvs.h;
 
     // Default D128/BN64: 26112 B; reference BN32: 21632 B.
     __shared__ half2_t A_s[32][68];
@@ -145,13 +155,18 @@ __global__ void fa2_bwd_dkdv_v3(
     if constexpr (CAUSAL) {
         qblk_start = k_start / BM;
     }
-    const int n_qblk = (NQ + BM - 1) / BM;
+    int n_qblk = (NQ + BM - 1) / BM;
+    if constexpr(WINDOW) {
+        if(seq.right>=0)qblk_start=max(qblk_start,max(0,k_start-seq.right)/BM);
+        if(seq.left>=0)n_qblk=min(n_qblk,(min(NQ,k_start+BN+seq.left)+BM-1)/BM);
+    }
 
     for (int g = 0; g < G; ++g) {
         const int hq = kh * G + g;
         const int bh = b * Hq + hq;
-        const size_t q_base = b * qs.b + hq * qs.h;
-        const size_t do_base = b * dos.b + hq * dos.h;
+        const size_t q_base = (PACKED ? static_cast<size_t>(q0)*qs.s : b*qs.b) + hq*qs.h;
+        const size_t do_base = (PACKED ? static_cast<size_t>(q0)*dos.s : b*dos.b) + hq*dos.h;
+        const size_t stat_base = PACKED ? static_cast<size_t>(hq)*seq.total_q+q0 : static_cast<size_t>(bh)*NQ;
     for (int qb = qblk_start; qb < n_qblk; ++qb) {
         const int q_start = qb * BM;
 
@@ -177,13 +192,14 @@ __global__ void fa2_bwd_dkdv_v3(
                 }
                 __syncthreads();
             }
-            float lse0=((q_start+q_off+0<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+0]:1e30f), lse1=((q_start+q_off+1<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+1]:1e30f), lse2=((q_start+q_off+2<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+2]:1e30f), lse3=((q_start+q_off+3<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+3]:1e30f);
+            float lse0=((q_start+q_off+0<NQ)?LSE[stat_base+q_start+q_off+0]:1e30f), lse1=((q_start+q_off+1<NQ)?LSE[stat_base+q_start+q_off+1]:1e30f), lse2=((q_start+q_off+2<NQ)?LSE[stat_base+q_start+q_off+2]:1e30f), lse3=((q_start+q_off+3<NQ)?LSE[stat_base+q_start+q_off+3]:1e30f);
             #pragma unroll
             for (int i = 0; i < R; ++i) {
                 int kc = k_start + k_off + i;
                 auto ok = [&](int qr) -> bool {
                     if (kc >= NK || qr >= NQ) return false;
-                    if constexpr (CAUSAL) return kc <= qr;
+                    if constexpr (CAUSAL) if(kc>qr)return false;
+                    if constexpr(WINDOW) return rdna2_window_ok_v03(qr,kc,seq);
                     return true;
                 };
                 float p0 = ok(q_start+q_off+0) ? bwd_fast_exp2(st[i][0] * sm_scale_log2e - lse0) : 0.0f;
@@ -216,7 +232,7 @@ __global__ void fa2_bwd_dkdv_v3(
             }
 
             // Write unscaled dS^T = P^T * (dP^T - Delta) directly into aliased bu.DST_s!
-            float del0=((q_start+q_off+0<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+0]:0.0f), del1=((q_start+q_off+1<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+1]:0.0f), del2=((q_start+q_off+2<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+2]:0.0f), del3=((q_start+q_off+3<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+3]:0.0f);
+            float del0=((q_start+q_off+0<NQ)?Delta[stat_base+q_start+q_off+0]:0.0f), del1=((q_start+q_off+1<NQ)?Delta[stat_base+q_start+q_off+1]:0.0f), del2=((q_start+q_off+2<NQ)?Delta[stat_base+q_start+q_off+2]:0.0f), del3=((q_start+q_off+3<NQ)?Delta[stat_base+q_start+q_off+3]:0.0f);
             #pragma unroll
             for (int i = 0; i < R; ++i) {
                 half2_t ph01 = PT_s[k_off + i][tx * 2 + 0];
@@ -267,14 +283,15 @@ __global__ void fa2_bwd_dkdv_v3(
                 __syncthreads();
             }
 
-            float lse0=((q_start+q_off+0<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+0]:1e30f), lse1=((q_start+q_off+1<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+1]:1e30f), lse2=((q_start+q_off+2<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+2]:1e30f), lse3=((q_start+q_off+3<NQ)?LSE[static_cast<size_t>(bh)*NQ+q_start+q_off+3]:1e30f);
-            float del0=((q_start+q_off+0<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+0]:0.0f), del1=((q_start+q_off+1<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+1]:0.0f), del2=((q_start+q_off+2<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+2]:0.0f), del3=((q_start+q_off+3<NQ)?Delta[static_cast<size_t>(bh)*NQ+q_start+q_off+3]:0.0f);
+            float lse0=((q_start+q_off+0<NQ)?LSE[stat_base+q_start+q_off+0]:1e30f), lse1=((q_start+q_off+1<NQ)?LSE[stat_base+q_start+q_off+1]:1e30f), lse2=((q_start+q_off+2<NQ)?LSE[stat_base+q_start+q_off+2]:1e30f), lse3=((q_start+q_off+3<NQ)?LSE[stat_base+q_start+q_off+3]:1e30f);
+            float del0=((q_start+q_off+0<NQ)?Delta[stat_base+q_start+q_off+0]:0.0f), del1=((q_start+q_off+1<NQ)?Delta[stat_base+q_start+q_off+1]:0.0f), del2=((q_start+q_off+2<NQ)?Delta[stat_base+q_start+q_off+2]:0.0f), del3=((q_start+q_off+3<NQ)?Delta[stat_base+q_start+q_off+3]:0.0f);
             #pragma unroll
             for (int i = 0; i < R; ++i) {
                 int kc = k_start + k_off + i;
                 auto ok = [&](int qr) -> bool {
                     if (kc >= NK || qr >= NQ) return false;
-                    if constexpr (CAUSAL) return kc <= qr;
+                    if constexpr (CAUSAL) if(kc>qr)return false;
+                    if constexpr(WINDOW) return rdna2_window_ok_v03(qr,kc,seq);
                     return true;
                 };
                 float p0 = ok(q_start+q_off+0) ? bwd_fast_exp2(st[i][0] * sm_scale_log2e - lse0) : 0.0f;
@@ -417,7 +434,7 @@ __device__ __forceinline__ void bwd3_pipelined_score(
     }
     __syncthreads();
 }
-template <int D, bool CAUSAL, int THREADS, int U, bool PIPE=false>
+template <int D, bool CAUSAL, int THREADS, int U, bool PIPE=false, bool PACKED=false, bool WINDOW=false>
 __launch_bounds__(THREADS)
 __global__ void fa2_bwd_dq_v3(
     const __half* __restrict__ Q,
@@ -428,26 +445,33 @@ __global__ void fa2_bwd_dq_v3(
     const float* __restrict__ Delta,
     __half* __restrict__ dQ,
     int NQ, int NK, float sm_scale, int Hq, int Hk,
-    Bwd3Stride qs, Bwd3Stride ks, Bwd3Stride vs, Bwd3Stride dos, Bwd3Stride dqs
+    Bwd3Stride qs, Bwd3Stride ks, Bwd3Stride vs, Bwd3Stride dos, Bwd3Stride dqs, Rdna2SequenceV03 seq
 ) {
     constexpr int BM = 64, BN = 64;
     constexpr int R = BM / (THREADS / 16);
     constexpr int DC = D / 16;
     const float sm_scale_log2e = sm_scale * 1.4426950408889634f;
 
-    const int qblk = blockIdx.x;
-    const int bh = blockIdx.y;
+    const int qblk = CAUSAL ? static_cast<int>((gridDim.y - 1u) - blockIdx.y) : static_cast<int>(blockIdx.x);
+    const int bh   = CAUSAL ? static_cast<int>(blockIdx.x) : static_cast<int>(blockIdx.y);
     const int b = bh / Hq, hq = bh % Hq, kh = hq / (Hq/Hk);
+    int q0=0,k0=0;
+    if constexpr(PACKED) {
+        if(*seq.status!=0)return;
+        q0=seq.cu_q[b];k0=seq.cu_k[b];
+        NQ=seq.cu_q[b+1]-q0;NK=seq.cu_k[b+1]-k0;
+        if(qblk*BM>=NQ)return;
+    }
     const int tid = threadIdx.x;
     const int ty = tid >> 4;
     const int tx = tid & 15;
 
     const int q_start = qblk * BM;
-    const size_t q_base = b*qs.b + hq*qs.h;
-    const size_t k_base = b*ks.b + kh*ks.h;
-    const size_t v_base = b*vs.b + kh*vs.h;
-    const size_t do_base = b*dos.b + hq*dos.h;
-    const size_t dq_base = b*dqs.b + hq*dqs.h;
+    const size_t q_base = (PACKED ? static_cast<size_t>(q0)*qs.s : b*qs.b) + hq*qs.h;
+    const size_t k_base = (PACKED ? static_cast<size_t>(k0)*ks.s : b*ks.b) + kh*ks.h;
+    const size_t v_base = (PACKED ? static_cast<size_t>(k0)*vs.s : b*vs.b) + kh*vs.h;
+    const size_t do_base = (PACKED ? static_cast<size_t>(q0)*dos.s : b*dos.b) + hq*dos.h;
+    const size_t dq_base = (PACKED ? static_cast<size_t>(q0)*dqs.s : b*dqs.b) + hq*dqs.h;
 
     // Total LDS = 26,112 B (<= 32 KiB -> 2 WGs/CU!)
     __shared__ half2_t A_s[32][68];
@@ -457,12 +481,13 @@ __global__ void fa2_bwd_dq_v3(
     const int q_off = ty * R;
     const int k_off = tx * 4;
 
+    const size_t stat_base = PACKED ? static_cast<size_t>(hq)*seq.total_q+q0 : static_cast<size_t>(bh)*NQ;
     float lse_r[R], del_r[R];
     #pragma unroll
     for (int i = 0; i < R; ++i) {
         int gr = q_start + q_off + i;
-        lse_r[i] = (gr < NQ) ? LSE[static_cast<size_t>(bh) * NQ + gr] : 1e30f;
-        del_r[i] = (gr < NQ) ? Delta[static_cast<size_t>(bh) * NQ + gr] : 0.0f;
+        lse_r[i] = (gr < NQ) ? LSE[stat_base + gr] : 1e30f;
+        del_r[i] = (gr < NQ) ? Delta[stat_base + gr] : 0.0f;
     }
 
     float dq_acc[R][DC];
@@ -477,7 +502,12 @@ __global__ void fa2_bwd_dq_v3(
         n_kblk = (max_k + BN - 1) / BN;
     }
 
-    for (int kb = 0; kb < n_kblk; ++kb) {
+    int first_kblk=0;
+    if constexpr(WINDOW) {
+        if(seq.left>=0)first_kblk=max(0,q_start-seq.left)/BN;
+        if(seq.right>=0)n_kblk=min(n_kblk,(min(NK,q_start+BM+seq.right)+BN-1)/BN);
+    }
+    for (int kb = first_kblk; kb < n_kblk; ++kb) {
         const int k_start = kb * BN;
         float s[R][4] = {};
         float dp[R][4] = {};
@@ -529,7 +559,8 @@ __global__ void fa2_bwd_dq_v3(
             int qr = q_start + q_off + i;
             auto ok = [&](int kc) -> bool {
                 if (qr >= NQ || kc >= NK) return false;
-                if constexpr (CAUSAL) return kc <= qr;
+                if constexpr (CAUSAL) if(kc>qr)return false;
+                    if constexpr(WINDOW) return rdna2_window_ok_v03(qr,kc,seq);
                 return true;
             };
             float p0 = ok(k_start+k_off+0) ? bwd_fast_exp2(s[i][0] * sm_scale_log2e - lse_r[i]) : 0.0f;
@@ -582,26 +613,29 @@ __global__ void fa2_bwd_dq_v3(
 
 
 // Variant 0 retains the smaller BN32 reference tile; variant 1 is the tuned default.
-template<int D, bool CAUSAL>
+template<int D, bool CAUSAL, bool PACKED=false, bool WINDOW=false>
 static int bwd3_launch(
     const __half* Q, const __half* K, const __half* V, const __half* O, const __half* dO,
     const float* LSE, float* Delta, __half* dQ, __half* dK, __half* dV,
     const int64_t* strides, int B, int Hq, int Hk, int NQ, int NK, int variant,
-    float sm_scale, hipStream_t stream) {
+    float sm_scale, hipStream_t stream, Rdna2SequenceV03 seq={}) {
     Bwd3Stride qs=bwd3_stride(strides), ks=bwd3_stride(strides+3), vs=bwd3_stride(strides+6);
     Bwd3Stride os=bwd3_stride(strides+9), dos=bwd3_stride(strides+12), dqs=bwd3_stride(strides+15);
     Bwd3Stride dks=bwd3_stride(strides+18), dvs=bwd3_stride(strides+21);
-    hipLaunchKernelGGL((fa2_bwd_preprocess_v3<D>),dim3((NQ+7)/8,B*Hq),dim3(256),0,stream,O,dO,Delta,Hq,NQ,os,dos);
+    if((PACKED?seq.total_q:NQ)>0)hipLaunchKernelGGL((fa2_bwd_preprocess_v3<D,PACKED>),dim3(((PACKED?seq.total_q:NQ)+7)/8,PACKED?Hq:B*Hq),dim3(256),0,stream,O,dO,Delta,Hq,PACKED?seq.total_q:NQ,os,dos,seq);
+    const dim3 dkdv32_grid = CAUSAL ? dim3(B*Hk, (NK+31)/32) : dim3((NK+31)/32, B*Hk);
+    const dim3 dkdv64_grid = CAUSAL ? dim3(B*Hk, (NK+63)/64) : dim3((NK+63)/64, B*Hk);
+    const dim3 dq64_grid   = CAUSAL ? dim3(B*Hq, (NQ+63)/64) : dim3((NQ+63)/64, B*Hq);
     if constexpr(D==128) {
         if(variant==0) {
-            hipLaunchKernelGGL((fa2_bwd_dkdv_v3<D,CAUSAL,false,128,32>),dim3((NK+31)/32,B*Hk),dim3(128),0,stream,Q,K,V,dO,LSE,Delta,dK,dV,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dks,dvs);
+            if(NK>0)hipLaunchKernelGGL((fa2_bwd_dkdv_v3<D,CAUSAL,false,128,32,PACKED,WINDOW>),dkdv32_grid,dim3(128),0,stream,Q,K,V,dO,LSE,Delta,dK,dV,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dks,dvs,seq);
         } else {
-            hipLaunchKernelGGL((fa2_bwd_dkdv_v3<D,CAUSAL,true,128,64>),dim3((NK+63)/64,B*Hk),dim3(128),0,stream,Q,K,V,dO,LSE,Delta,dK,dV,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dks,dvs);
+            if(NK>0)hipLaunchKernelGGL((fa2_bwd_dkdv_v3<D,CAUSAL,true,128,64,PACKED,WINDOW>),dkdv64_grid,dim3(128),0,stream,Q,K,V,dO,LSE,Delta,dK,dV,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dks,dvs,seq);
         }
-        hipLaunchKernelGGL((fa2_bwd_dq_v3<D,CAUSAL,128,1,true>),dim3((NQ+63)/64,B*Hq),dim3(128),0,stream,Q,K,V,dO,LSE,Delta,dQ,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dqs);
+        if(NQ>0)hipLaunchKernelGGL((fa2_bwd_dq_v3<D,CAUSAL,128,1,true,PACKED,WINDOW>),dq64_grid,dim3(128),0,stream,Q,K,V,dO,LSE,Delta,dQ,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dqs,seq);
     } else {
-        hipLaunchKernelGGL((fa2_bwd_dkdv_v3<D,CAUSAL,false,256,64>),dim3((NK+63)/64,B*Hk),dim3(256),0,stream,Q,K,V,dO,LSE,Delta,dK,dV,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dks,dvs);
-        hipLaunchKernelGGL((fa2_bwd_dq_v3<D,CAUSAL,256,1,false>),dim3((NQ+63)/64,B*Hq),dim3(256),0,stream,Q,K,V,dO,LSE,Delta,dQ,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dqs);
+        if(NK>0)hipLaunchKernelGGL((fa2_bwd_dkdv_v3<D,CAUSAL,false,256,64,PACKED,WINDOW>),dkdv64_grid,dim3(256),0,stream,Q,K,V,dO,LSE,Delta,dK,dV,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dks,dvs,seq);
+        if(NQ>0)hipLaunchKernelGGL((fa2_bwd_dq_v3<D,CAUSAL,256,1,false,PACKED,WINDOW>),dq64_grid,dim3(256),0,stream,Q,K,V,dO,LSE,Delta,dQ,NQ,NK,sm_scale,Hq,Hk,qs,ks,vs,dos,dqs,seq);
     }
     return static_cast<int>(hipGetLastError());
 }
@@ -615,6 +649,7 @@ extern "C" int fa2_v3_bwd(
     int causal, int variant, float sm_scale, void* stream) {
     if(!Q||!K||!V||!O||!dO||!LSE||!Delta||!dQ||!dK||!dV||!strides) return -1;
     if(B<=0||Hq<=0||Hk<=0||Hq%Hk||NQ<=0||NK<=0||(D!=64&&D!=128)) return -2;
+    if(causal && (((NQ+63)/64)>65535 || ((NK+31)/32)>65535)) return -2;
     if(variant<0||variant>1) return -3;
     for(int j=0;j<24;++j) if(strides[j]<0||(strides[j]&7)) return -4;
     const void* ptrs[]={Q,K,V,O,dO,dQ,dK,dV};
@@ -624,4 +659,49 @@ extern "C" int fa2_v3_bwd(
     if(D==64) return causal?BWD3_CALL(64,true):BWD3_CALL(64,false);
     return causal?BWD3_CALL(128,true):BWD3_CALL(128,false);
     #undef BWD3_CALL
+}
+
+extern "C" int fa2_v03_bwd(
+    const void* Q,const void* K,const void* V,const void* O,const void* dO,
+    const float* LSE,float* Delta,void* dQ,void* dK,void* dV,
+    const int64_t* strides,int B,int Hq,int Hk,int NQ,int NK,int D,
+    int causal,int variant,float sm_scale,void* stream,
+    const int32_t* cu_q,const int32_t* cu_k,int32_t* status,
+    int total_q,int total_k,int window_left,int window_right) {
+    const bool packed=cu_q!=nullptr||cu_k!=nullptr;
+    if(!strides)return -1;
+    if(B<=0||Hq<=0||Hk<=0||Hq%Hk||static_cast<int64_t>(B)*Hq>65535||
+       static_cast<int64_t>(B)*Hk>65535||(D!=64&&D!=128))return -2;
+    if(NQ<0||NK<0||NQ>16777215||NK>16777215||variant<0||variant>1)return -3;
+    if(window_left< -1||window_right< -1||window_left>16777215||window_right>16777215||
+       !isfinite(sm_scale)||fabsf(sm_scale)>1.0e25f)return -4;
+    if(causal&&(((NQ+63)/64)>65535||((NK+31)/32)>65535))return -5;
+    for(int j=0;j<24;++j)if(strides[j]<0||(strides[j]&7))return -6;
+    const void* ptrs[]={Q,K,V,O,dO,dQ,dK,dV};
+    for(const void* p:ptrs)if(reinterpret_cast<uintptr_t>(p)&15)return -6;
+    if(!packed) {
+        if(NQ<=0||NK<=0||!Q||!K||!V||!O||!dO||!LSE||!Delta||!dQ||!dK||!dV)return -7;
+    } else {
+        if(!cu_q||!cu_k||!status||total_q<0||total_k<0||total_q>16777215||total_k>16777215)return -8;
+        if(total_q>0&&(!Q||!O||!dO||!LSE||!Delta||!dQ))return -8;
+        if(total_k>0&&(!K||!V||!dK||!dV))return -8;
+        for(int t=0;t<8;++t) {
+            const bool kv=t==1||t==2||t==6||t==7;
+            if(strides[3*t+1]!=D||strides[3*t+2]!=static_cast<int64_t>(kv?Hk:Hq)*D)return -9;
+        }
+        const size_t nq=static_cast<size_t>(total_q)*Hq*D*2;
+        const size_t nk=static_cast<size_t>(total_k)*Hk*D*2;
+        const int rc=rdna2_validate_varlen_launch(cu_q,cu_k,B,total_q,total_k,NQ,NK,status,
+            dQ,nq,dK,nk,dV,nk,nullptr,0,stream);
+        if(rc)return rc;
+    }
+    Rdna2SequenceV03 seq{cu_q,cu_k,status,total_q,total_k,window_left,window_right};
+    const bool window=window_left>=0||window_right>=0;
+    hipStream_t st=static_cast<hipStream_t>(stream);
+    #define R3_BWD(DIM,C,P,W) bwd3_launch<DIM,C,P,W>(static_cast<const __half*>(Q),static_cast<const __half*>(K),static_cast<const __half*>(V),static_cast<const __half*>(O),static_cast<const __half*>(dO),LSE,Delta,static_cast<__half*>(dQ),static_cast<__half*>(dK),static_cast<__half*>(dV),strides,B,Hq,Hk,NQ,NK,variant,sm_scale,st,seq)
+    #define R3_BWD_TYPE(P,W) do{if(D==64)return causal?R3_BWD(64,true,P,W):R3_BWD(64,false,P,W);return causal?R3_BWD(128,true,P,W):R3_BWD(128,false,P,W);}while(0)
+    if(packed){if(window){R3_BWD_TYPE(true,true);}R3_BWD_TYPE(true,false);}
+    if(window){R3_BWD_TYPE(false,true);}R3_BWD_TYPE(false,false);
+    #undef R3_BWD_TYPE
+    #undef R3_BWD
 }

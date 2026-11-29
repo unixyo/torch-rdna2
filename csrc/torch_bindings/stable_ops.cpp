@@ -24,6 +24,7 @@
 #include <string>
 
 #include "rdna2_kernels.h"
+#include "mission3_api.h"
 
 namespace {
 
@@ -85,7 +86,7 @@ int64_t op_sdpa_v2_fwd(
     const int64_t B = qs[0], Hq = qs[1], NQ = qs[2], D = qs[3];
     const int64_t Hk = ks[1], NK = ks[2];
     if (!valid_i32_pos(B, 65535) || !valid_i32_pos(Hq, 65535) || !valid_i32_pos(Hk, 65535) ||
-        !valid_i32_pos(NQ) || !valid_i32_pos(NK) || (D != 64 && D != 128) || (Hq % Hk) != 0) return -13;
+        !valid_i32_pos(NQ) || !valid_i32_pos(NK) || (D != 64 && D != 128 && D != 256) || (Hq % Hk) != 0) return -13;
     if (ks[0] != B || vs[0] != B || os[0] != B) return -13;
     if (vs[1] != Hk || vs[2] != NK || ks[3] != D || vs[3] != D) return -13;
     if (os[1] != Hq || os[2] != NQ || os[3] != D) return -13;
@@ -380,7 +381,7 @@ int64_t op_sdpa_sage2_v4(
     const int64_t n_kblk = (NK + 63) / 64;
     if (qq.numel() < BH * NQ * D || kq.numel() < BH * NK * D ||
         qs_t.numel() < BH * ((NQ + 127) / 128) * 2 || ks_t.numel() < BH * n_kblk || kmean.numel() < BH * D ||
-        vpack.numel() < BH * ((NK + 3) / 4) * D || vscale.numel() < BH * D ||
+        vpack.numel() < BH * n_kblk * 16 * D || vscale.numel() < BH * n_kblk * D ||
         vsum.numel() < BH * n_kblk * D || vmean.numel() < BH * D) return -15;
     const auto qst = q.strides(), ost = out.strides();
     const int io_dtype = scalar_type_to_io_code(st);
@@ -830,9 +831,21 @@ static struct PyModuleDef kModuleDef = {
     nullptr,
 };
 
+#include "mission3_ops.inc"
+#include "gguf_ops_v03.inc"
+#include "sage_ops_v03.inc"
+#include "brick_ops_v03.inc"
+
 } // namespace
 
 STABLE_TORCH_LIBRARY(torch_rdna2, m) {
+    m.def("sdpa_v03_fwd(Tensor q, Tensor k, Tensor v, Tensor(a!) out, Tensor(b!)? lse, Tensor? cu_q, Tensor? cu_k, Tensor(c!)? status, int max_q, int max_k, int window_left, int window_right, bool causal, float scale) -> int");
+    m.def("fa2_v03_bwd(Tensor q, Tensor k, Tensor v, Tensor out, Tensor grad_out, Tensor lse, Tensor(a!) delta, Tensor(b!) dq, Tensor(c!) dk, Tensor(d!) dv, Tensor? cu_q, Tensor? cu_k, Tensor(e!)? status, int max_q, int max_k, int window_left, int window_right, bool causal, int variant, float scale) -> int");
+    m.def("head_rmsnorm_rope_(Tensor(a!) q, Tensor(b!) k, Tensor frequencies, Tensor q_weight, Tensor k_weight, float eps, int rot_dim) -> int");
+    BRICK_V03_SCHEMAS(m)
+    m.def("sdpa_sage_v35(Tensor q, Tensor k_hnd, Tensor v_hnd, Tensor(a!) qq, Tensor(b!) kq, Tensor(c!) qs, Tensor(d!) ks, Tensor(e!) kmean, Tensor(f!) out, bool causal, float scale) -> int");
+    m.def("q8_1_quant_v03(Tensor x, Tensor(a!) q, Tensor(b!) ds) -> int");
+    m.def("gguf_gemm_v03(Tensor q, Tensor ds, Tensor w, Tensor(a!) c, Tensor? bias, int qt) -> int");
     m.def("sdpa_v2_masked_fwd(Tensor q, Tensor mask, Tensor k, Tensor v, Tensor(a!) out, Tensor(b!)? lse, bool causal, float scale) -> int");
     m.def("fa2_bwd_strided(Tensor q, Tensor k, Tensor v, Tensor out, Tensor grad_out, Tensor lse, Tensor(a!) delta, Tensor(b!) dq, Tensor(c!) dk, Tensor(d!) dv, bool causal, int variant, float scale) -> int");
     m.def("sdpa_block_sparse_sage_v3(Tensor q, Tensor k, Tensor v, Tensor lut, Tensor valid_block_num, Tensor(a!) qq, Tensor(b!) kq, Tensor(c!) qs, Tensor(d!) ks, Tensor(e!) kmean, Tensor(f!) out, bool lut_per_head, float pvthreshd, float scale) -> int");
@@ -856,6 +869,13 @@ STABLE_TORCH_LIBRARY(torch_rdna2, m) {
 }
 
 STABLE_TORCH_LIBRARY_IMPL(torch_rdna2, CUDA, m) {
+    m.impl("sdpa_v03_fwd", TORCH_BOX(&op_sdpa_v03_fwd));
+    m.impl("fa2_v03_bwd", TORCH_BOX(&op_fa2_v03_bwd));
+    m.impl("head_rmsnorm_rope_", TORCH_BOX(&op_head_rmsnorm_rope));
+    BRICK_V03_IMPLEMENTATIONS(m)
+    m.impl("sdpa_sage_v35", TORCH_BOX(&op_sdpa_sage_v35));
+    m.impl("q8_1_quant_v03", TORCH_BOX(&op_q8_1_quant_v03));
+    m.impl("gguf_gemm_v03", TORCH_BOX(&op_gguf_gemm_v03));
     m.impl("sdpa_v2_masked_fwd", TORCH_BOX(&op_sdpa_v2_masked_fwd));
     m.impl("fa2_bwd_strided", TORCH_BOX(&op_fa2_bwd_strided));
     m.impl("sdpa_block_sparse_sage_v3", TORCH_BOX(&op_sdpa_block_sparse_sage_v3));

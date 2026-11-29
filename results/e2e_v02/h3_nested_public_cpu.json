@@ -1,0 +1,53 @@
+{
+  "scope": "public names/signatures only; no implementation source inspected",
+  "cuda_initialized": false,
+  "module": "comfy.nested_tensor",
+  "items": [
+    {
+      "name": "NestedTensor",
+      "module": "comfy.nested_tensor",
+      "signature": "(tensors)",
+      "kind": "class",
+      "public_methods": [
+        {
+          "name": "apply_operation",
+          "signature": "(self, other, operation)"
+        },
+        {
+          "name": "chunk",
+          "signature": "(self, *args, **kwargs)"
+        },
+        {
+          "name": "cpu",
+          "signature": "(self)"
+        },
+        {
+          "name": "float",
+          "signature": "(self)"
+        },
+        {
+          "name": "new_ones",
+          "signature": "(self, *args, **kwargs)"
+        },
+        {
+          "name": "size",
+          "signature": "(self)"
+        },
+        {
+          "name": "to",
+          "signature": "(self, *args, **kwargs)"
+        },
+        {
+          "name": "unbind",
+          "signature": "(self)"
+        }
+      ]
+    },
+    {
+      "name": "cat_nested",
+      "module": "comfy.nested_tensor",
+      "signature": "(tensors, *args, **kwargs)",
+      "kind": "callable"
+    }
+  ]
+}

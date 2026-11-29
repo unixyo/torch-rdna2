@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-11-29T06:51:15.413941+00:00",
+  "mode": "selected_final_runs",
+  "scope": "CPU file/evidence audit only; live protected-folder and GPU/VRAM gate is separate.",
+  "gpu_execution": false,
+  "selected_run_count": 16,
+  "frozen_hashes": {
+    "manifest_sha256": "e9fd6916378049a14b74898d0d20a50dfe3370889b6c927e59e6b50ea14c82d3",
+    "expected": 58,
+    "enumerated": 58,
+    "matched": 58,
+    "group_counts": {
+      "binary": 2,
+      "source": 51,
+      "build_manifest": 1,
+      "dual_test_record": 2,
+      "dual_test_log": 2
+    }
+  },
+  "run_records": [
+    {
+      "label": "dual-torch211-v02-final02",
+      "path": "results/runs/dual-torch211-v02-final02.json",
+      "record_sha256": "aa1b95ce7ff09eff13318b5b62d7901c12bf9cb618f94b2cf72cb6f1752a8a41",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "dual-torch212-v02-final02",
+      "path": "results/runs/dual-torch212-v02-final02.json",
+      "record_sha256": "865bb65e321282a9481a7107103d4b761666211634c2ebd584884f8d3cd720e5",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "prior-art-fwd-v02-frozen01",
+      "path": "results/runs/prior-art-fwd-v02-frozen01.json",
+      "record_sha256": "070636946b642e8d9c2a95a9cfd0da4993bf1eb3b9d95699016ba335d8ada5c0",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "bwd-frozen01",
+      "path": "results/runs/bwd-frozen01.json",
+      "record_sha256": "8b61cbb254a029c87f1063587819e3e7088430cc415bbc9f1a3f7fa6a6b94a78",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "sparse-abba-v02-frozen02",
+      "path": "results/runs/sparse-abba-v02-frozen02.json",
+      "record_sha256": "39ba07b3aae376cc183aea3480675d2d989ebda21427768bd9bec91f45614930",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "e2e_anima_direct_full30_11modes03",
+      "path": "results/runs/e2e_anima_direct_full30_11modes03.json",
+      "record_sha256": "2551f0881b039d2382d84a59f0741a5f681185e5bb22113532bc3914ad8c5e9f",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "qwen-mask-fixed-v02-frozen02",
+      "path": "results/runs/qwen-mask-fixed-v02-frozen02.json",
+      "record_sha256": "a48ae3baf36e742098a487c3ec4c228549457b228e8d8f6d4851f616cd9d4c33",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "e2e_audio_full30_roformer02",
+      "path": "results/runs/e2e_audio_full30_roformer02.json",
+      "record_sha256": "4651ab0bf70cb1ee7e27e6df96e173ebe7a5cdecad7555c6b116efbed9344c48",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "e2e_audio_full30_pope02",
+      "path": "results/runs/e2e_audio_full30_pope02.json",
+      "record_sha256": "e6b4c55d559849c00258ed104686be245fa0150e1fa7b54e70cf95b57ab51c20",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "e2e-lora-v02-frozen",
+      "path": "results/runs/e2e-lora-v02-frozen.json",
+      "record_sha256": "b0b8ae6b57eb24e9ae672c79af042999a7ed03639c83c7b96abd7b647fc60ee4",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "h3-real-fc2-v02-frozen02",
+      "path": "results/runs/h3-real-fc2-v02-frozen02.json",
+      "record_sha256": "ae3d99f0bc23c7a908ff3710c859ae317a2d4ebb4445131c71705a78c2463ede",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "h3-layers-v02-frozen03",
+      "path": "results/runs/h3-layers-v02-frozen03.json",
+      "record_sha256": "ccd02f26fbafb8a210daf4071d46198de437ddb5809f78e335b7231dc6edc9ac",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "h3-complete-v02-frozen05",
+      "path": "results/runs/h3-complete-v02-frozen05.json",
+      "record_sha256": "264ab15e1538d3c6bb8dfa4552aaa232a0aa0be133e2c84b83fee6d6427c51af",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "h3-rms-rope-bf16scale-v02",
+      "path": "results/runs/h3-rms-rope-bf16scale-v02.json",
+      "record_sha256": "855a7773424d292c6fa5f721617ed8e578dd64e5261ae4cc76748fe7d7b4a51c",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "h3-capture-v02-frozen24",
+      "path": "results/runs/h3-capture-v02-frozen24.json",
+      "record_sha256": "231f2a24ab86b049d792f9717026e930a642365545aa09965fbbaec5de0bb0ae",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "label": "sparse-actual-h3-v02-frozen01",
+      "path": "results/runs/sparse-actual-h3-v02-frozen01.json",
+      "record_sha256": "8e5eac73dce64ffcab7f4160d400e9cd94342a37e1bb8b98ce20fcf92bc083db",
+      "passed": true,
+      "pre": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 100,
+        "recorded_attempts": 1
+      },
+      "post": {
+        "passed": true,
+        "vram_mib": 16.39,
+        "strict_limit_mib": 50,
+        "recorded_attempts": 1
+      }
+    }
+  ],
+  "source_headers": {
+    "checked": 63,
+    "baseline": "ad0b71e",
+    "source_snapshot_sha256": "f2bd0369139dc1d12af38dada71cbb188384ac3c39f26891b47d1af905fdedf8",
+    "scope": "Changed/new source files relative to baseline, including untracked nonignored source."
+  },
+  "relative_links": [
+    {
+      "path": "REPORT_TORCH_RDNA2_V02.md",
+      "sha256": "6df5edaf1a4bbd78ad55b23e5fe51bc661d0a4853acd2cde4742b296ee1a1453",
+      "relative_links_checked": 39
+    },
+    {
+      "path": "README.md",
+      "sha256": "15e8165e03fe24c56853d7e3e2b51775a18a92d1274a86ba0572e9bb7450e5c0",
+      "relative_links_checked": 3
+    }
+  ],
+  "git_diff_check": [
+    {
+      "command": "git diff --check",
+      "returncode": 0
+    },
+    {
+      "command": "git diff --cached --check",
+      "returncode": 0
+    }
+  ],
+  "snapshot_stable": true,
+  "failures": [],
+  "passed": true
+}

@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "batch": 1,
+      "packed_shape": [
+        1,
+        1,
+        174
+      ],
+      "actual_shapes": [
+        [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          1,
+          3,
+          2,
+          5
+        ]
+      ],
+      "unpack": {
+        "verified": true,
+        "component_index": 0,
+        "event": {
+          "event": 8,
+          "kind": "public_unpack_latents",
+          "forward_ordinal": 0,
+          "layer_index": 0,
+          "input_shape": [
+            1,
+            1,
+            174
+          ],
+          "actual_latent_shapes": [
+            [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ]
+          ],
+          "output_shapes": [
+            [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ]
+          ],
+          "linked_packed_input": true,
+          "component_index": 0,
+          "component_offset": 0,
+          "component_stride": [
+            144,
+            72,
+            24,
+            6,
+            1
+          ],
+          "same_storage": true,
+          "verified": true
+        }
+      },
+      "grid": [
+        3,
+        2,
+        3
+      ],
+      "prefix": 5,
+      "sentinel_exact": true,
+      "unlinked_input_rejected": true,
+      "swapped_shapes_rejected": true,
+      "copied_component_rejected": true,
+      "reordered_packed_rejected": true,
+      "nonbijective_einsum_rejected": true
+    },
+    {
+      "batch": 2,
+      "packed_shape": [
+        2,
+        1,
+        174
+      ],
+      "actual_shapes": [
+        [
+          2,
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          2,
+          5
+        ]
+      ],
+      "unpack": {
+        "verified": true,
+        "component_index": 0,
+        "event": {
+          "event": 8,
+          "kind": "public_unpack_latents",
+          "forward_ordinal": 0,
+          "layer_index": 0,
+          "input_shape": [
+            2,
+            1,
+            174
+          ],
+          "actual_latent_shapes": [
+            [
+              2,
+              2,
+              3,
+              4,
+              6
+            ],
+            [
+              2,
+              3,
+              2,
+              5
+            ]
+          ],
+          "output_shapes": [
+            [
+              2,
+              2,
+              3,
+              4,
+              6
+            ],
+            [
+              2,
+              3,
+              2,
+              5
+            ]
+          ],
+          "linked_packed_input": true,
+          "component_index": 0,
+          "component_offset": 0,
+          "component_stride": [
+            174,
+            72,
+            24,
+            6,
+            1
+          ],
+          "same_storage": true,
+          "verified": true
+        }
+      },
+      "grid": [
+        3,
+        2,
+        3
+      ],
+      "prefix": 5,
+      "sentinel_exact": true,
+      "unlinked_input_rejected": true,
+      "swapped_shapes_rejected": true,
+      "copied_component_rejected": true,
+      "reordered_packed_rejected": true,
+      "nonbijective_einsum_rejected": true
+    }
+  ],
+  "cuda_initialized": false,
+  "public_runtime_implementation_source_read": false
+}

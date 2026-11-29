@@ -1,0 +1,25 @@
+{
+  "class": "comfy.ldm.minimax.model.MiniMaxH3Model",
+  "blocks_attribute": "blocks",
+  "num_layers": 50,
+  "public_metadata": {
+    "patch_size": [
+      1,
+      2,
+      2
+    ],
+    "hidden_size": 5376
+  },
+  "inventory": [
+    {
+      "class": "comfy.ldm.minimax.model.MiniMaxH3Model",
+      "module_lists": [
+        {
+          "name": "blocks",
+          "length": 50,
+          "container_type": "ModuleList"
+        }
+      ]
+    }
+  ]
+}

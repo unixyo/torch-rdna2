@@ -1,0 +1,3549 @@
+{
+  "schema": "torch_rdna2.v03.gguf_fused.v1",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "device": "AMD Radeon RX 6900 XT",
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "3dd0db86a77b33d9ab82e059f4021bb02bf69b2e4fbe7a6186fa50ffc5fd3dbb"
+  },
+  "calibration": {
+    "artifact_name": "h3_qkv.pt",
+    "q_shape": [
+      1,
+      56,
+      16200,
+      128
+    ],
+    "q_std": 1.554562,
+    "q_abs_max": 14.643152,
+    "v_std": 2.444399,
+    "v_abs_max": 37.6147
+  },
+  "timing": "CUDA-event ABBA/BAAB, eager dequant baseline vs quantize+fused GEMM",
+  "rounds": 2,
+  "iterations": 1,
+  "warmup": 2,
+  "oracle_rows": 1024,
+  "accuracy_requested": true,
+  "layers": [
+    {
+      "checkpoint_name": "minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+      "tensor_key": "blocks.0.attn.qkv_proj.weight",
+      "quant_type": "Q4_0",
+      "shape_NK": [
+        21504,
+        5376
+      ],
+      "source_tensor_sha256": "868c7170f9c3734eddda5965b29ac55afead5472544f9445b8251b4b82a48620",
+      "compressed_weight_bytes": 65028096,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 21504,
+          "K": 5376,
+          "operations": 1109812838400,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 59.170196533203125,
+            "b_median_ms": 30.320199012756348,
+            "b_over_a": 0.5124234967808884,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 59.120506286621094
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 30.290189743041992
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 29.979389190673828
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 59.17935562133789
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 30.350208282470703
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 59.16103744506836
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 59.32605743408203
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 30.399368286132812
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.9515108231416614,
+          "candidate_tops": 36.60308555141997,
+          "activation_quantizer": {
+            "median_ms": 0.2558099925518036,
+            "samples_ms": [
+              0.25422999262809753,
+              0.2518100142478943,
+              0.272489994764328,
+              0.2688399851322174,
+              0.2558099925518036,
+              0.25609999895095825,
+              0.24723999202251434
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 445394944,
+            "output_bytes": 412876800,
+            "temporary_peak_bytes_including_activation_q8": 32518144
+          },
+          "activation_q8_payload_bytes": 32256000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 54.48806190490723,
+            "b_median_ms": 30.364937782287598,
+            "b_over_a": 0.5572768918681784,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 54.424964904785156
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 30.0821475982666
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 30.90660858154297
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 54.5511589050293
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 29.78888702392578
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 54.61133575439453
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 54.31492233276367
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 30.647727966308594
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.794440097179816
+        },
+        {
+          "M": 16200,
+          "N": 21504,
+          "K": 5376,
+          "operations": 3745618329600,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 187.20489501953125,
+            "b_median_ms": 100.61501693725586,
+            "b_over_a": 0.5374593272614939,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 187.40560913085938
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 100.58428192138672
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 100.645751953125
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 187.7498779296875
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 101.70098876953125
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 187.00418090820312
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 186.97015380859375
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 100.44300079345703
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.8606059087210944,
+          "candidate_tops": 37.22722952912477,
+          "activation_quantizer": {
+            "median_ms": 1.0528099536895752,
+            "samples_ms": [
+              1.0648200511932373,
+              1.0528099536895752,
+              1.0492910146713257,
+              1.0529299974441528,
+              1.055580973625183,
+              1.0468709468841553,
+              1.0392400026321411
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 1502323200,
+            "output_bytes": 1393459200,
+            "temporary_peak_bytes_including_activation_q8": 108864000
+          },
+          "activation_q8_payload_bytes": 108864000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 175.20167541503906,
+            "b_median_ms": 101.60567092895508,
+            "b_over_a": 0.5799354982665502,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 174.85980224609375
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 102.05217742919922
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 100.9001693725586
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 175.54354858398438
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 102.26051330566406
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 175.78866577148438
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 174.82095336914062
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 101.15916442871094
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.724329693541849
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08053313,
+              "nrmse": 0.00535025,
+              "snr_db": 45.4325,
+              "cosine": 0.99998569,
+              "max_abs": 0.752545
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 3.81e-06,
+              "nrmse": 2.5e-07,
+              "snr_db": 131.9266,
+              "cosine": 1.0,
+              "max_abs": 9.918e-05
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08053313,
+              "nrmse": 0.00535025,
+              "snr_db": 45.4325,
+              "cosine": 0.99998569,
+              "max_abs": 0.75254273
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 373.6929626464844,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.4731174,
+              "nrmse": 0.01054647,
+              "snr_db": 39.5379,
+              "cosine": 0.99994439,
+              "max_abs": 5.05177307
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 1.483e-05,
+              "nrmse": 3.3e-07,
+              "snr_db": 129.6135,
+              "cosine": 1.0,
+              "max_abs": 0.00042725
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.4731174,
+              "nrmse": 0.01054647,
+              "snr_db": 39.5379,
+              "cosine": 0.99994439,
+              "max_abs": 5.05179596
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.0517578125e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.18496024,
+              "nrmse": 0.00020001,
+              "snr_db": 73.979,
+              "cosine": 0.99999998,
+              "max_abs": 8.52246094
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.0002921,
+              "nrmse": 3.2e-07,
+              "snr_db": 130.0098,
+              "cosine": 1.0,
+              "max_abs": 0.0390625
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.18496123,
+              "nrmse": 0.00020001,
+              "snr_db": 73.9789,
+              "cosine": 0.99999998,
+              "max_abs": 8.52441406
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.0807859,
+              "nrmse": 1.841e-05,
+              "snr_db": 94.701,
+              "cosine": 1.0,
+              "max_abs": 0.734375
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00141557,
+              "nrmse": 3.2e-07,
+              "snr_db": 129.8291,
+              "cosine": 1.0,
+              "max_abs": 0.203125
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08077384,
+              "nrmse": 1.84e-05,
+              "snr_db": 94.7023,
+              "cosine": 1.0,
+              "max_abs": 0.75
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+      "tensor_key": "blocks.0.attn.out_proj.weight",
+      "quant_type": "Q4_0",
+      "shape_NK": [
+        5376,
+        7168
+      ],
+      "source_tensor_sha256": "4ba8b55ff06f7b6186b3425519a148bd61c60f8de17cd70749bfaaa67c4b7a4d",
+      "compressed_weight_bytes": 21676032,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 5376,
+          "K": 7168,
+          "operations": 369937612800,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 27.170740127563477,
+            "b_median_ms": 11.648130893707275,
+            "b_over_a": 0.42870127346626,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 27.095096588134766
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 11.643205642700195
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 11.458335876464844
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 27.246383666992188
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 11.80876636505127
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 26.87848472595215
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 27.59416389465332
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 11.653056144714355
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 2.3326266141327494,
+          "candidate_tops": 31.75939695181938,
+          "activation_quantizer": {
+            "median_ms": 0.4036000072956085,
+            "samples_ms": [
+              0.4134500026702881,
+              0.4031209945678711,
+              0.40459999442100525,
+              0.4034000039100647,
+              0.40380001068115234,
+              0.40292099118232727,
+              0.4036000072956085
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 146227200,
+            "output_bytes": 103219200,
+            "temporary_peak_bytes_including_activation_q8": 43008000
+          },
+          "activation_q8_payload_bytes": 43008000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 14.754452228546143,
+            "b_median_ms": 11.62894582748413,
+            "b_over_a": 0.7881652024319178,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 14.746756553649902
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 11.614295959472656
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 11.508585929870605
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 14.762147903442383
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 11.643595695495605
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 14.649006843566895
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 14.9258394241333
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 11.807536125183105
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.2687695383080309
+        },
+        {
+          "M": 16200,
+          "N": 5376,
+          "K": 7168,
+          "operations": 1248539443200,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 71.58869552612305,
+            "b_median_ms": 37.7506160736084,
+            "b_over_a": 0.5273264975170978,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 71.86835479736328
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 37.806358337402344
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 36.98453903198242
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 72.21817016601562
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 37.69487380981445
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 71.30903625488281
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 71.2112045288086
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 37.945953369140625
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.8963583372132298,
+          "candidate_tops": 33.07335278358169,
+          "activation_quantizer": {
+            "median_ms": 1.3742899894714355,
+            "samples_ms": [
+              1.3679499626159668,
+              1.370110034942627,
+              1.3697309494018555,
+              1.3770209550857544,
+              1.3742899894714355,
+              1.376850962638855,
+              1.3800909519195557
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 493516800,
+            "output_bytes": 348364800,
+            "temporary_peak_bytes_including_activation_q8": 145152000
+          },
+          "activation_q8_payload_bytes": 145152000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 41.44970512390137,
+            "b_median_ms": 37.57368850708008,
+            "b_over_a": 0.9064886805530917,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 40.810630798339844
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 37.46460723876953
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 37.09130096435547
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 41.86539840698242
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 37.77190017700195
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 41.63908004760742
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 41.26033020019531
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 37.682769775390625
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.103157735394834
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08962439,
+              "nrmse": 0.00534688,
+              "snr_db": 45.438,
+              "cosine": 0.99998571,
+              "max_abs": 0.64636993
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 4.89e-06,
+              "nrmse": 2.9e-07,
+              "snr_db": 130.6933,
+              "cosine": 1.0,
+              "max_abs": 7.629e-05
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08962439,
+              "nrmse": 0.00534688,
+              "snr_db": 45.438,
+              "cosine": 0.99998571,
+              "max_abs": 0.64636993
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 359.15264892578125,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.51872815,
+              "nrmse": 0.01090731,
+              "snr_db": 39.2456,
+              "cosine": 0.99994052,
+              "max_abs": 7.91698074
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 1.815e-05,
+              "nrmse": 3.8e-07,
+              "snr_db": 128.3671,
+              "cosine": 1.0,
+              "max_abs": 0.00061035
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.51872815,
+              "nrmse": 0.01090731,
+              "snr_db": 39.2456,
+              "cosine": 0.99994052,
+              "max_abs": 7.9169426
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 6.103515625e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29223848,
+              "nrmse": 0.00022337,
+              "snr_db": 73.0194,
+              "cosine": 0.99999998,
+              "max_abs": 15.484375
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00046887,
+              "nrmse": 3.6e-07,
+              "snr_db": 128.9131,
+              "cosine": 1.0,
+              "max_abs": 0.0390625
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29224206,
+              "nrmse": 0.00022338,
+              "snr_db": 73.0193,
+              "cosine": 0.99999998,
+              "max_abs": 15.48828125
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08975525,
+              "nrmse": 1.245e-05,
+              "snr_db": 98.096,
+              "cosine": 1.0,
+              "max_abs": 1.046875
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00264779,
+              "nrmse": 3.7e-07,
+              "snr_db": 128.6996,
+              "cosine": 1.0,
+              "max_abs": 0.25
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08971865,
+              "nrmse": 1.245e-05,
+              "snr_db": 98.0996,
+              "cosine": 1.0,
+              "max_abs": 0.984375
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "real_h3_v": {
+            "rows": 1024,
+            "activation_abs_max": 29.266450881958008,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.09592148,
+              "nrmse": 0.00532784,
+              "snr_db": 45.469,
+              "cosine": 0.99998581,
+              "max_abs": 0.81768799
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 5.22e-06,
+              "nrmse": 2.9e-07,
+              "snr_db": 130.7607,
+              "cosine": 1.0,
+              "max_abs": 9.537e-05
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.09592148,
+              "nrmse": 0.00532784,
+              "snr_db": 45.469,
+              "cosine": 0.99998581,
+              "max_abs": 0.81771851
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+      "tensor_key": "blocks.0.mlp.fc1.weight",
+      "quant_type": "Q4_0",
+      "shape_NK": [
+        28672,
+        5376
+      ],
+      "source_tensor_sha256": "94d79ff400f2da04d50f3da5b3b76e0512f6896f98a938df50d7a9e1b5833b1c",
+      "compressed_weight_bytes": 86704128,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 28672,
+          "K": 5376,
+          "operations": 1479750451200,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 79.334716796875,
+            "b_median_ms": 40.09346389770508,
+            "b_over_a": 0.5053709840593313,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 79.43113708496094
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 40.0706787109375
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 39.828941345214844
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 79.46585083007812
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 40.116249084472656
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 79.23829650878906
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 79.23127746582031
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 40.222900390625
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.978744390838629,
+          "candidate_tops": 36.907523255547396,
+          "activation_quantizer": {
+            "median_ms": 0.2529599964618683,
+            "samples_ms": [
+              0.2601499855518341,
+              0.2573300004005432,
+              0.2529599964618683,
+              0.25255998969078064,
+              0.2531200051307678,
+              0.2527199983596802,
+              0.25196000933647156
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 583806976,
+            "output_bytes": 550502400,
+            "temporary_peak_bytes_including_activation_q8": 33304576
+          },
+          "activation_q8_payload_bytes": 32256000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 47.84515380859375,
+            "b_median_ms": 40.5713005065918,
+            "b_over_a": 0.8479709495531927,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 47.801185607910156
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 40.648799896240234
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 40.716129302978516
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 47.889122009277344
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 40.49380111694336
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 47.75570297241211
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 48.205902099609375
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 40.41390609741211
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.179285682518857
+        },
+        {
+          "M": 16200,
+          "N": 28672,
+          "K": 5376,
+          "operations": 4994157772800,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 250.91925048828125,
+            "b_median_ms": 135.08525848388672,
+            "b_over_a": 0.5383614777304447,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 250.56495666503906
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 135.2519989013672
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 134.91851806640625
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 251.27354431152344
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 134.34393310546875
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 253.0009002685547
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 250.18414306640625
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 135.89382934570312
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.8574880287045643,
+          "candidate_tops": 36.970412825583885,
+          "activation_quantizer": {
+            "median_ms": 1.0454399585723877,
+            "samples_ms": [
+              1.051069974899292,
+              1.0446300506591797,
+              1.0415199995040894,
+              1.0422810316085815,
+              1.0585500001907349,
+              1.049800992012024,
+              1.0454399585723877
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 1966940672,
+            "output_bytes": 1857945600,
+            "temporary_peak_bytes_including_activation_q8": 108995072
+          },
+          "activation_q8_payload_bytes": 108864000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 214.72552490234375,
+            "b_median_ms": 135.29235076904297,
+            "b_over_a": 0.6300711144172233,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 215.03323364257812
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 134.3978271484375
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 135.37307739257812
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 215.018798828125
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 135.2116241455078
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 214.4322509765625
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 214.16835021972656
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 136.67361450195312
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.5871224328779743
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12566473,
+              "nrmse": 0.0053469,
+              "snr_db": 45.438,
+              "cosine": 0.99998571,
+              "max_abs": 0.89936924
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 5.96e-06,
+              "nrmse": 2.5e-07,
+              "snr_db": 131.9243,
+              "cosine": 1.0,
+              "max_abs": 0.00010681
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12566473,
+              "nrmse": 0.0053469,
+              "snr_db": 45.438,
+              "cosine": 0.99998571,
+              "max_abs": 0.89937592
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 373.6929626464844,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.73953214,
+              "nrmse": 0.01077898,
+              "snr_db": 39.3484,
+              "cosine": 0.99994191,
+              "max_abs": 6.82982254
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 2.268e-05,
+              "nrmse": 3.3e-07,
+              "snr_db": 129.6152,
+              "cosine": 1.0,
+              "max_abs": 0.00045776
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.73953214,
+              "nrmse": 0.01077898,
+              "snr_db": 39.3484,
+              "cosine": 0.99994191,
+              "max_abs": 6.82981873
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.0517578125e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29461508,
+              "nrmse": 0.00023102,
+              "snr_db": 72.727,
+              "cosine": 0.99999997,
+              "max_abs": 11.72631836
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00042414,
+              "nrmse": 3.3e-07,
+              "snr_db": 129.5619,
+              "cosine": 1.0,
+              "max_abs": 0.04296875
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29461557,
+              "nrmse": 0.00023102,
+              "snr_db": 72.727,
+              "cosine": 0.99999997,
+              "max_abs": 11.7253418
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12601665,
+              "nrmse": 1.769e-05,
+              "snr_db": 95.0453,
+              "cosine": 1.0,
+              "max_abs": 0.96875
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.0023045,
+              "nrmse": 3.2e-07,
+              "snr_db": 129.8023,
+              "cosine": 1.0,
+              "max_abs": 0.1875
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12599556,
+              "nrmse": 1.769e-05,
+              "snr_db": 95.0468,
+              "cosine": 1.0,
+              "max_abs": 0.921875
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "minimax_h3_fl2va_pruned_fp8_Q4_0.gguf",
+      "tensor_key": "blocks.0.mlp.fc2.weight",
+      "quant_type": "Q4_0",
+      "shape_NK": [
+        5376,
+        14336
+      ],
+      "source_tensor_sha256": "3fd6a9de48c067d2db69a1a1df69ea73502de6c19cd4d663a06fd6687e848597",
+      "compressed_weight_bytes": 43352064,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 5376,
+          "K": 14336,
+          "operations": 739875225600,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 41.65380859375,
+            "b_median_ms": 24.273883819580078,
+            "b_over_a": 0.5827530456175929,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 42.28215408325195
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 24.414220809936523
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 23.613388061523438
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 40.93815612792969
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 24.33812713623047
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 42.85127639770508
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 41.02546310424805
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 24.209640502929688
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.7159927477345314,
+          "candidate_tops": 30.48029854222147,
+          "activation_quantizer": {
+            "median_ms": 0.8098599910736084,
+            "samples_ms": [
+              0.8108099699020386,
+              0.8097509741783142,
+              0.8098300099372864,
+              0.8098599910736084,
+              0.8079609870910645,
+              0.8115999698638916,
+              0.8134499788284302
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 189235200,
+            "output_bytes": 103219200,
+            "temporary_peak_bytes_including_activation_q8": 86016000
+          },
+          "activation_q8_payload_bytes": 86016000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 35.49983215332031,
+            "b_median_ms": 23.81388568878174,
+            "b_over_a": 0.6708168530468507,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 35.136993408203125
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 23.72882080078125
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 23.499500274658203
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 35.402313232421875
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 23.898950576782227
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 35.59735107421875
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 35.602745056152344
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 23.911279678344727
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.4907198521593474
+        },
+        {
+          "M": 16200,
+          "N": 5376,
+          "K": 14336,
+          "operations": 2497078886400,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 131.03404235839844,
+            "b_median_ms": 77.04358291625977,
+            "b_over_a": 0.587966161537882,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 132.8183135986328
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 76.15979766845703
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 77.52803802490234
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 128.79432678222656
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 76.55912780761719
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 129.24977111816406
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 133.032958984375
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 78.03288269042969
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.700778149178524,
+          "candidate_tops": 32.41125077365789,
+          "activation_quantizer": {
+            "median_ms": 2.7863309383392334,
+            "samples_ms": [
+              2.7631309032440186,
+              2.771040916442871,
+              2.780111074447632,
+              2.7863309383392334,
+              2.79767107963562,
+              2.8083109855651855,
+              2.816840887069702
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 638668800,
+            "output_bytes": 348364800,
+            "temporary_peak_bytes_including_activation_q8": 290304000
+          },
+          "activation_q8_payload_bytes": 290304000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 89.78091430664062,
+            "b_median_ms": 76.1922836303711,
+            "b_over_a": 0.8486467777565899,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 90.62744140625
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 75.92212677001953
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 76.17232513427734
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 89.03034210205078
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 76.21224212646484
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 90.27596282958984
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 89.2858657836914
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 77.75802612304688
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.1783465467735759
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22673436,
+              "nrmse": 0.00534742,
+              "snr_db": 45.4371,
+              "cosine": 0.9999857,
+              "max_abs": 1.44766998
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 1.701e-05,
+              "nrmse": 4e-07,
+              "snr_db": 127.9354,
+              "cosine": 1.0,
+              "max_abs": 0.00024414
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22673437,
+              "nrmse": 0.00534742,
+              "snr_db": 45.4371,
+              "cosine": 0.9999857,
+              "max_abs": 1.44770432
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 347.3125915527344,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.82593335,
+              "nrmse": 0.0106582,
+              "snr_db": 39.4463,
+              "cosine": 0.99994321,
+              "max_abs": 6.41625786
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 3.972e-05,
+              "nrmse": 5.1e-07,
+              "snr_db": 125.8052,
+              "cosine": 1.0,
+              "max_abs": 0.00073242
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.82593337,
+              "nrmse": 0.0106582,
+              "snr_db": 39.4463,
+              "cosine": 0.99994321,
+              "max_abs": 6.41625118
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.0517578125e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.32723347,
+              "nrmse": 0.00023105,
+              "snr_db": 72.7259,
+              "cosine": 0.99999997,
+              "max_abs": 8.90234375
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00072393,
+              "nrmse": 5.1e-07,
+              "snr_db": 125.8291,
+              "cosine": 1.0,
+              "max_abs": 0.05859375
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.32723038,
+              "nrmse": 0.00023105,
+              "snr_db": 72.7259,
+              "cosine": 0.99999997,
+              "max_abs": 8.90478516
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22689685,
+              "nrmse": 2.952e-05,
+              "snr_db": 90.5979,
+              "cosine": 1.0,
+              "max_abs": 1.18345642
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00401205,
+              "nrmse": 5.2e-07,
+              "snr_db": 125.6472,
+              "cosine": 1.0,
+              "max_abs": 0.28125
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22686561,
+              "nrmse": 2.952e-05,
+              "snr_db": 90.5991,
+              "cosine": 1.0,
+              "max_abs": 1.18349457
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+      "tensor_key": "blocks.0.attn.qkv_proj.weight",
+      "quant_type": "Q5_K",
+      "shape_NK": [
+        21504,
+        5376
+      ],
+      "source_tensor_sha256": "7c8a5e9008d070a11a54e44623bc6a37845ff24fcadb89a6c8bf2d13f3942ffe",
+      "compressed_weight_bytes": 79478784,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 21504,
+          "K": 5376,
+          "operations": 1109812838400,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 62.55655097961426,
+            "b_median_ms": 35.54909133911133,
+            "b_over_a": 0.5682712806640501,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 62.55799102783203
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 35.82460021972656
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 35.15380096435547
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 62.641361236572266
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 35.48701095581055
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 62.555110931396484
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 62.42604064941406
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 35.61117172241211
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.7597229246416535,
+          "candidate_tops": 31.219161913682367,
+          "activation_quantizer": {
+            "median_ms": 0.24908000230789185,
+            "samples_ms": [
+              0.25665000081062317,
+              0.25044000148773193,
+              0.2502000033855438,
+              0.2478799968957901,
+              0.24748100340366364,
+              0.24823999404907227,
+              0.24908000230789185
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 445394944,
+            "output_bytes": 412876800,
+            "temporary_peak_bytes_including_activation_q8": 32518144
+          },
+          "activation_q8_payload_bytes": 32256000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 57.78883934020996,
+            "b_median_ms": 35.21426200866699,
+            "b_over_a": 0.6093609494621673,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 57.69506072998047
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 35.32391357421875
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 35.104610443115234
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 57.57341766357422
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 35.39247131347656
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 57.93033981323242
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 57.88261795043945
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 34.83993911743164
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.6410634795068793
+        },
+        {
+          "M": 16200,
+          "N": 21504,
+          "K": 5376,
+          "operations": 3745618329600,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 191.2564468383789,
+            "b_median_ms": 120.63675308227539,
+            "b_over_a": 0.6307591460392411,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 191.0928955078125
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 120.60948181152344
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 119.83380889892578
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 191.53775024414062
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 120.66402435302734
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 191.4199981689453
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 190.8861846923828
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 122.87276458740234
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.5853912008717628,
+          "candidate_tops": 31.048732943313333,
+          "activation_quantizer": {
+            "median_ms": 1.0459599494934082,
+            "samples_ms": [
+              1.0502899885177612,
+              1.0459599494934082,
+              1.0446399450302124,
+              1.044319987297058,
+              1.045361042022705,
+              1.0700600147247314,
+              1.058899998664856
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 1502323200,
+            "output_bytes": 1393459200,
+            "temporary_peak_bytes_including_activation_q8": 108864000
+          },
+          "activation_q8_payload_bytes": 108864000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 179.3457489013672,
+            "b_median_ms": 120.07339859008789,
+            "b_over_a": 0.6695079159981837,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 178.9156494140625
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 120.078125
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 120.4388656616211
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 179.203857421875
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 120.02886199951172
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 179.48764038085938
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 179.86209106445312
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 120.06867218017578
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.4936343187355425
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08051457,
+              "nrmse": 0.00535009,
+              "snr_db": 45.4328,
+              "cosine": 0.99998569,
+              "max_abs": 0.75576782
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 9.84e-06,
+              "nrmse": 6.5e-07,
+              "snr_db": 123.6928,
+              "cosine": 1.0,
+              "max_abs": 0.00019073
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08051457,
+              "nrmse": 0.00535009,
+              "snr_db": 45.4328,
+              "cosine": 0.99998569,
+              "max_abs": 0.75579262
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 373.6929626464844,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.47301943,
+              "nrmse": 0.01055208,
+              "snr_db": 39.5332,
+              "cosine": 0.99994433,
+              "max_abs": 5.13986969
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 3.793e-05,
+              "nrmse": 8.5e-07,
+              "snr_db": 121.4512,
+              "cosine": 1.0,
+              "max_abs": 0.0012207
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.47301944,
+              "nrmse": 0.01055208,
+              "snr_db": 39.5332,
+              "cosine": 0.99994433,
+              "max_abs": 5.13974762
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.0517578125e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.18485057,
+              "nrmse": 0.00019998,
+              "snr_db": 73.9802,
+              "cosine": 0.99999998,
+              "max_abs": 8.08135986
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00072383,
+              "nrmse": 7.8e-07,
+              "snr_db": 122.1239,
+              "cosine": 1.0,
+              "max_abs": 0.0703125
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.18484552,
+              "nrmse": 0.00019998,
+              "snr_db": 73.9804,
+              "cosine": 0.99999998,
+              "max_abs": 8.07568359
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08084256,
+              "nrmse": 1.813e-05,
+              "snr_db": 94.8335,
+              "cosine": 1.0,
+              "max_abs": 0.765625
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.01942573,
+              "nrmse": 4.36e-06,
+              "snr_db": 107.2188,
+              "cosine": 1.0,
+              "max_abs": 1.89453125
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08303546,
+              "nrmse": 1.862e-05,
+              "snr_db": 94.601,
+              "cosine": 1.0,
+              "max_abs": 1.9765625
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+      "tensor_key": "blocks.0.attn.out_proj.weight",
+      "quant_type": "Q5_K",
+      "shape_NK": [
+        5376,
+        7168
+      ],
+      "source_tensor_sha256": "b0352556073041d2589c84f65ab2d75a9c7c57d077014c83a1c852c2d19ab69e",
+      "compressed_weight_bytes": 26492928,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 5376,
+          "K": 7168,
+          "operations": 369937612800,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 27.96205234527588,
+            "b_median_ms": 14.389528751373291,
+            "b_over_a": 0.5146091772410392,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 28.306947708129883
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 14.22801399230957
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 13.891504287719727
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 27.88812828063965
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 14.551043510437012
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 27.507068634033203
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 28.03597640991211
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 14.603493690490723
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.9432222436476434,
+          "candidate_tops": 25.708806674068068,
+          "activation_quantizer": {
+            "median_ms": 0.415910005569458,
+            "samples_ms": [
+              0.4327000081539154,
+              0.4146200120449066,
+              0.415910005569458,
+              0.40797001123428345,
+              0.4176499843597412,
+              0.4196600019931793,
+              0.4135400056838989
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 146227200,
+            "output_bytes": 103219200,
+            "temporary_peak_bytes_including_activation_q8": 43008000
+          },
+          "activation_q8_payload_bytes": 43008000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 15.506409168243408,
+            "b_median_ms": 14.45418405532837,
+            "b_over_a": 0.9321425675345933,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 15.449974060058594
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 14.402483940124512
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 14.098592758178711
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 15.562844276428223
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 14.552973747253418
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 15.239664077758789
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 15.673653602600098
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 14.505884170532227
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.0727972681742037
+        },
+        {
+          "M": 16200,
+          "N": 5376,
+          "K": 7168,
+          "operations": 1248539443200,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 71.76694107055664,
+            "b_median_ms": 46.62627601623535,
+            "b_over_a": 0.649690168212623,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 71.62665557861328
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 46.61427307128906
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 46.111663818359375
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 71.67247009277344
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 46.63827896118164
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 71.86141204833984
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 72.70671081542969
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 46.687530517578125
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.5391952178545691,
+          "candidate_tops": 26.7775930199799,
+          "activation_quantizer": {
+            "median_ms": 1.3763699531555176,
+            "samples_ms": [
+              1.3816800117492676,
+              1.3733099699020386,
+              1.3763699531555176,
+              1.3727610111236572,
+              1.37391996383667,
+              1.3868399858474731,
+              1.382161021232605
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 493516800,
+            "output_bytes": 348364800,
+            "temporary_peak_bytes_including_activation_q8": 145152000
+          },
+          "activation_q8_payload_bytes": 145152000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 42.03985404968262,
+            "b_median_ms": 46.82169723510742,
+            "b_over_a": 1.113745475418959,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 41.878807067871094
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 47.10341262817383
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 46.0579719543457
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 42.20090103149414
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 47.092952728271484
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 41.717769622802734
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 42.79256057739258
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 46.55044174194336
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 0.8978712121131883
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08954179,
+              "nrmse": 0.00534731,
+              "snr_db": 45.4373,
+              "cosine": 0.9999857,
+              "max_abs": 0.66304016
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 1.21e-05,
+              "nrmse": 7.2e-07,
+              "snr_db": 122.8244,
+              "cosine": 1.0,
+              "max_abs": 0.00016785
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08954179,
+              "nrmse": 0.00534731,
+              "snr_db": 45.4373,
+              "cosine": 0.9999857,
+              "max_abs": 0.66305351
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 359.15264892578125,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.51827558,
+              "nrmse": 0.0109219,
+              "snr_db": 39.234,
+              "cosine": 0.99994036,
+              "max_abs": 8.27986336
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 4.602e-05,
+              "nrmse": 9.7e-07,
+              "snr_db": 120.2666,
+              "cosine": 1.0,
+              "max_abs": 0.0010376
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.51827557,
+              "nrmse": 0.0109219,
+              "snr_db": 39.234,
+              "cosine": 0.99994036,
+              "max_abs": 8.27962303
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 6.103515625e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29270532,
+              "nrmse": 0.00022434,
+              "snr_db": 72.982,
+              "cosine": 0.99999997,
+              "max_abs": 15.68359375
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00104461,
+              "nrmse": 8e-07,
+              "snr_db": 121.9315,
+              "cosine": 1.0,
+              "max_abs": 0.11328125
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.2926988,
+              "nrmse": 0.00022433,
+              "snr_db": 72.9822,
+              "cosine": 0.99999997,
+              "max_abs": 15.796875
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.08989866,
+              "nrmse": 1.228e-05,
+              "snr_db": 98.2127,
+              "cosine": 1.0,
+              "max_abs": 2.125
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.02445842,
+              "nrmse": 3.34e-06,
+              "snr_db": 109.5192,
+              "cosine": 1.0,
+              "max_abs": 1.359375
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.09294186,
+              "nrmse": 1.27e-05,
+              "snr_db": 97.9235,
+              "cosine": 1.0,
+              "max_abs": 1.8125
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "real_h3_v": {
+            "rows": 1024,
+            "activation_abs_max": 29.266450881958008,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.09582976,
+              "nrmse": 0.00532808,
+              "snr_db": 45.4686,
+              "cosine": 0.99998581,
+              "max_abs": 0.82643127
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 1.47e-05,
+              "nrmse": 8.2e-07,
+              "snr_db": 121.7508,
+              "cosine": 1.0,
+              "max_abs": 0.00027466
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.09582976,
+              "nrmse": 0.00532808,
+              "snr_db": 45.4686,
+              "cosine": 0.99998581,
+              "max_abs": 0.82652283
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+      "tensor_key": "blocks.0.mlp.fc1.weight",
+      "quant_type": "Q5_K",
+      "shape_NK": [
+        28672,
+        5376
+      ],
+      "source_tensor_sha256": "94e03194285d6b6b878d6074fbee343695ddc28e2a3d12d9bbe5bc0bc4c99723",
+      "compressed_weight_bytes": 105971712,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 28672,
+          "K": 5376,
+          "operations": 1479750451200,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 83.76829147338867,
+            "b_median_ms": 47.16025161743164,
+            "b_over_a": 0.5629845229971463,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 83.86094665527344
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 46.8248405456543
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 46.981441497802734
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 84.0597152709961
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 47.80369186401367
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 83.6756362915039
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 83.61868286132812
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 47.33906173706055
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.7762477637508143,
+          "candidate_tops": 31.37706862134396,
+          "activation_quantizer": {
+            "median_ms": 0.2560800015926361,
+            "samples_ms": [
+              0.2776399850845337,
+              0.28251001238822937,
+              0.2724800109863281,
+              0.2560800015926361,
+              0.25231999158859253,
+              0.2520799934864044,
+              0.25383999943733215
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 583806976,
+            "output_bytes": 550502400,
+            "temporary_peak_bytes_including_activation_q8": 33304576
+          },
+          "activation_q8_payload_bytes": 32256000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 52.17567253112793,
+            "b_median_ms": 47.94565200805664,
+            "b_over_a": 0.9189273406960368,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 52.191192626953125
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 48.18082046508789
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 46.89365005493164
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 52.160152435302734
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 47.960853576660156
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 52.066673278808594
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 52.25337219238281
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 47.930450439453125
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.0882253206685037
+        },
+        {
+          "M": 16200,
+          "N": 28672,
+          "K": 5376,
+          "operations": 4994157772800,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 255.19254302978516,
+            "b_median_ms": 161.03563690185547,
+            "b_over_a": 0.6310358249106831,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 255.0604705810547
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 160.8424835205078
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 161.0166015625
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 255.1752166748047
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 161.76107788085938
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 255.20986938476562
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 255.57827758789062
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 161.05467224121094
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.5846960830497065,
+          "candidate_tops": 31.01274891000513,
+          "activation_quantizer": {
+            "median_ms": 1.0667699575424194,
+            "samples_ms": [
+              1.0710999965667725,
+              1.0667699575424194,
+              1.0643600225448608,
+              1.0677800178527832,
+              1.0515199899673462,
+              1.0501810312271118,
+              1.0705699920654297
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 1966940672,
+            "output_bytes": 1857945600,
+            "temporary_peak_bytes_including_activation_q8": 108995072
+          },
+          "activation_q8_payload_bytes": 108864000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 220.228759765625,
+            "b_median_ms": 160.81346130371094,
+            "b_over_a": 0.7302109927643153,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 220.14291381835938
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 161.94174194335938
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 160.33135986328125
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 221.0084991455078
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 161.29556274414062
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 220.31460571289062
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 219.49676513671875
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 159.8087158203125
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.3694671949738264
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.1257424,
+              "nrmse": 0.00534743,
+              "snr_db": 45.4371,
+              "cosine": 0.9999857,
+              "max_abs": 0.93205261
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 1.511e-05,
+              "nrmse": 6.4e-07,
+              "snr_db": 123.8431,
+              "cosine": 1.0,
+              "max_abs": 0.00026703
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12574239,
+              "nrmse": 0.00534743,
+              "snr_db": 45.4371,
+              "cosine": 0.9999857,
+              "max_abs": 0.93205452
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 373.6929626464844,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.74000234,
+              "nrmse": 0.01078727,
+              "snr_db": 39.3418,
+              "cosine": 0.99994182,
+              "max_abs": 6.86069107
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 5.788e-05,
+              "nrmse": 8.4e-07,
+              "snr_db": 121.4767,
+              "cosine": 1.0,
+              "max_abs": 0.00115967
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.74000232,
+              "nrmse": 0.01078727,
+              "snr_db": 39.3418,
+              "cosine": 0.99994182,
+              "max_abs": 6.86062622
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.0517578125e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29507904,
+              "nrmse": 0.00023163,
+              "snr_db": 72.7039,
+              "cosine": 0.99999997,
+              "max_abs": 11.25195312
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00111141,
+              "nrmse": 8.7e-07,
+              "snr_db": 121.1852,
+              "cosine": 1.0,
+              "max_abs": 0.078125
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.29508004,
+              "nrmse": 0.00023164,
+              "snr_db": 72.7039,
+              "cosine": 0.99999997,
+              "max_abs": 11.25341797
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12621009,
+              "nrmse": 1.744e-05,
+              "snr_db": 95.1699,
+              "cosine": 1.0,
+              "max_abs": 0.93205261
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.03079925,
+              "nrmse": 4.26e-06,
+              "snr_db": 107.421,
+              "cosine": 1.0,
+              "max_abs": 2.3515625
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.12971702,
+              "nrmse": 1.792e-05,
+              "snr_db": 94.9319,
+              "cosine": 1.0,
+              "max_abs": 2.609375
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.814697265625e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    },
+    {
+      "checkpoint_name": "MiniMax-H3-FL2VA-Pruned-Q5_K_M.gguf",
+      "tensor_key": "blocks.0.mlp.fc2.weight",
+      "quant_type": "Q5_K",
+      "shape_NK": [
+        5376,
+        14336
+      ],
+      "source_tensor_sha256": "bac2813270ffde39205ac8d61a102e286964b7e19135b9d89b81ea2c4989c43b",
+      "compressed_weight_bytes": 52985856,
+      "timings": [
+        {
+          "M": 4800,
+          "N": 5376,
+          "K": 14336,
+          "operations": 739875225600,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 43.13498115539551,
+            "b_median_ms": 29.985974311828613,
+            "b_over_a": 0.6951660464114481,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 42.98817443847656
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 30.746915817260742
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 29.508764266967773
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 45.148895263671875
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 30.097003936767578
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 42.78278732299805
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 43.28178787231445
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 29.87494468688965
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.4385052393771973,
+          "candidate_tops": 24.674043201195577,
+          "activation_quantizer": {
+            "median_ms": 0.8039600253105164,
+            "samples_ms": [
+              0.8064299821853638,
+              0.796239972114563,
+              0.8008800148963928,
+              0.8039600253105164,
+              0.803600013256073,
+              0.8256310224533081,
+              0.8138200044631958
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 189235200,
+            "output_bytes": 103219200,
+            "temporary_peak_bytes_including_activation_q8": 86016000
+          },
+          "activation_q8_payload_bytes": 86016000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 38.10679054260254,
+            "b_median_ms": 29.540029525756836,
+            "b_over_a": 0.7751906971208122,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 37.30515670776367
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 29.984655380249023
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 29.286115646362305
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 38.15559768676758
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 29.39918327331543
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 38.0579833984375
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 38.202274322509766
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 29.680875778198242
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 1.2900051609419039
+        },
+        {
+          "M": 16200,
+          "N": 5376,
+          "K": 14336,
+          "operations": 2497078886400,
+          "candidate_output_dtype": "float32",
+          "fp32_ABBA": {
+            "a_median_ms": 132.27130889892578,
+            "b_median_ms": 97.13650512695312,
+            "b_over_a": 0.7343732056146759,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 132.126953125
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 97.0931167602539
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 97.40645599365234
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 134.77015686035156
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 97.17989349365234
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 132.41566467285156
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 131.76446533203125
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 97.080810546875
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "speedup_vs_fp32": 1.361705454875621,
+          "candidate_tops": 25.7069047639343,
+          "activation_quantizer": {
+            "median_ms": 2.799971103668213,
+            "samples_ms": [
+              2.7570300102233887,
+              2.787060022354126,
+              2.7912099361419678,
+              2.799971103668213,
+              2.8030800819396973,
+              2.8110408782958984,
+              2.8193199634552
+            ]
+          },
+          "peak": {
+            "delta_peak_bytes": 638668800,
+            "output_bytes": 348364800,
+            "temporary_peak_bytes_including_activation_q8": 290304000
+          },
+          "activation_q8_payload_bytes": 290304000,
+          "full_dequant_weight_buffer_bytes": 0,
+          "weight_buffer_evidence": "API retains raw packed weight; no unpacked full-weight allocation. Peak includes activation quantization and output allocator rounding.",
+          "fp16_ABBA": {
+            "a_median_ms": 92.77532196044922,
+            "b_median_ms": 96.98612976074219,
+            "b_over_a": 1.0453871537313346,
+            "raw": [
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 93.63176727294922
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 96.9098129272461
+              },
+              {
+                "block": 0,
+                "arm": "B",
+                "ms": 97.2376708984375
+              },
+              {
+                "block": 0,
+                "arm": "A",
+                "ms": 93.241943359375
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 97.06244659423828
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 92.30870056152344
+              },
+              {
+                "block": 1,
+                "arm": "A",
+                "ms": 91.56343078613281
+              },
+              {
+                "block": 1,
+                "arm": "B",
+                "ms": 96.87995147705078
+              }
+            ],
+            "rounds": 2,
+            "iterations": 1,
+            "warmup": 2
+          },
+          "fp16_reference_output_dtype": "float16",
+          "speedup_vs_fp16": 0.956583402073258
+        }
+      ],
+      "accuracy": {
+        "parser_max_abs_vs_eager_fp32": 0.0,
+        "regimes": {
+          "normal": {
+            "rows": 1024,
+            "activation_abs_max": 13.712756156921387,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22680816,
+              "nrmse": 0.00534749,
+              "snr_db": 45.437,
+              "cosine": 0.9999857,
+              "max_abs": 1.50824738
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 4.379e-05,
+              "nrmse": 1.03e-06,
+              "snr_db": 119.7219,
+              "cosine": 1.0,
+              "max_abs": 0.0005455
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22680814,
+              "nrmse": 0.00534749,
+              "snr_db": 45.437,
+              "cosine": 0.9999857,
+              "max_abs": 1.50815582
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "outlier": {
+            "rows": 1024,
+            "activation_abs_max": 347.3125915527344,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.8261628,
+              "nrmse": 0.01066493,
+              "snr_db": 39.4408,
+              "cosine": 0.99994313,
+              "max_abs": 6.48211288
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 8.626e-05,
+              "nrmse": 1.11e-06,
+              "snr_db": 119.0666,
+              "cosine": 1.0,
+              "max_abs": 0.00141144
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.82616279,
+              "nrmse": 0.01066493,
+              "snr_db": 39.4408,
+              "cosine": 0.99994313,
+              "max_abs": 6.48265457
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 3.0517578125e-05,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "isolated_impulse": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.32721043,
+              "nrmse": 0.00023123,
+              "snr_db": 72.719,
+              "cosine": 0.99999997,
+              "max_abs": 9.12573242
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.00198647,
+              "nrmse": 1.4e-06,
+              "snr_db": 117.0539,
+              "cosine": 1.0,
+              "max_abs": 0.08789062
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.32720119,
+              "nrmse": 0.00023123,
+              "snr_db": 72.7193,
+              "cosine": 0.99999997,
+              "max_abs": 9.13183594
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          },
+          "extreme": {
+            "rows": 128,
+            "activation_abs_max": 80000.0,
+            "vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.22703623,
+              "nrmse": 2.902e-05,
+              "snr_db": 90.7461,
+              "cosine": 1.0,
+              "max_abs": 1.19959259
+            },
+            "vs_q8_1_oracle": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.05544239,
+              "nrmse": 7.09e-06,
+              "snr_db": 102.9912,
+              "cosine": 1.0,
+              "max_abs": 3.12890625
+            },
+            "q8_1_oracle_vs_fp32_original": {
+              "finite": true,
+              "nonfinite_elements": 0,
+              "rmse": 0.233501,
+              "nrmse": 2.985e-05,
+              "snr_db": 90.5022,
+              "cosine": 1.0,
+              "max_abs": 3.16015625
+            },
+            "bitwise_repeat": true,
+            "activation_codes_match_oracle": true,
+            "metadata_dtype": "torch.float32",
+            "metadata_max_abs_error": 7.62939453125e-06,
+            "metadata_matches_oracle": true,
+            "accuracy_gate_passed": true
+          }
+        },
+        "accuracy_gate_passed": true,
+        "oracle_note": "Per-32 integer dots are exact; FP32 reduction order differs. Numerical parity and repeated-kernel bitwise determinism are separate gates."
+      }
+    }
+  ],
+  "note": "Real checkpoint layer replay. Activation timing inputs are seeded synthetic; real H3 V is a separate accuracy regime. This is not full-model E2E.",
+  "elapsed_wall_s": 38.55673940401175,
+  "binaries_unchanged": true,
+  "all_accuracy_gates_passed": true
+}

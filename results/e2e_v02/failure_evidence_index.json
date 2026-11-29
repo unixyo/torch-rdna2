@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T06:48:15.914460+00:00",
+  "artifact_boundary": "Metadata-only failure evidence. The four original failure JSON files remain unchanged locally and are excluded from the git distribution because their automatic runtime tracebacks echo external implementation lines. Operator/provenance traces without source-line echoes remain included.",
+  "not_a_legal_determination": true,
+  "failures": [
+    {
+      "raw_path": "results/e2e_v02/h3_capture23/error.json",
+      "raw_sha256": "cccec57669bd0757c1c51b0c3a8f1628f86a1750bcd1d55b189f54d3d8223901",
+      "raw_bytes": 28578,
+      "failure_cause": "Observer failed closed at addcmul while tracing the actual late-step token lineage.",
+      "guard": {
+        "path": "results/runs/h3-capture-v02-frozen23.json",
+        "sha256": "41254267c5fab3e296f0f54c13d5cc61a72ae965c3981f925b27a74d5aba008d",
+        "label": "h3-capture-v02-frozen23",
+        "returncode": 1,
+        "readonly_sandbox": true,
+        "pre": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        },
+        "post": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        }
+      },
+      "raw_retained_locally": true
+    },
+    {
+      "raw_path": "results/e2e_v02/h3_complete/error.json",
+      "raw_sha256": "e758053aa65c83714c9cd55fd918e75fa17a00ab8afd954d09dba3c45bdd79ea",
+      "raw_bytes": 14716,
+      "failure_cause": "SamplerCustomAdvanced classmethod descriptor was wrapped as an ordinary function.",
+      "guard": {
+        "path": "results/runs/h3-complete-v02-frozen02.json",
+        "sha256": "42ddd13fc4752f8be68aeb583bc13ecb0bc6674d95f6d791e57e31c0386bcc2e",
+        "label": "h3-complete-v02-frozen02",
+        "returncode": 1,
+        "readonly_sandbox": true,
+        "pre": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        },
+        "post": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        }
+      },
+      "raw_retained_locally": true
+    },
+    {
+      "raw_path": "results/e2e_v02/h3_complete03/error.json",
+      "raw_sha256": "af47a4b7fbcbcff26017d9beb6ed990c065d6cda4769229dc3968430f745e6c4",
+      "raw_bytes": 15160,
+      "failure_cause": "Sampler result visitor did not handle NodeOutput/NestedTensor output containers.",
+      "guard": {
+        "path": "results/runs/h3-complete-v02-frozen03.json",
+        "sha256": "519236202470805b6fdf896b859cbb60011b50c524c89398f16a348ddf6d43e8",
+        "label": "h3-complete-v02-frozen03",
+        "returncode": 1,
+        "readonly_sandbox": true,
+        "pre": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        },
+        "post": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        }
+      },
+      "raw_retained_locally": true
+    },
+    {
+      "raw_path": "results/e2e_v02/h3_complete04/error.json",
+      "raw_sha256": "f83b9fab64dec5200a8789496ffe49d63e6ed4e7a6e4b7996fc653b6104a6a93",
+      "raw_bytes": 15281,
+      "failure_cause": "Observer selected an incorrect text-encoder root and collided with the GGMLTensor constructor.",
+      "guard": {
+        "path": "results/runs/h3-complete-v02-frozen04.json",
+        "sha256": "5d8bb0f83c9e46eb48bb5cf0223c20a5e649eddefa5bc8bf3f1709581ea32655",
+        "label": "h3-complete-v02-frozen04",
+        "returncode": 1,
+        "readonly_sandbox": true,
+        "pre": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        },
+        "post": {
+          "returncode": 0,
+          "vram_mib": 16.39,
+          "protected_repos_checked": 10,
+          "protected_repo_drift": 0
+        }
+      },
+      "raw_retained_locally": true
+    }
+  ]
+}

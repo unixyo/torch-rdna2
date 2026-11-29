@@ -1,0 +1,15 @@
+{
+  "schema": "torch_rdna2.calibration_source_archive.v03",
+  "executed_source_path": "build/v03_design/calibrate_brick_cdf999.py",
+  "archived_source_path": "scripts/repro/calibrate_brick_cdf999_v03.py",
+  "executed_source_sha256": "ba25ec6885e955e196ddadc94dd422c2fa4c46fd0def1ecf0bb268d9b9a9c420",
+  "archived_source_sha256": "ba25ec6885e955e196ddadc94dd422c2fa4c46fd0def1ecf0bb268d9b9a9c420",
+  "byte_identical": true,
+  "source_bytes": 3242,
+  "result_path": "results/v03_brick_cdf999_calibration.json",
+  "guard_record_path": "results/runs/v03-m2-brick-cdf999-calibration01.json",
+  "original_command_rewritten": false,
+  "gpu_rerun_performed": false,
+  "root_resolution": "Both source locations are two directory levels below the repository root, so Path(__file__).resolve().parents[2] is unchanged.",
+  "note": "The recorded calibration executed the build/v03_design path. The scripts/repro copy preserves its exact source for repository reproduction; it does not change the historical command."
+}

@@ -120,7 +120,7 @@ class TestSparseKernel(unittest.TestCase):
         lut = torch.arange(5, device="cuda", dtype=torch.int32).repeat(2, 1)
         counts = torch.full((2,), 5, device="cuda", dtype=torch.int32)
         a = _raw_sparse_sage(q, k, v, lut, counts, scale=128 ** -0.5)
-        b = torch_rdna2.sage_attention(q, k, v, mode="sage_v3")
+        b = torch_rdna2.sage_attention(q, k, v, mode="sage_v3_legacy")
         c = _raw_sparse_sage(q, k, v, lut, counts, scale=128 ** -0.5)
         self.assertTrue(torch.equal(a, b), "full LUT must preserve Sage v3 arithmetic")
         self.assertTrue(torch.equal(a, c), "sparse kernel must be bitwise deterministic")

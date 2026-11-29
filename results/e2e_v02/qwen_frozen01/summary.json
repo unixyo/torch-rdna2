@@ -1,0 +1,40 @@
+{
+  "pairs": [
+    {
+      "order": [
+        "native",
+        "rdna2",
+        "rdna2",
+        "native"
+      ],
+      "indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "metrics": {
+        "denoise_s": {
+          "reference_median": 19.80597638499603,
+          "rdna2_median": 10.429254437498457,
+          "speedup": 1.8990788367175608
+        },
+        "vae_s": {
+          "reference_median": 2.6283289790007984,
+          "rdna2_median": 0.8711934780003503,
+          "speedup": 3.0169291269645404
+        }
+      }
+    }
+  ],
+  "rgb_bitwise_determinism": {
+    "native": true,
+    "rdna2": true
+  },
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "49b6a7f83fcf68e16fab16603d409287550ac04bce85775405610dbdc053a12a",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "0538f6e0b216bcd2b82a0c984a62e90925c277aa0c398655cdf3f5323c90d158"
+  },
+  "unchanged": true,
+  "all_success": true
+}

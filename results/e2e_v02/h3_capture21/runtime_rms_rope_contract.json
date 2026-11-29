@@ -1,0 +1,8 @@
+{
+  "validated": true,
+  "report": "results/e2e_v02/h3_rms_rope_public_bf16scale_gpu.json",
+  "sha256": "4d7e772aec63340f152ed339e99e1ef518bc7be4f6f09eea91e635160bef1ec3",
+  "schema": "comfy_kitchen::rms_rope_split_half_(Tensor(a0!) q, Tensor(a1!) k, Tensor freqs_cis, Tensor q_scale, Tensor? k_scale=None, float epsilon=9.9999999999999995e-07, SymInt rot_dim=0) -> ()",
+  "comfy_kitchen_version": "0.2.35",
+  "scale_dtype": "torch.bfloat16"
+}

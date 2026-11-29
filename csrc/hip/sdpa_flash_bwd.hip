@@ -155,8 +155,8 @@ __global__ void fa2_fwd_lse_v2(
 ) {
     constexpr int BM = 64, BN = 64;
     constexpr int DC = D / 16;
-    const int qblk = blockIdx.x;
-    const int bh = blockIdx.y;
+    const int qblk = CAUSAL ? static_cast<int>((gridDim.y - 1u) - blockIdx.y) : static_cast<int>(blockIdx.x);
+    const int bh   = CAUSAL ? static_cast<int>(blockIdx.x) : static_cast<int>(blockIdx.y);
     const int tid = threadIdx.x;
     const int ty = tid >> 4;
     const int tx = tid & 15;
@@ -346,8 +346,8 @@ __global__ void fa2_bwd_dkdv_v2(
     constexpr int DC = D / 16;
     const float sm_scale_log2e = sm_scale * 1.4426950408889634f;
 
-    const int kblk = blockIdx.x;
-    const int bh = blockIdx.y;
+    const int kblk = CAUSAL ? static_cast<int>(blockIdx.y) : static_cast<int>(blockIdx.x);
+    const int bh   = CAUSAL ? static_cast<int>(blockIdx.x) : static_cast<int>(blockIdx.y);
     const int tid = threadIdx.x;
     const int ty = tid >> 4;
     const int tx = tid & 15;
@@ -608,8 +608,8 @@ __global__ void fa2_bwd_dq_v2(
     constexpr int DC = D / 16;
     const float sm_scale_log2e = sm_scale * 1.4426950408889634f;
 
-    const int qblk = blockIdx.x;
-    const int bh = blockIdx.y;
+    const int qblk = CAUSAL ? static_cast<int>((gridDim.y - 1u) - blockIdx.y) : static_cast<int>(blockIdx.x);
+    const int bh   = CAUSAL ? static_cast<int>(blockIdx.x) : static_cast<int>(blockIdx.y);
     const int tid = threadIdx.x;
     const int ty = tid >> 4;
     const int tx = tid & 15;
@@ -750,11 +750,12 @@ int fa2_v2_fwd(
     int BH, int NQ, int NK, int D, int causal, float sm_scale, hipStream_t stream
 ) {
     int n_qblk = (NQ + 63) / 64;
+    if (causal && n_qblk > 65535) return -1;
     float sc_log2e = sm_scale * 1.4426950408889634f;
     if (D == 64 && !causal) hipLaunchKernelGGL((fa2_fwd_lse_v2<64, false>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, O, LSE, NQ, NK, sc_log2e);
-    else if (D == 64 && causal) hipLaunchKernelGGL((fa2_fwd_lse_v2<64, true>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, O, LSE, NQ, NK, sc_log2e);
+    else if (D == 64 && causal) hipLaunchKernelGGL((fa2_fwd_lse_v2<64, true>), dim3(BH, n_qblk), dim3(256), 0, stream, Q, K, V, O, LSE, NQ, NK, sc_log2e);
     else if (D == 128 && !causal) hipLaunchKernelGGL((fa2_fwd_lse_v2<128, false>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, O, LSE, NQ, NK, sc_log2e);
-    else if (D == 128 && causal) hipLaunchKernelGGL((fa2_fwd_lse_v2<128, true>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, O, LSE, NQ, NK, sc_log2e);
+    else if (D == 128 && causal) hipLaunchKernelGGL((fa2_fwd_lse_v2<128, true>), dim3(BH, n_qblk), dim3(256), 0, stream, Q, K, V, O, LSE, NQ, NK, sc_log2e);
     else return -1;
     return static_cast<int>(hipGetLastError());
 }
@@ -769,6 +770,7 @@ int fa2_v2_bwd(
     int n_pre = (NQ + 7) / 8;
     int n_qblk = (NQ + 63) / 64;
     int n_kblk = (NK + 63) / 64;
+    if (causal && (n_qblk > 65535 || n_kblk > 65535)) return -1;
     if (D == 64) {
         hipLaunchKernelGGL((fa2_bwd_preprocess_v2<64>), dim3(n_pre, BH), dim3(256), 0, stream, O, dO, Delta, NQ);
         if (!causal) {
@@ -776,9 +778,9 @@ int fa2_v2_bwd(
             else               hipLaunchKernelGGL((fa2_bwd_dkdv_v2<64, false, true>),  dim3(n_kblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
             hipLaunchKernelGGL((fa2_bwd_dq_v2<64, false>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dQ, NQ, NK, sm_scale);
         } else {
-            if (!split_st_dpt) hipLaunchKernelGGL((fa2_bwd_dkdv_v2<64, true, false>), dim3(n_kblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
-            else               hipLaunchKernelGGL((fa2_bwd_dkdv_v2<64, true, true>),  dim3(n_kblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
-            hipLaunchKernelGGL((fa2_bwd_dq_v2<64, true>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dQ, NQ, NK, sm_scale);
+            if (!split_st_dpt) hipLaunchKernelGGL((fa2_bwd_dkdv_v2<64, true, false>), dim3(BH, n_kblk), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
+            else               hipLaunchKernelGGL((fa2_bwd_dkdv_v2<64, true, true>),  dim3(BH, n_kblk), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
+            hipLaunchKernelGGL((fa2_bwd_dq_v2<64, true>), dim3(BH, n_qblk), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dQ, NQ, NK, sm_scale);
         }
     } else if (D == 128) {
         hipLaunchKernelGGL((fa2_bwd_preprocess_v2<128>), dim3(n_pre, BH), dim3(256), 0, stream, O, dO, Delta, NQ);
@@ -787,9 +789,9 @@ int fa2_v2_bwd(
             else               hipLaunchKernelGGL((fa2_bwd_dkdv_v2<128, false, true>),  dim3(n_kblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
             hipLaunchKernelGGL((fa2_bwd_dq_v2<128, false>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dQ, NQ, NK, sm_scale);
         } else {
-            if (!split_st_dpt) hipLaunchKernelGGL((fa2_bwd_dkdv_v2<128, true, false>), dim3(n_kblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
-            else               hipLaunchKernelGGL((fa2_bwd_dkdv_v2<128, true, true>),  dim3(n_kblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
-            hipLaunchKernelGGL((fa2_bwd_dq_v2<128, true>), dim3(n_qblk, BH), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dQ, NQ, NK, sm_scale);
+            if (!split_st_dpt) hipLaunchKernelGGL((fa2_bwd_dkdv_v2<128, true, false>), dim3(BH, n_kblk), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
+            else               hipLaunchKernelGGL((fa2_bwd_dkdv_v2<128, true, true>),  dim3(BH, n_kblk), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dK, dV, NQ, NK, sm_scale);
+            hipLaunchKernelGGL((fa2_bwd_dq_v2<128, true>), dim3(BH, n_qblk), dim3(256), 0, stream, Q, K, V, dO, LSE, Delta, dQ, NQ, NK, sm_scale);
         }
     } else {
         return -1;

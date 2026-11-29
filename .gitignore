@@ -54,6 +54,11 @@ results/e2e_v02/**/user/
 results/e2e_v02/**/temp/
 results/e2e_v02/**/input/
 results/e2e_v02/**/images/
+results/e2e_v03/**/user/
+results/e2e_v03/**/temp/
+results/e2e_v03/**/input/
+results/e2e_v03/**/images/
+results/e2e_v03/**/raw_rgb/
 *.latent
 
 # Internal handoff / coordination docs (never commit to public export)

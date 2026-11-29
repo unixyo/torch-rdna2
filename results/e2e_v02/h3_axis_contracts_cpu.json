@@ -1,0 +1,907 @@
+{
+  "scope": "CPU shape-only API contracts checked against independent NumPy values; no actual model/capture verification",
+  "source_sha256": "b86895edb9607758b1c3a352fefb5c3da10be346d72519a7db2bebd526780368",
+  "cases": [
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": -5,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": -4,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": -3,
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": -2,
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": -1,
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": 0,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": 1,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": 2,
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": 3,
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "dimension": 4,
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "requested_dims": null,
+      "removed_unit_dims": [
+        0,
+        2
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.default"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "requested_dims": 0,
+      "removed_unit_dims": [
+        0
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dim"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "requested_dims": 1,
+      "removed_unit_dims": [],
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dim"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "requested_dims": 2,
+      "removed_unit_dims": [
+        2
+      ],
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dim"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "requested_dims": [
+        0,
+        2
+      ],
+      "removed_unit_dims": [
+        0,
+        2
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dims"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "requested_dims": [
+        -4,
+        -2
+      ],
+      "removed_unit_dims": [
+        0,
+        2
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dims"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": 0,
+      "destination": 3,
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": 3,
+      "destination": 0,
+      "permutation": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": 1,
+      "destination": 2,
+      "permutation": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": -1,
+      "destination": 1,
+      "permutation": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": [
+        0,
+        2
+      ],
+      "destination": [
+        2,
+        0
+      ],
+      "permutation": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.intlist"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": [
+        3,
+        0
+      ],
+      "destination": [
+        1,
+        2
+      ],
+      "permutation": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.intlist"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        1,
+        7,
+        1,
+        5
+      ],
+      "source": [
+        -1,
+        -3
+      ],
+      "destination": [
+        0,
+        3
+      ],
+      "permutation": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.intlist"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": -5,
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": -4,
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": -3,
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": -2,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": -1,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": 0,
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": 1,
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": 2,
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": 3,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "unsqueeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "dimension": 4,
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.unsqueeze.default"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "requested_dims": null,
+      "removed_unit_dims": [],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.default"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "requested_dims": 0,
+      "removed_unit_dims": [],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dim"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "requested_dims": 1,
+      "removed_unit_dims": [],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dim"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "requested_dims": 2,
+      "removed_unit_dims": [],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dim"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "requested_dims": [
+        0,
+        2
+      ],
+      "removed_unit_dims": [],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dims"
+      ]
+    },
+    {
+      "operation": "squeeze",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "requested_dims": [
+        -4,
+        -2
+      ],
+      "removed_unit_dims": [],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.squeeze.dims"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": 0,
+      "destination": 3,
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": 3,
+      "destination": 0,
+      "permutation": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": 1,
+      "destination": 2,
+      "permutation": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "new_token_axis": 1,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": -1,
+      "destination": 1,
+      "permutation": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.int"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": [
+        0,
+        2
+      ],
+      "destination": [
+        2,
+        0
+      ],
+      "permutation": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "new_token_axis": 0,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.intlist"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": [
+        3,
+        0
+      ],
+      "destination": [
+        1,
+        2
+      ],
+      "permutation": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "new_token_axis": 3,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.intlist"
+      ]
+    },
+    {
+      "operation": "movedim",
+      "shape": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "source": [
+        -1,
+        -3
+      ],
+      "destination": [
+        0,
+        3
+      ],
+      "permutation": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "new_token_axis": 2,
+      "exact_values": true,
+      "observed_aten": [
+        "aten.movedim.intlist"
+      ]
+    }
+  ],
+  "negative_movedim": [
+    {
+      "source": [
+        0,
+        0
+      ],
+      "destination": [
+        1,
+        2
+      ],
+      "rejected": true,
+      "error_type": "RuntimeError"
+    },
+    {
+      "source": [
+        0,
+        1
+      ],
+      "destination": [
+        2,
+        2
+      ],
+      "rejected": true,
+      "error_type": "RuntimeError"
+    },
+    {
+      "source": 4,
+      "destination": 0,
+      "rejected": true,
+      "error_type": "IndexError"
+    }
+  ],
+  "case_count": 46,
+  "all_exact": true,
+  "cuda_initialized": false,
+  "rules": {
+    "unsqueeze": "Insert a unit axis at normalized dim; add1 to token_axis iff dim<=old token_axis.",
+    "squeeze": "Remove only requested axes whose actual size is1; nonunit squeeze is a no-op. Never remove the tracked sequence axis.",
+    "movedim": "Normalize and require unique source/destination axes; remove source axes, insert each at sorted destination positions. new_token_axis=permutation.index(old_token_axis)."
+  }
+}

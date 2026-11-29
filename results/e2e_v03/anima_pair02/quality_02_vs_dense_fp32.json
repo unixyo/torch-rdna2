@@ -1,0 +1,21 @@
+{
+  "frames": [
+    {
+      "frame": 0,
+      "mse": 0.00016774009586662195,
+      "psnr_db": 37.75363113111018,
+      "ssim": 0.9918549219111298
+    }
+  ],
+  "frame_count": 1,
+  "psnr_from_all_frame_mse_db": 37.75363113111018,
+  "minimum_frame_psnr_db": 37.75363113111018,
+  "mean_frame_ssim": 0.9918549219111298,
+  "minimum_frame_ssim": 0.9918549219111298,
+  "definition": "Decoded float RGB peak1; SSIM Gaussian11 sigma1.5, population covariance, crop5, mean over RGB channels. No codec, resize, alignment or frame selection.",
+  "candidate_run_index": 2,
+  "reference_run_index": 6,
+  "candidate_float_rgb_sha256": "ea8995241f13eed0c2f756c727a71fea3049c71165a7dd20c9dd9121284e911a",
+  "reference_float_rgb_sha256": "e68d207a4be0bcd4ef4585f45184606f00882e081df244f8097e9aa6522b49c9",
+  "reference_precision_scope": "FP32 GGUF intermediate dequant/patch plus chunked FP32 dense SDPA; all other operations and returned weights use observed native model dtypes."
+}

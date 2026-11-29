@@ -1,0 +1,992 @@
+{
+  "schema": 3,
+  "binary_sha256": "51663379415bcfb273badd15ed49318615f0326b838458dc19afd436c572b646",
+  "architectures": [
+    "gfx1030",
+    "gfx1031",
+    "gfx1032"
+  ],
+  "whole_build": {
+    "code_objects": 2685,
+    "vgpr_spills": 0,
+    "sgpr_spills": 0,
+    "scratch_records": 0,
+    "warnings": 0
+  },
+  "tus": [
+    {
+      "tu": "gguf_w4a8_gemm.hip",
+      "log_sha256": "a1abae1cf13370431d43c4d1ba83bfd6377e34861faf8c302282de401bbf3c6c",
+      "resources": {
+        "kernel_code_objects": 45,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 205,
+        "max_sgpr": 23,
+        "max_lds": 20992,
+        "tu": "gguf_w4a8_gemm.hip",
+        "obj": "build/obj/gguf_w4a8_gemm.o",
+        "log": "build/logs/gguf_w4a8_gemm.log",
+        "returncode": 0,
+        "seconds": 6.46,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "01e48d3f8caba51f1f02e76e3e672ff4000542eb693f10c3057235d63d1cbb49",
+          "kernel_count": 15,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 768,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 96,
+            "ds_bpermute_b32": 30,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 768,
+            "streaming_loads_slc": 48
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "16a6ee9b9a9af13c5031ef83fa54a57473ea015f9100845d5bb98523298f1c0b",
+          "kernel_count": 15,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 768,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 96,
+            "ds_bpermute_b32": 30,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 768,
+            "streaming_loads_slc": 48
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "6c73a92948b5d408167e0c871f84ff5ce1c65b00448c12142455779fff0e27c4",
+          "kernel_count": 15,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 768,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 96,
+            "ds_bpermute_b32": 30,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 768,
+            "streaming_loads_slc": 48
+          },
+          "main_attention_kernels": []
+        }
+      ]
+    },
+    {
+      "tu": "head_norm_rope.hip",
+      "log_sha256": "8345479e1c7d4c74d5680f6cff909d8552e2834c305c8c3675c3ad9848e6182f",
+      "resources": {
+        "kernel_code_objects": 27,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 42,
+        "max_sgpr": 47,
+        "max_lds": 0,
+        "tu": "head_norm_rope.hip",
+        "obj": "build/obj/head_norm_rope.o",
+        "log": "build/logs/head_norm_rope.log",
+        "returncode": 0,
+        "seconds": 3.11,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "b5db3efb14e94b0cda8675e66624aad81bacfd8e40db232037924e8f7ddeac44",
+          "kernel_count": 9,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 0,
+            "ds_bpermute_b32": 45,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "9eb11e363fa9a41dbf238d83b2a99d942ef670e03f4ccd6c1934774a6ac0d495",
+          "kernel_count": 9,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 0,
+            "ds_bpermute_b32": 45,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "47421f32ea72b77cc71d4a5f84f7bd66862b66fb2ec074baad7ef9942d00f810",
+          "kernel_count": 9,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 0,
+            "ds_bpermute_b32": 45,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        }
+      ]
+    },
+    {
+      "tu": "sage_v35.hip",
+      "log_sha256": "a01a9c2ee0eca030676c620ea97e3102940d0578ac76cb056db2767534911d7e",
+      "resources": {
+        "kernel_code_objects": 33,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 233,
+        "max_sgpr": 50,
+        "max_lds": 49152,
+        "tu": "sage_v35.hip",
+        "obj": "build/obj/sage_v35.o",
+        "log": "build/logs/sage_v35.log",
+        "returncode": 0,
+        "seconds": 9.61,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "917835fac77c2676a497fb8e833d29d40633f71234d7eac308aaa9b6116e439f",
+          "kernel_count": 11,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 384,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 24576,
+            "ds_read_b128": 792,
+            "ds_bpermute_b32": 64,
+            "v_exp_f32": 432,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": [
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi0ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi0ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi1ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi1ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi2ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi2ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            }
+          ]
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "8c69fcb93005a99f202e3163fafc68d0e894eda327bdd98e52cf0554ef634a72",
+          "kernel_count": 11,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 384,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 24576,
+            "ds_read_b128": 792,
+            "ds_bpermute_b32": 64,
+            "v_exp_f32": 432,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": [
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi0ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi0ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi1ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi1ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi2ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi2ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            }
+          ]
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "73a8bb0f9453c4e064bd41baf7b92a1e73005cb0ddca482040114d899f7bf30a",
+          "kernel_count": 11,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 384,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 24576,
+            "ds_read_b128": 792,
+            "ds_bpermute_b32": 64,
+            "v_exp_f32": 432,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": [
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi0ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi0ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi1ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi1ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi2ELb1EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_113sage35_kernelILi2ELb0EEEvPKvmmmPK6__halfS5_PKaS7_PKfS9_Pvmmmiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 64,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 4096,
+                "ds_read_b128": 132,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 72,
+                "dpp_row_share": 512,
+                "dpp_row_xmask": 64
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tu": "sdpa_flash_bwd.hip",
+      "log_sha256": "c7653bfa2ccb4160fd9a33690a50eb885c12613454b80b9b8bc030d15b7a8396",
+      "resources": {
+        "kernel_code_objects": 186,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 256,
+        "max_sgpr": 76,
+        "max_lds": 34816,
+        "tu": "sdpa_flash_bwd.hip",
+        "obj": "build/obj/sdpa_flash_bwd.o",
+        "log": "build/logs/sdpa_flash_bwd.log",
+        "returncode": 0,
+        "seconds": 21.24,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "04e3efdd0a9a0bceaf3c0ec506f6a567500797f0892d6b1e96f39372d1ae5ac3",
+          "kernel_count": 62,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 6752,
+            "ds_read_b128": 414,
+            "ds_bpermute_b32": 158,
+            "v_exp_f32": 1168,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "c380ef0e49d28f36ffcab471af899febfa43eb172cde911b15a70e6a807dd613",
+          "kernel_count": 62,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 6752,
+            "ds_read_b128": 414,
+            "ds_bpermute_b32": 158,
+            "v_exp_f32": 1168,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "7121286b476d791e96dd0db6b21c61d2285a06678cf12d4dac8a12ddb727f140",
+          "kernel_count": 62,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 6752,
+            "ds_read_b128": 414,
+            "ds_bpermute_b32": 158,
+            "v_exp_f32": 1168,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        }
+      ]
+    },
+    {
+      "tu": "sdpa_flash_v02_d128.hip",
+      "log_sha256": "097da196491007e20a0c914bf2509dc6d37b8d281e846952b5f48c9bde12044f",
+      "resources": {
+        "kernel_code_objects": 180,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 250,
+        "max_sgpr": 63,
+        "max_lds": 65536,
+        "tu": "sdpa_flash_v02_d128.hip",
+        "obj": "build/obj/sdpa_flash_v02_d128.o",
+        "log": "build/logs/sdpa_flash_v02_d128.log",
+        "returncode": 0,
+        "seconds": 112.24,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "f4d5c0f078a42a0b92b90795c69428851a6bea82938b63256cbbbc0b2e61c728",
+          "kernel_count": 60,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 249600,
+            "ds_read_b128": 7920,
+            "ds_bpermute_b32": 0,
+            "v_exp_f32": 4320,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "73dfc149f59e4d0155a3b4e2ba926480318f2dc31f963709657612eb1779c87f",
+          "kernel_count": 60,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 249600,
+            "ds_read_b128": 7920,
+            "ds_bpermute_b32": 0,
+            "v_exp_f32": 4320,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "17e01c9e2bfd77532db3fb65ecb0f4801c99f126dbb3c05e57d4f0adab417e07",
+          "kernel_count": 60,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 249600,
+            "ds_read_b128": 7920,
+            "ds_bpermute_b32": 0,
+            "v_exp_f32": 4320,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        }
+      ]
+    },
+    {
+      "tu": "sdpa_flash_v2.hip",
+      "log_sha256": "220d2a438f04e65a87b8b3c93baa221be42d9597ccad0bc4f2db8cd0661ef2a3",
+      "resources": {
+        "kernel_code_objects": 252,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 164,
+        "max_sgpr": 55,
+        "max_lds": 65536,
+        "tu": "sdpa_flash_v2.hip",
+        "obj": "build/obj/sdpa_flash_v2.o",
+        "log": "build/logs/sdpa_flash_v2.log",
+        "returncode": 0,
+        "seconds": 25.23,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "2285879674762f5a59a12daf31021017251d88c91ea4e344df5efba5318f8cf0",
+          "kernel_count": 84,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 6336,
+            "ds_read_b128": 480,
+            "ds_bpermute_b32": 3360,
+            "v_exp_f32": 1680,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "a5800240f49788509160983bdd7c1dbc929074fe6b39d3fa1f66b16c942700ea",
+          "kernel_count": 84,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 6336,
+            "ds_read_b128": 480,
+            "ds_bpermute_b32": 3360,
+            "v_exp_f32": 1680,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "3ccb357f15275bb1140c3c2d07801be307d7c7cae39ca5090f191e690dcb5cf3",
+          "kernel_count": 84,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 6336,
+            "ds_read_b128": 480,
+            "ds_bpermute_b32": 3360,
+            "v_exp_f32": 1680,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        }
+      ]
+    },
+    {
+      "tu": "sdpa_sequence_v03.hip",
+      "log_sha256": "bd3a851a960896573539d513e9516a69e4d119185cd0f849da45426609c2b8c4",
+      "resources": {
+        "kernel_code_objects": 3,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 15,
+        "max_sgpr": 26,
+        "max_lds": 32,
+        "tu": "sdpa_sequence_v03.hip",
+        "obj": "build/obj/sdpa_sequence_v03.o",
+        "log": "build/logs/sdpa_sequence_v03.log",
+        "returncode": 0,
+        "seconds": 1.98,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "8174dd50abe25a3a4f0c78cc3757884ee3bdfc6c5cd376f09bc7cd2521d48793",
+          "kernel_count": 1,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 2,
+            "ds_bpermute_b32": 5,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "b44ebe669a95d17a69d6f515e79e3c105566754c42f2bafcadee8a9d05d99122",
+          "kernel_count": 1,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 2,
+            "ds_bpermute_b32": 5,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "68666c6a00bf024342dfef72d319f539d6fcd7e16aa7ffdf0710c6e19b13636e",
+          "kernel_count": 1,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 0,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 0,
+            "ds_read_b128": 2,
+            "ds_bpermute_b32": 5,
+            "v_exp_f32": 0,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": []
+        }
+      ]
+    },
+    {
+      "tu": "sparge_brick_v03.hip",
+      "log_sha256": "8d08f482c5d444f6dc0d5e774f786d25014566f0355547d7af126e70ea44e3b8",
+      "resources": {
+        "kernel_code_objects": 36,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "scratch_gt0_count": 0,
+        "warning_count": 0,
+        "warnings_sample": [],
+        "max_vgpr": 120,
+        "max_sgpr": 47,
+        "max_lds": 24576,
+        "tu": "sparge_brick_v03.hip",
+        "obj": "build/obj/sparge_brick_v03.o",
+        "log": "build/logs/sparge_brick_v03.log",
+        "returncode": 0,
+        "seconds": 4.29,
+        "cached": false
+      },
+      "device_elf": [
+        {
+          "arch": "gfx1030",
+          "sha256": "c12329efaec3ca359617e00f5fad0f30d8bc60570f18e4aded1738c9c1131ae4",
+          "kernel_count": 12,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 48,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 3072,
+            "ds_read_b128": 198,
+            "ds_bpermute_b32": 636,
+            "v_exp_f32": 60,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": [
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi0EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi1EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi2EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            }
+          ]
+        },
+        {
+          "arch": "gfx1031",
+          "sha256": "c5d178e14c91456786e682ffd60360b852883ed9489b9ae8b6e81bd0b75aaea9",
+          "kernel_count": 12,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 48,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 3072,
+            "ds_read_b128": 198,
+            "ds_bpermute_b32": 636,
+            "v_exp_f32": 60,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": [
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi0EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi1EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi2EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            }
+          ]
+        },
+        {
+          "arch": "gfx1032",
+          "sha256": "ec972c41aeffc9cb073c8055c610d5e29d7070259cc1a1a7511e3f1fae3a3c0c",
+          "kernel_count": 12,
+          "present_in_final_library": true,
+          "zero_private_and_spills": true,
+          "isa_counts": {
+            "v_dot4c_i32_i8": 48,
+            "v_dot4_i32_i8": 0,
+            "v_dot2c_f32_f16": 3072,
+            "ds_read_b128": 198,
+            "ds_bpermute_b32": 636,
+            "v_exp_f32": 60,
+            "nt_stores_glc_slc": 0,
+            "streaming_loads_slc": 0
+          },
+          "main_attention_kernels": [
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi0EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi1EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            },
+            {
+              "symbol": "_ZN12_GLOBAL__N_122brick_sparse_attentionILi2EEEvPKvmmmPKiS4_S4_PKaS6_PKfS8_PKhSA_Pviiii",
+              "isa_counts": {
+                "v_dot4c_i32_i8": 16,
+                "v_dot4_i32_i8": 0,
+                "v_dot2c_f32_f16": 1024,
+                "ds_read_b128": 66,
+                "ds_bpermute_b32": 0,
+                "v_exp_f32": 20,
+                "dpp_row_share": 128,
+                "dpp_row_xmask": 32
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "ISA counts are static, not dynamic instruction counts or measured cache residency."
+}

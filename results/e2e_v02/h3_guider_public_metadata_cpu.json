@@ -1,0 +1,12 @@
+{
+  "class": "comfy_extras.nodes_custom_sampler.Guider_Basic",
+  "mro": [
+    "comfy_extras.nodes_custom_sampler.Guider_Basic",
+    "comfy.samplers.CFGGuider",
+    "builtins.object"
+  ],
+  "predict_noise_owner": "comfy.samplers.CFGGuider",
+  "predict_noise_signature": "(self, x, timestep, model_options={}, seed=None)",
+  "sample_owner": "comfy.samplers.CFGGuider",
+  "cuda_initialized": false
+}

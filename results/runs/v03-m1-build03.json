@@ -1,0 +1,61 @@
+{
+  "schema": 3,
+  "label": "v03-m1-build03",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/build.py",
+    "--jobs",
+    "6",
+    "--python",
+    "external/python"
+  ],
+  "time_start": 1795943327.5038214,
+  "pre_vram_limit_mib": 50,
+  "post_vram_limit_mib": 50,
+  "returncode": 0,
+  "allow_binary_change": true,
+  "lock": "/tmp/rdna2_gpu_swarm.lock",
+  "miopen_guards": {
+    "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0"
+  },
+  "python_dont_write_bytecode": "1",
+  "lock_acquired_unix": 1795943327.503859,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "16df7e0df3cf3860d5859e23c86c23f331fc7ccc11251cc51b3799969576410d",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "98db39b37e98c92d3827ade470001752fcdd15dd2d8c07e41561a4ca9848c0a6"
+  },
+  "pre": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "readonly_sandbox": true,
+  "post": {
+    "returncode": 0,
+    "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+    "stderr": "",
+    "attempts": [
+      {
+        "returncode": 0,
+        "stdout": "PROTECTED REPOS OK (10 checked, 0 drift)\nRX 6900 XT VRAM: 16.39 MiB (gate <= 50.0 MiB)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "binary_sha256_after": {
+    "python/torch_rdna2/_C.abi3.so": "db5e5d3c4f77d698bde4b04e46d83149dae88a2ea8c9c4ebed8a968ff6e230e4",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "c7376094cb480c15a2043e5e7eae6e5e855a80c279116e826c7b93ce6ae6ebfc"
+  },
+  "binaries_unchanged": false,
+  "time_end": 1795943336.8365793,
+  "log_sha256": "f1f2861c8d0b4aee818349bdb5ffc3b0a878f2f4b567bb056aa1a83bc3d7c173"
+}

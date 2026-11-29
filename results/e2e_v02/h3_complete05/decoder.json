@@ -1,0 +1,14 @@
+{
+  "wall_s": 24.274300445991685,
+  "shape": [
+    124,
+    640,
+    640,
+    3
+  ],
+  "dtype": "torch.float32",
+  "finite": true,
+  "min": 0.0,
+  "max": 1.0,
+  "float_pixel_sha256": "62daedc625a539bb1ae8189d793fa8dfce0de6a3013c3d6d574b7d59107a23cb"
+}

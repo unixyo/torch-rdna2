@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded public runtime operator contract; no implementation source read or copied; not proof of actual H3 token provenance",
+  "device": "cuda",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "comfy_kitchen_version": "0.2.35",
+  "public_operator_schema": "comfy_kitchen::rms_rope_split_half_(Tensor(a0!) q, Tensor(a1!) k, Tensor freqs_cis, Tensor q_scale, Tensor? k_scale=None, float epsilon=9.9999999999999995e-07, SymInt rot_dim=0) -> ()",
+  "public_wrapper_signature": "(q: torch.Tensor, k: torch.Tensor, freqs_cis: torch.Tensor, q_scale: torch.Tensor, k_scale: torch.Tensor | None = None, epsilon: float = 1e-06, rot_dim: int = 0) -> tuple[torch.Tensor, torch.Tensor]",
+  "oracle": "Independent FP64 headwise RMS over 128 features, per-feature scale, explicit 2x2 split-half rotation on prefix96; tail32 only normalized/scaled",
+  "epsilon": 1e-05,
+  "rot_dim": 96,
+  "native_call_count": 2,
+  "scale_dtype": "torch.bfloat16",
+  "scale_views": {
+    "q_scale": {
+      "shape": [
+        128
+      ],
+      "stride_elements": [
+        1
+      ],
+      "storage_offset_elements": 0,
+      "storage_bytes": 256,
+      "element_size_bytes": 2,
+      "dtype": "torch.bfloat16",
+      "device": "cuda:0",
+      "contiguous": true
+    },
+    "k_scale": {
+      "shape": [
+        128
+      ],
+      "stride_elements": [
+        1
+      ],
+      "storage_offset_elements": 0,
+      "storage_bytes": 256,
+      "element_size_bytes": 2,
+      "dtype": "torch.bfloat16",
+      "device": "cuda:0",
+      "contiguous": true
+    }
+  },
+  "frequency_view": {
+    "shape": [
+      1,
+      17,
+      1,
+      48,
+      2,
+      2
+    ],
+    "stride_elements": [
+      3264,
+      192,
+      192,
+      4,
+      2,
+      1
+    ],
+    "storage_offset_elements": 0,
+    "storage_bytes": 13056,
+    "element_size_bytes": 4,
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "contiguous": true
+  },
+  "probe_source_sha256": "8fdbec170cbc89e7db6c8f58214e071e5ce9cd42b55cb81987e73ca9023a2530",
+  "qkv_views": {
+    "q": {
+      "shape": [
+        1,
+        17,
+        56,
+        128
+      ],
+      "stride_elements": [
+        365568,
+        21504,
+        128,
+        1
+      ],
+      "storage_offset_elements": 0,
+      "storage_bytes": 1462272,
+      "element_size_bytes": 4,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "contiguous": false
+    },
+    "k": {
+      "shape": [
+        1,
+        17,
+        56,
+        128
+      ],
+      "stride_elements": [
+        365568,
+        21504,
+        128,
+        1
+      ],
+      "storage_offset_elements": 7168,
+      "storage_bytes": 1462272,
+      "element_size_bytes": 4,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "contiguous": false
+    },
+    "v": {
+      "shape": [
+        17,
+        56,
+        128
+      ],
+      "stride_elements": [
+        21504,
+        128,
+        1
+      ],
+      "storage_offset_elements": 14336,
+      "storage_bytes": 1462272,
+      "element_size_bytes": 4,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "contiguous": false
+    }
+  },
+  "disjointness": {
+    "q_k_intersection": 0,
+    "q_v_intersection": 0,
+    "k_v_intersection": 0,
+    "address_counts": [
+      121856,
+      121856,
+      121856
+    ],
+    "union_covers_complete_storage": true,
+    "shared_storage": true
+  },
+  "numeric_vs_fp64_oracle": {
+    "q": {
+      "finite": true,
+      "nrmse": 5.910724956710498e-08,
+      "max_abs": 5.96080207415639e-07
+    },
+    "k": {
+      "finite": true,
+      "nrmse": 5.839976269884025e-08,
+      "max_abs": 5.214066778336246e-07
+    }
+  },
+  "unrotated_tail_numeric": {
+    "q": {
+      "finite": true,
+      "nrmse": 5.2145538513597945e-08,
+      "max_abs": 4.911418018949121e-07
+    },
+    "k": {
+      "finite": true,
+      "nrmse": 5.086978140962554e-08,
+      "max_abs": 4.992941136094942e-07
+    }
+  },
+  "token_permutation_covariance": {
+    "joint_permutation": [
+      13,
+      1,
+      2,
+      16,
+      8,
+      0,
+      7,
+      3,
+      5,
+      11,
+      9,
+      12,
+      4,
+      6,
+      14,
+      15,
+      10
+    ],
+    "q_bitwise": true,
+    "k_bitwise": true,
+    "q_error": {
+      "finite": true,
+      "nrmse": 0.0,
+      "max_abs": 0.0
+    },
+    "k_error": {
+      "finite": true,
+      "nrmse": 0.0,
+      "max_abs": 0.0
+    }
+  },
+  "assertions": {
+    "return_is_none": true,
+    "q_and_k_mutated": true,
+    "v_bitwise_unchanged": true,
+    "permuted_v_bitwise_unchanged": true,
+    "frequencies_and_scales_unchanged": true,
+    "view_metadata_unchanged": true,
+    "q_k_noncontiguous": true,
+    "qkv_shared_and_disjoint": true,
+    "fp64_oracle_pass": true,
+    "token_permutation_bitwise": true,
+    "cpu_has_no_cuda_initialization": true
+  },
+  "sha256": {
+    "input_fused_qkv": "a52d8ef4842b55196d92b045e5c00892b2d6617a4bdb0d17d5b78d1e67e10b2c",
+    "output_q": "5c4bd4301fea09ff4ca31b1ebbeec1974453ca71a243f4b6b9c990f5303f9325",
+    "output_k": "1b4701b03fdbc95743c6fb9a5254fbcef3da361f27dad529478d03bca690aa7f",
+    "v_before_after": "7c1430428e5624c230d7939b35e4eb6112c3b597defc4c5564d3cae9e3274f85"
+  },
+  "cuda_initialized_before": true,
+  "cuda_initialized_after": true,
+  "passed": true
+}

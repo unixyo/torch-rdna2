@@ -1,0 +1,43 @@
+{
+  "schema": "torch_rdna2.anima_ablation_audit.v03",
+  "scope": "Post-audit single-factor isolation on Anima 1024x1024 30-step Euler (seed 20261107) separating fused Head-RMSNorm+RoPE from Sage v3.5 against the frozen anima_pair02 references.",
+  "reference_baseline_vs_dense_fp32": {
+    "psnr_db": 37.75363113111018,
+    "ssim": 0.9918549219111298
+  },
+  "reference_combined_candidate_vs_dense_fp32": {
+    "psnr_db": 22.827128268904815,
+    "ssim": 0.8776414281250912
+  },
+  "runs": [
+    {
+      "name": "fused_norm_only",
+      "attention": "exact_flash",
+      "fused_norm_hits": 840,
+      "sampler_wall_s": 45.49004486500053,
+      "vs_dense_fp32": {
+        "psnr_db": 38.212134720668125,
+        "ssim": 0.9922069792578614
+      },
+      "vs_baseline": {
+        "psnr_db": 42.58216098605808,
+        "ssim": 0.9973803747968654
+      }
+    },
+    {
+      "name": "sage_v35_only",
+      "attention": "sage_v35",
+      "fused_norm_hits": 0,
+      "sampler_wall_s": 45.155708642007085,
+      "vs_dense_fp32": {
+        "psnr_db": 23.389034804774607,
+        "ssim": 0.8936045330540211
+      },
+      "vs_baseline": {
+        "psnr_db": 23.341626020033445,
+        "ssim": 0.8944451846880838
+      }
+    }
+  ],
+  "conclusion": "head_rmsnorm_rope preserves (and slightly improves) reference agreement at 38.21 dB / SSIM 0.99221 (42.58 dB vs baseline). The 22.83 dB candidate shift is driven by Sage v3.5 INT8 QK approximation over 30 steps (23.39 dB alone)."
+}
