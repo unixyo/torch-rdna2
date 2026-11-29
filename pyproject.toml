@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 unixyo
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torch-rdna2"
+version = "0.2.1"
+description = "MIT-licensed zero-spill Direct HIP Wave32 acceleration suite for AMD RDNA2 (gfx1030/31/32) on Linux ROCm"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.11"]
+
+[project.scripts]
+torch-rdna2 = "torch_rdna2.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.setuptools.package-data]
+torch_rdna2 = ["_C.abi3.so", "_lib/librdna2_kernels.so"]

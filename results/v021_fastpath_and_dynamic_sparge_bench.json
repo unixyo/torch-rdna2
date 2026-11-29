@@ -1,0 +1,275 @@
+{
+  "schema": 2,
+  "version": "0.2.1",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "timing_method": "cuda_event_interleaved_ABBA",
+  "seed": 42,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "16df7e0df3cf3860d5859e23c86c23f331fc7ccc11251cc51b3799969576410d",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "6f324d9855fde2bec5a85f53894ee212812443aeb768312331fb6e9fbb336271"
+  },
+  "standard_d128_b2_h16_s4096": {
+    "fp16": {
+      "samples_ms": [
+        8.6148,
+        8.8671,
+        8.9757,
+        9.3342,
+        9.2829,
+        9.4365,
+        9.3762,
+        9.4604,
+        9.4038,
+        9.4753,
+        9.5552,
+        9.5418,
+        9.4435,
+        9.5497,
+        9.4537,
+        9.6035,
+        9.4586,
+        9.5895,
+        9.4539,
+        9.5999
+      ],
+      "median_ms": 9.4538,
+      "min_ms": 8.6148,
+      "max_ms": 9.6035,
+      "tflops": 29.0759,
+      "single_call_delta_peak_mib": 32.0,
+      "output_tensor_mib": 32.0,
+      "sampled_fp64_nrmse": 0.0002797
+    },
+    "bf16": {
+      "samples_ms": [
+        9.331,
+        9.2695,
+        9.9396,
+        9.8543,
+        10.1949,
+        10.0317,
+        10.2806,
+        10.1236,
+        10.2831,
+        10.1111
+      ],
+      "median_ms": 10.0714,
+      "min_ms": 9.2695,
+      "max_ms": 10.2831,
+      "tflops": 27.2929,
+      "single_call_delta_peak_mib": 32.0,
+      "output_tensor_mib": 32.0,
+      "sampled_fp64_nrmse": 0.0016742
+    },
+    "fp32": {
+      "samples_ms": [
+        10.026,
+        9.9949,
+        10.0087,
+        10.0063,
+        10.0198,
+        10.0206,
+        10.0341,
+        10.0365,
+        10.0274,
+        10.0218
+      ],
+      "median_ms": 10.0212,
+      "min_ms": 9.9949,
+      "max_ms": 10.0365,
+      "tflops": 27.4296,
+      "single_call_delta_peak_mib": 64.0,
+      "output_tensor_mib": 64.0,
+      "sampled_fp64_nrmse": 0.0002786
+    }
+  },
+  "actual_h3_1_56_16200_128": {
+    "capture_sha256": "d678c875871315e0e1c7b1204f5c490d315a39fa5d28ec4d553896b1015ae014",
+    "shape": [
+      1,
+      56,
+      16200,
+      128
+    ],
+    "dense_v021_fp32_via_fp16_cast": {
+      "paired_dense_samples_ms": [
+        267.6791,
+        267.5165,
+        267.4061,
+        267.8589,
+        268.0358,
+        267.4553
+      ],
+      "candidate_samples_ms": [
+        260.9896,
+        261.3587,
+        261.1685,
+        261.3427,
+        261.2841,
+        261.4688
+      ],
+      "paired_dense_median_ms": 267.598,
+      "median_ms": 261.313,
+      "paired_speedup_vs_fp32_native": 1.024,
+      "single_call_delta_peak_mib": 888.0,
+      "nrmse_vs_fp32_native": 0.000207,
+      "cosine_vs_fp32_native": 1.0
+    },
+    "dyn_sparge_topk50_fp32_unchecked": {
+      "paired_dense_samples_ms": [
+        268.0574,
+        267.4317,
+        267.9615,
+        268.4098,
+        267.8539,
+        268.6787
+      ],
+      "candidate_samples_ms": [
+        161.6138,
+        162.3777,
+        161.6895,
+        162.6913,
+        162.2984,
+        161.9344
+      ],
+      "paired_dense_median_ms": 268.009,
+      "median_ms": 162.116,
+      "paired_speedup_vs_fp32_native": 1.6532,
+      "single_call_delta_peak_mib": 1337.887,
+      "nrmse_vs_fp32_native": 0.08603,
+      "cosine_vs_fp32_native": 0.996399,
+      "actual_sparsity": 0.45669,
+      "quality_mode": "unchecked_opt_in",
+      "strict_gate_path": "dense_quality_fallback",
+      "strict_gate_passed": false,
+      "strict_gate_sampled_nrmse": 0.096337
+    },
+    "dyn_sparge_topk65_fp32_unchecked": {
+      "paired_dense_samples_ms": [
+        267.3969,
+        268.8366,
+        268.5684,
+        269.4548,
+        268.9043,
+        268.5161
+      ],
+      "candidate_samples_ms": [
+        126.5648,
+        125.9298,
+        125.6533,
+        124.8667,
+        125.9916,
+        125.5628
+      ],
+      "paired_dense_median_ms": 268.702,
+      "median_ms": 125.792,
+      "paired_speedup_vs_fp32_native": 2.1361,
+      "single_call_delta_peak_mib": 1337.887,
+      "nrmse_vs_fp32_native": 0.145651,
+      "cosine_vs_fp32_native": 0.989926,
+      "actual_sparsity": 0.59334,
+      "quality_mode": "unchecked_opt_in",
+      "strict_gate_path": "dense_quality_fallback",
+      "strict_gate_passed": false,
+      "strict_gate_sampled_nrmse": 0.165481
+    },
+    "dyn_sparge_cdf90_fp32_unchecked": {
+      "paired_dense_samples_ms": [
+        268.5118,
+        268.9846,
+        268.5739,
+        269.0455,
+        269.4888,
+        268.7792
+      ],
+      "candidate_samples_ms": [
+        150.2442,
+        150.8995,
+        150.4469,
+        150.8808,
+        149.748,
+        150.7439
+      ],
+      "paired_dense_median_ms": 268.882,
+      "median_ms": 150.595,
+      "paired_speedup_vs_fp32_native": 1.7855,
+      "single_call_delta_peak_mib": 1337.887,
+      "nrmse_vs_fp32_native": 0.125527,
+      "cosine_vs_fp32_native": 0.992499,
+      "actual_sparsity": 0.50495,
+      "quality_mode": "unchecked_opt_in",
+      "strict_gate_path": "dense_quality_fallback",
+      "strict_gate_passed": false,
+      "strict_gate_sampled_nrmse": 0.155169
+    },
+    "dense_v021_fp32_native": {
+      "samples_ms": [
+        267.6791,
+        267.5165,
+        267.4061,
+        267.8589,
+        268.0358,
+        267.4553,
+        268.0574,
+        267.4317,
+        267.9615,
+        268.4098,
+        267.8539,
+        268.6787,
+        267.3969,
+        268.8366,
+        268.5684,
+        269.4548,
+        268.9043,
+        268.5161,
+        268.5118,
+        268.9846,
+        268.5739,
+        269.0455,
+        269.4888,
+        268.7792
+      ],
+      "median_ms": 268.461,
+      "tflops": 28.029,
+      "single_call_delta_peak_mib": 442.969,
+      "output_tensor_mib": 442.97
+    },
+    "dense_v021_fp16_native": {
+      "samples_ms": [
+        256.7065,
+        256.8192,
+        256.873,
+        256.7271,
+        256.9359,
+        256.7307
+      ],
+      "median_ms": 256.775,
+      "tflops": 29.3046,
+      "single_call_delta_peak_mib": 222.0
+    },
+    "dyn_sparge_topk65_fp16_unchecked": {
+      "paired_dense_samples_ms": [
+        256.7065,
+        256.8192,
+        256.873,
+        256.7271,
+        256.9359,
+        256.7307
+      ],
+      "candidate_samples_ms": [
+        119.6168,
+        120.3547,
+        120.1544,
+        119.9395,
+        120.0058,
+        120.865
+      ],
+      "median_ms": 120.08,
+      "paired_speedup_vs_fp16_dense": 2.1384,
+      "single_call_delta_peak_mib": 450.54,
+      "nrmse_vs_fp16_dense": 0.145651
+    }
+  }
+}

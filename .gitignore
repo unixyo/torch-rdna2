@@ -1,0 +1,66 @@
+# Build artifacts & compiled objects
+*.so
+*.o
+*.a
+*.hsaco
+*.elf
+*.pyc
+*.pyo
+__pycache__/
+build/
+dist/
+*.egg-info/
+.eggs/
+csrc/_cpp_cache/
+_cpp_cache/
+
+# Runtime caches & temporary outputs
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+triton-cache/
+torch-cache/
+miopen-cache/
+miopen-db/
+xdg-cache/
+results/tmp_*/
+results/dev_*/
+results/tunable_runtime_*/
+
+# Large binary media / weights / dumps
+*.wav
+*.flac
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.ply
+*.gguf
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.pack
+*.json.gz
+*.log
+*.bak
+.env
+
+# E2E runtime state and generated media stay local; root-level JSON proofs are tracked.
+results/e2e_v02/**/user/
+results/e2e_v02/**/temp/
+results/e2e_v02/**/input/
+results/e2e_v02/**/images/
+*.latent
+
+# Internal handoff / coordination docs (never commit to public export)
+HANDOFF_*.md
+
+# Automatic external-runtime traceback excerpts stay local; see failure_evidence_index.json.
+results/e2e_v02/h3_capture23/error.json
+results/e2e_v02/h3_complete/error.json
+results/e2e_v02/h3_complete03/error.json
+results/e2e_v02/h3_complete04/error.json

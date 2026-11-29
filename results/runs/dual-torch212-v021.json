@@ -1,0 +1,20 @@
+{
+  "release": "0.2.1",
+  "torch": "2.12.0+rocm10.2.0a20261011",
+  "hip": "7.17.26405",
+  "device": "AMD Radeon RX 6900 XT",
+  "cuda_initialized_before_import": false,
+  "cuda_initialized_after_import": false,
+  "binary_sha256": {
+    "python/torch_rdna2/_C.abi3.so": "16df7e0df3cf3860d5859e23c86c23f331fc7ccc11251cc51b3799969576410d",
+    "python/torch_rdna2/_lib/librdna2_kernels.so": "6f324d9855fde2bec5a85f53894ee212812443aeb768312331fb6e9fbb336271"
+  },
+  "tests_run": 45,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 45,
+  "ok": true,
+  "seconds": 2.161,
+  "sanitized_log_sha256": "85a93d1f5e8627d06166dd636bb47be6096651d149fe2c7145735ac2138b58b6"
+}
