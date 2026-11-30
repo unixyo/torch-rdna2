@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "torch-rdna2"
-version = "0.3.0"
+version = "0.4.0"
 description = "MIT-licensed zero-spill Direct HIP Wave32 acceleration suite for AMD RDNA2 (gfx1030/31/32) on Linux ROCm"
 readme = "README.md"
 license = "MIT"

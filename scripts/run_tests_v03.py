@@ -203,7 +203,7 @@ def main(argv=None) -> int:
         parser.error("--out must name a new .json file; preserve prior evidence")
     record = {
         "schema": SCHEMA,
-        "release": "0.3.0",
+        "release": None,  # Filled from the package actually loaded below.
         "runner": "scripts/run_tests_v03.py",
         "output": out_rel,
         "invocation_uuid": str(uuid.uuid4()),
@@ -240,7 +240,9 @@ def main(argv=None) -> int:
             import torch
             from torch_rdna2._loader import loader_metadata
             from torch_rdna2.runtime import device_profile
+            from torch_rdna2 import __version__ as package_version
 
+            record["release"] = package_version
             record["torch_version"] = torch.__version__
             record["hip_version"] = torch.version.hip
             record["cuda_available"] = bool(torch.cuda.is_available())

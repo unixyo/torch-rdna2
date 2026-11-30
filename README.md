@@ -2,6 +2,67 @@
 
 MIT-licensed, zero-spill Direct HIP Wave32 acceleration suite for **AMD RDNA2 (`gfx1030;gfx1031;gfx1032`)** on Linux ROCm — covering the compute gaps left by PyTorch AOTriton/CK, Triton 3.9+ (`gfx10` removal), and `comfy-kitchen` (`"elementwise_only"` on RDNA2).
 
+## v0.4 causal VAE convolution
+
+The v0.4 engine provides inference-only FP16 `fp16_conv3d` and
+`fp16_conv2d` with native NDHWC/NHWC storage, FP32 `v_dot2_f32_f16`
+accumulation, optional bias/residual, and no convolution scratch allocation.
+It implements direct convolution on Wave32; it does not require WMMA/MFMA.
+Logical PyTorch tensor dimensions remain NCDHW/NCHW.
+
+```python
+import torch
+import torch_rdna2 as rd
+
+# Preserve the existing Wan model and decode API. Scope is reversible.
+vae.eval().requires_grad_(False)
+with torch.no_grad(), rd.causal_vae_accelerated(vae) as acceleration:
+    decoded = vae.decode(z)  # z and model weights: FP16 on the same RDNA2 GPU
+    counters = dict(acceleration.stats)
+```
+
+The scoped runtime recognizes the supported Wan 2.1 and Wan 2.2 module
+structures. It uses a virtual zero/cache/current temporal input instead of
+materializing causal padding, retains channels-last storage between layers,
+caches packed filters, and preserves the model's per-pixel RMS normalization
+rounding stages. Supported Wan 2.1 videos use exact spatial tiles after the
+global-attention prefix. The complete native temporal decode order and
+spatial halos are retained. Unsupported module structures and non-RDNA2 GPUs
+keep their original method, and leaving the context restores the original
+instance methods. If weights are mutated in place via raw `weight.data.copy_()`
+while a handle stays open, call `acceleration.invalidate_weights()` (or pass
+`cache_weights=False`); `model.to(...)` and `load_state_dict(...)` invalidate
+packed weight caches automatically.
+
+The standalone operations are also available without a model scope:
+
+```python
+with torch.no_grad():
+    y3 = rd.fp16_conv3d(x3, weight3, bias, padding=(1, 1, 1))
+    y2 = rd.fp16_conv2d(x2, weight2, bias, padding=(1, 1))
+    yc = rd.causal_conv3d(
+        current, weight3, bias, cache_x=previous,
+        padding=(0, 1, 1), causal_padding=2,
+    )
+```
+
+Inputs and weights are FP16 on one RDNA2 GPU. The public wrappers normalize
+layouts when necessary; native calls allocate only their output. Bias and
+optional residual are added in the FP32 epilogue before the output is rounded
+to FP16. These operations have no training backward. Importing the package
+does not activate the VAE scope or change the model.
+
+**Memory accounting:** zero convolution workspace does not mean zero total
+GPU allocation. Inputs, outputs, activations, persistent packed weights and
+the causal feature cache remain part of the reported peak. Layout conversion
+and the first weight pack are not described as zero-copy; the eliminated
+copies are the causal concatenations and specifically verified resampling
+intermediates.
+
+See [the v0.4 engineering report](REPORT_TORCH_RDNA2_V04_VAE.md) for exact
+workloads, runtime versions, quality metrics, timing and memory evidence,
+dispatch/resource limits, and the status of every acceptance gate.
+
 ## v0.3.0 gfx1030 capstone
 
 The measured v0.3 implementation adds packed GGUF W4A8, Sage v3.5, guarded
@@ -9,12 +70,13 @@ video bricks, D256 forward, packed variable-length/window attention and fused
 head RMSNorm/RoPE. [REPORT_TORCH_RDNA2_V03.md](REPORT_TORCH_RDNA2_V03.md)
 records the mathematics, exact comparisons, corrected failures and unmet targets.
 
-- **Same binary pair, two runtimes:** 2,901 code objects for gfx1030/1031/1032,
-  zero compiler spills/scratch/warnings, and **80/80 tests with zero skips** on
-  both PyTorch 2.11+rocm10.0 and 2.12+rocm10.2 in the initial freeze
-  ([Frozen evidence](results/frozen_manifest_v03.json)), extended to **85/85 tests
-  with zero skips** on both runtimes after post-audit hardening and a clean
-  `--rebuild` ([build manifest](results/build_manifest.json)).
+- **Same binary pair, two runtimes:** 2,901 code objects for gfx1030/1031/1032
+  in the v0.3.0 capstone (3,258 code objects in v0.4), zero compiler
+  spills/scratch/warnings, and **80/80 tests with zero skips** on both PyTorch
+  2.11+rocm10.0 and 2.12+rocm10.2 in the initial v0.3 freeze
+  ([Frozen v0.3 evidence](results/frozen_manifest_v03.json)), extended to
+  **85/85 tests** after v0.3 post-audit hardening (current build manifest:
+  [results/build_manifest.json](results/build_manifest.json)).
 - **Direct packed Q4_0/Q4_K/Q5_K/Q8_0 W4A8:** no full dequantized weight buffer;
   FP32 Q8_1 scale/sum metadata, 64 MiB compressed-weight N slabs and non-temporal
   output stores. Real H3 Q4_0/Q5_K measurements reach **24.43–36.80 effective

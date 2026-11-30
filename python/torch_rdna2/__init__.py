@@ -22,7 +22,9 @@ from .comfy import (
     install_comfy_bridge,
     remove_comfy_bridge,
 )
-from .conv import conv1d_direct, unit_temporal_conv2d
+from .conv import (conv1d_direct, unit_temporal_conv2d, fp16_conv3d, fp16_conv2d,
+                   causal_conv3d, fp16_causal_conv3d, causal_vae_accelerated,
+                   patch_wan_vae, CausalVAEHandle)
 from .gguf import gguf_linear, quantize_q8_1
 from .brick import BrickSparseConfig, BrickSparsePlan, make_brick_sparse_plan, brick_sparse_sage_attention
 from .fused import head_rmsnorm_rope, head_rmsnorm_rope_, nd_rope_frequencies
@@ -42,7 +44,7 @@ from .sparse import (
     make_video_sparse_plan,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 
 class EnableHandle:
@@ -149,6 +151,13 @@ __all__ = [
     "dynamic_block_sparse_sage_attention",
     "int8_gemm_dequant",
     "convrot256_quant",
+    "fp16_conv3d",
+    "fp16_conv2d",
+    "causal_conv3d",
+    "fp16_causal_conv3d",
+    "causal_vae_accelerated",
+    "patch_wan_vae",
+    "CausalVAEHandle",
     "unit_temporal_conv2d",
     "conv1d_direct",
     "rmsnorm",

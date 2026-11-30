@@ -49,6 +49,8 @@ HIP_TUS = [
     "sdpa_flash_v02_d128.hip",
     "sdpa_block_sparse_sage_v3.hip",
     "convrot_k16k.hip",
+    "causal_conv3d_v04.hip",
+    "causal_vae_aux_v04.hip",
     "gguf_w4a8_gemm.hip",
     "sage_v35.hip",
     "sparge_brick_v03.hip",
@@ -158,13 +160,27 @@ def _hipcc_version_sig() -> str:
         return "unknown"
 
 
+def _tu_dependency_hashes(src: Path) -> dict[str, str]:
+    deps: dict[str, str] = {src.relative_to(ROOT).as_posix(): sha256_file(src)}
+    for d in (CSRC / "common", src.parent):
+        if d.is_dir():
+            for p in sorted(d.iterdir()):
+                if not p.is_file():
+                    continue
+                if p.suffix in {".h", ".hpp", ".cuh", ".inc"} or (p.suffix == ".hip" and src.parent != HIP_DIR):
+                    deps[p.relative_to(ROOT).as_posix()] = sha256_file(p)
+    return deps
+
+
 def _build_cache_key(tu_rel: str, arches: list[str], bitcode_flags: list[str]) -> str:
+    src = HIP_DIR / tu_rel
     payload = json.dumps({
         "tu": tu_rel,
         "arches": arches,
         "bitcode": bitcode_flags,
         "hipcc": _hipcc_version_sig(),
         "build_py_sha256": sha256_file(Path(__file__).resolve()),
+        "dep_sha256": _tu_dependency_hashes(src),
     }, sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 

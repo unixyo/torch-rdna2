@@ -22,6 +22,10 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <stdexcept>
+#include "causal_conv3d_v04.h"
+#include "causal_vae_aux_v04.h"
+#include <cmath>
 
 #include "rdna2_kernels.h"
 #include "mission3_api.h"
@@ -835,10 +839,13 @@ static struct PyModuleDef kModuleDef = {
 #include "gguf_ops_v03.inc"
 #include "sage_ops_v03.inc"
 #include "brick_ops_v03.inc"
+#include "causal_conv_ops_v04.inc"
 
 } // namespace
 
 STABLE_TORCH_LIBRARY(torch_rdna2, m) {
+    m.def("causal_vae_norm(Tensor x, Tensor gamma, Tensor? bias, float scale, bool silu) -> Tensor");
+    m.def("fp16_conv3d(Tensor x, Tensor weight, Tensor? bias=None, Tensor? residual=None, Tensor? cache=None, int[] stride=[1,1,1], int[] padding=[0,0,0], int pad_zero_t=0, Tensor? packed_weight=None, bool upsample2x=False, int residual_mode=0) -> Tensor");
     m.def("sdpa_v03_fwd(Tensor q, Tensor k, Tensor v, Tensor(a!) out, Tensor(b!)? lse, Tensor? cu_q, Tensor? cu_k, Tensor(c!)? status, int max_q, int max_k, int window_left, int window_right, bool causal, float scale) -> int");
     m.def("fa2_v03_bwd(Tensor q, Tensor k, Tensor v, Tensor out, Tensor grad_out, Tensor lse, Tensor(a!) delta, Tensor(b!) dq, Tensor(c!) dk, Tensor(d!) dv, Tensor? cu_q, Tensor? cu_k, Tensor(e!)? status, int max_q, int max_k, int window_left, int window_right, bool causal, int variant, float scale) -> int");
     m.def("head_rmsnorm_rope_(Tensor(a!) q, Tensor(b!) k, Tensor frequencies, Tensor q_weight, Tensor k_weight, float eps, int rot_dim) -> int");
@@ -869,6 +876,8 @@ STABLE_TORCH_LIBRARY(torch_rdna2, m) {
 }
 
 STABLE_TORCH_LIBRARY_IMPL(torch_rdna2, CUDA, m) {
+    m.impl("causal_vae_norm", TORCH_BOX(&op_causal_vae_norm_v04));
+    m.impl("fp16_conv3d", TORCH_BOX(&op_fp16_conv3d_v04));
     m.impl("sdpa_v03_fwd", TORCH_BOX(&op_sdpa_v03_fwd));
     m.impl("fa2_v03_bwd", TORCH_BOX(&op_fa2_v03_bwd));
     m.impl("head_rmsnorm_rope_", TORCH_BOX(&op_head_rmsnorm_rope));
