@@ -1,5 +1,7 @@
 # `torch-rdna2`
 
+> **Agent-first setup:** point your coding agent at [`AGENTS.md`](AGENTS.md) to install and verify this package (shared host checks: [hub `AGENTS.md`](https://github.com/unixyo/rdna2-gfx1030-ai-handbook/blob/main/AGENTS.md)). No individual environment support is provided.
+
 MIT-licensed, zero-spill Direct HIP Wave32 acceleration suite for **AMD RDNA2 (`gfx1030;gfx1031;gfx1032`)** on Linux ROCm — covering the compute gaps left by PyTorch AOTriton/CK, Triton 3.9+ (`gfx10` removal), and `comfy-kitchen` (`"elementwise_only"` on RDNA2).
 
 ## v0.4 causal VAE convolution
@@ -166,22 +168,24 @@ See [docs/V02_V021_MEASUREMENT_NOTES.md](docs/V02_V021_MEASUREMENT_NOTES.md) for
 
 ## Quick Start (Build from Source on Linux ROCm)
 
-Prebuilt `.so` binaries are not committed to Git. Requires Linux, ROCm `hipcc`, `g++`, and ROCm-enabled `torch>=2.11` (verified on PyTorch `2.11+rocm10.0` and `2.12+rocm10.2` with `gfx1030`):
+Prebuilt `.so` binaries are not committed to Git. Requires Linux, a HIP 7 ROCm `hipcc`, `g++`, `Python.h`, and ROCm-enabled `torch>=2.11` (verified on PyTorch `2.11+rocm10.0` and `2.12+rocm10.2` with `gfx1030`). The commands below use a dedicated virtualenv `$VENV` that already holds the ROCm PyTorch build and `setuptools>=77.0.3`, and call its interpreter explicitly; never run them against the system Python. [`AGENTS.md`](AGENTS.md) has the full pre-checks.
 
 ```bash
+export VENV=/absolute/path/to/your/rocm-torch-venv
+"$VENV/bin/python" -c "import torch, setuptools; print(torch.__version__, torch.version.hip, setuptools.__version__)"
 export MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1=0
 export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0
 
 # 1. Compile universal gfx1030;gfx1031;gfx1032 HIP fat binary + host-g++ abi3 extension
-python3 -B scripts/build.py --jobs 6 --python "$(which python)"
+python3 -B scripts/build.py --jobs 6 --python "$VENV/bin/python"
 
-# 2. Install editable (or set PYTHONPATH=python)
-pip install --no-build-isolation --no-deps -e .
+# 2. Install editable into the venv (or set PYTHONPATH=python)
+"$VENV/bin/python" -m pip install --no-build-isolation --no-deps -e .
 
 # 3. Verify hardware profile, benchmarks, and unit tests
-python -B -m torch_rdna2 doctor
-python -B -m torch_rdna2 bench
-python -B -m unittest discover -s tests -v
+"$VENV/bin/python" -B -m torch_rdna2 doctor
+"$VENV/bin/python" -B -m torch_rdna2 bench
+"$VENV/bin/python" -B -m unittest discover -s tests -v
 ```
 
 > **Note on `torch.compile`:** Eager execution is the primary verified path. Custom `torch_rdna2::*` ops return integer status codes checked by the Python wrappers in eager mode; `torch.compile` fake registrations return `0` and are not a substitute for eager runtime error checks.
