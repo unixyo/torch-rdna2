@@ -1,8 +1,56 @@
-# `torch-rdna2`
+# torch-rdna2
 
-> **Agent-first setup:** point your coding agent at [`AGENTS.md`](AGENTS.md) to install and verify this package (shared host checks: [hub `AGENTS.md`](https://github.com/unixyo/rdna2-gfx1030-ai-handbook/blob/main/AGENTS.md)). No individual environment support is provided.
+**On AMD RDNA2 (`gfx1030`) with Linux ROCm, ComfyUI's Wan-family VAE (variational autoencoder) decoded 2.0–2.5× faster with less memory on one RX 6900 XT (16 GB).**
 
-MIT-licensed, zero-spill Direct HIP Wave32 acceleration suite for **AMD RDNA2 (`gfx1030;gfx1031;gfx1032`)** on Linux ROCm — covering the compute gaps left by PyTorch AOTriton/CK, Triton 3.9+ (`gfx10` removal), and `comfy-kitchen` (`"elementwise_only"` on RDNA2).
+MIOpen convolutions were reported slow on these cards before ([pytorch#146998](https://github.com/pytorch/pytorch/issues/146998); RX 6800 on Windows, [shino.dev](https://shino.dev/posts/comfyui-rx6800/)).
+Version 0.4 replaces supported Wan-family VAE convolutions with its own FP16 kernels inside a scope you open explicitly (unsupported calls fall back to PyTorch/MIOpen).
+
+**Pre-release frozen build.** The `v0.4.0` tag installed below is a later build with changed code. For it, the report's post-audit section gives repeat timings on the release checkout of 2.50×, 2.28× and 2.03× (rows in order); their raw records are not published.
+
+| Decode | ComfyUI WanVAE module, unpatched (called directly) | torch-rdna2 | PyTorch peak allocated GPU memory |
+| --- | ---: | ---: | ---: |
+| Qwen-Image VAE¹ (Wan 2.1 architecture), synthetic 81-frame 640×640 decode | 38.27 s | 15.39 s (2.49×) | 7167 → 1537 MiB |
+| Same weights, one 1024×1024 image | 502 ms | 220 ms (2.28×) | 2592 → 1421 MiB |
+| Qwen-Image 2.1 VAE², one 1024×1024 RGBA frame | 1188 ms | 587 ms (2.02×) | 9703 → 2610 MiB |
+
+Both arms: FP16, same weights and seeded synthetic latent, PyTorch 2.12.0+rocm10.2.0a20261011 (a pre-release build), HIP 7.17, and both install-guide MIOpen switches at 0. Not default MIOpen: the install guide switches those two `gfx1030` solvers off for documented failure modes ([AGENTS.md](https://github.com/unixyo/torch-rdna2/blob/main/AGENTS.md), [rocm-libraries#17748](https://github.com/ROCm/rocm-libraries/issues/17748)).
+Per arm, video: one warm-up, one timed decode; images: three warm-ups, median of seven. Memory includes weights and output.
+In the video row, torch-rdna2 also splits the decoder's convolution tail into spatial tiles; the report's full 81-frame check on an intermediate build found tiled and untiled output bitwise identical. ComfyUI's own tiled VAE decode was not compared.
+RGB PSNR (peak signal-to-noise ratio) against the original FP32 decoder, same latents: 76–83 dB; Qwen-Image 2.1 alpha: 74.9 dB.
+
+¹ `qwen_image_vae.safetensors`, Wan 2.1 architecture ([Qwen-Image report](https://arxiv.org/html/2508.02324)); official Wan 2.1 weights not measured. Not a Wan generation run. The report and release page call rows 1 and 2 “Wan 2.1” and “Anima”.
+² `qwen_image_2.1_vae_bf16.safetensors`, cast to FP16.
+
+**Not:** a ComfyUI node; the VAE path is inference-only; sampling not benchmarked; no Windows. Verified on the ComfyUI Wan modules above only. ComfyUI's [PR #17270](https://github.com/Comfy-Org/ComfyUI/pull/17270) (open draft, BF16, RTX 4090) also cuts VAE memory; not compared.
+
+### Try it
+
+Needs Linux and HIP 7 `hipcc`; checks are in [`AGENTS.md` on `main`](https://github.com/unixyo/torch-rdna2/blob/main/AGENTS.md) (the tag has no copy).
+
+```bash
+VENV=/path/to/venv   # a virtualenv that already holds ROCm PyTorch 2.11+
+"$VENV/bin/pip" install "setuptools>=77.0.3"   # the tag's pyproject.toml says >=68; the install below uses this venv's setuptools
+git clone --branch v0.4.0 https://github.com/unixyo/torch-rdna2.git && cd torch-rdna2
+export MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1=0
+export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0   # MIOpen with rocm-libraries#6935, e.g. ROCm 10.0 and 10.2
+export MIOPEN_DEBUG_CONV_DIRECT_OCL_WRW53=0   # the same switch under the name MIOpen uses in ROCm 7.2.x and earlier
+python3 -B scripts/build.py --jobs 6 --python "$VENV/bin/python"
+"$VENV/bin/pip" install --no-build-isolation --no-deps -e .
+"$VENV/bin/python" -B -m torch_rdna2 doctor
+```
+
+```python
+import torch, torch_rdna2
+# comfy.sd.VAE is not an nn.Module: pass its first_stage_model (FP16 weights and latent on the GPU)
+# also export all three MIOPEN_DEBUG_* lines above in the ComfyUI process; this scope does not check them
+model = comfy_vae.first_stage_model
+with torch.no_grad(), torch_rdna2.causal_vae_accelerated(model):
+    frames = model.decode(latent)
+```
+
+**Support:** none for individual machines; `AGENTS.md` is written for you or your coding agent.
+
+Full method and limits: [REPORT_TORCH_RDNA2_V04_VAE.md](REPORT_TORCH_RDNA2_V04_VAE.md).
 
 ## v0.4 causal VAE convolution
 
@@ -174,7 +222,8 @@ Prebuilt `.so` binaries are not committed to Git. Requires Linux, a HIP 7 ROCm `
 export VENV=/absolute/path/to/your/rocm-torch-venv
 "$VENV/bin/python" -c "import torch, setuptools; print(torch.__version__, torch.version.hip, setuptools.__version__)"
 export MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1=0
-export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0
+export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0   # MIOpen with rocm-libraries#6935, e.g. ROCm 10.0 and 10.2
+export MIOPEN_DEBUG_CONV_DIRECT_OCL_WRW53=0   # the same switch under the name MIOpen uses in ROCm 7.2.x and earlier
 
 # 1. Compile universal gfx1030;gfx1031;gfx1032 HIP fat binary + host-g++ abi3 extension
 python3 -B scripts/build.py --jobs 6 --python "$VENV/bin/python"

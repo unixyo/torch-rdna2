@@ -1,7 +1,10 @@
 # torch-rdna2 v0.4 causal VAE engineering report
 
 Date: 2026-11-30 (Asia/Seoul)
-Release: `v0.4.0`
+Release: `v0.4.0`. The final acceptance figures before *Post-audit hardening*
+come from the pre-release frozen build sealed in `results/frozen_v04_vae.json`
+(intermediate and historical figures come from earlier builds); the `v0.4.0`
+tag is a later build with changed code.
 Base commit: `0532f10e800e6ac867e92489364244cf8f639f00`
 
 ## Acceptance status
@@ -25,6 +28,16 @@ uses their median. Wan uses one full warmup followed by one timed full
 sample, is retained. The pair aggregator's `baseline_samples` and
 `accelerated_samples` fields count input run records (one per arm here);
 the raw records contain all seven image timing samples.
+
+Both arms construct the ComfyUI `WanVAE` module directly and call its
+`decode`; the baseline arm is the unpatched module. Both run FP16 with the two
+MIOpen variables listed under *Build, runtime and evidence procedure* set to 0,
+on PyTorch `2.12.0+rocm10.2.0a20261011` (a pre-release build) with HIP
+7.17.26405. The Wan 2.1 and Anima rows load `qwen_image_vae.safetensors`
+(SHA256 `a70580f0…`, the Qwen-Image VAE, which uses the Wan 2.1 architecture);
+the Qwen-Image 2.1 row loads `qwen_image_2.1_vae_bf16.safetensors`
+(`bb21f747…`) cast to FP16. Official Wan 2.1 weights were not measured. The
+quality table below uses the same checkpoints.
 
 These are same-final-build, same-checkpoint, same-latent paired measurements.
 The earlier 38.14 s / 1198.1 ms / 504.7 ms Gate #2 numbers are historical
@@ -289,9 +302,9 @@ The final full-workload comparisons are:
 
 | Workload | RGB PSNR | RGB SSIM | Evidence |
 | --- | ---: | ---: | --- |
-| Wan 2.1, 81 frames | 82.635215 dB | 0.999998888197 | [quality JSON](results/e2e_v04/final_wan_quality_b.json) |
-| Qwen-Image 2.1 | 76.232090 dB | 0.999999357609 | [quality JSON](results/e2e_v04/final_qwen_quality_b.json) |
-| Anima | 78.283668 dB | 0.999999291067 | [quality JSON](results/e2e_v04/final_anima_quality_b.json) |
+| Wan 2.1, 81 frames | 82.635215 dB | 0.999998888197 | `final_wan_quality_b.json` (not in this repository) |
+| Qwen-Image 2.1 | 76.232090 dB | 0.999999357609 | `final_qwen_quality_b.json` (not in this repository) |
+| Anima | 78.283668 dB | 0.999999291067 | `final_anima_quality_b.json` (not in this repository) |
 
 All exceed the required 50.0 dB and 0.999. Wan compares every frame; its
 worst-frame PSNR is 78.157433 dB and its lowest frame SSIM is 0.999998786537.
@@ -374,7 +387,8 @@ Run from the repository root (no package installation into either venv is needed
 cd <torch-rdna2-repo>
 export PYTHONDONTWRITEBYTECODE=1 HIP_VISIBLE_DEVICES=0
 export MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1=0
-export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0
+export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0   # MIOpen with rocm-libraries#6935, e.g. ROCm 10.0 and 10.2
+export MIOPEN_DEBUG_CONV_DIRECT_OCL_WRW53=0   # the same switch under the name MIOpen uses in ROCm 7.2.x and earlier
 export TMPDIR="$PWD/build/tmp" PYTHONPATH="$PWD/python" OMP_NUM_THREADS=6
 PY212=/path/to/pytorch-2.12-rocm/bin/python
 PY211=/path/to/pytorch-2.11-rocm/bin/python
@@ -433,6 +447,13 @@ must be removed or used as a context manager.
 - `results/v04_suite_torch212_b.json` and `v04_suite_torch211_b.json`: full 127-test results.
 - `results/build14_manifest.json` and `final_*_a` records: the preserved 1.9925x Qwen iteration.
 
+Of the records listed above, only `results/build_manifest.json` and
+`results/frozen_v04_vae.json` with its CSV are in this repository; the others
+are not published. `results/frozen_v04_vae.json` (`evidence_sha256`) holds the
+SHA256 of the 146 evidence files it accepted. The committed
+`results/build_manifest.json` is from a later build than the frozen one: its
+kernel library SHA256 begins `016cd412`, not `16bcb9f5`.
+
 Large raw output arrays and reference cache state remain under `build/vae_v04`
 and are not committed as source. The JSON records identify and hash them.
 The report and final manifest distinguish observed measurements, conservative
@@ -466,7 +487,8 @@ Python scope edge cases that were fixed and covered by 13 new regression tests
   guard in `_norm_silu_pair`; content-hash dependency keys in `scripts/build.py`;
   direct BN96 (`C_out=96/192`) and `supported_wan21` unit tests.
 
-Post-fix verification on the clean release checkout confirmed:
+Post-fix verification on the clean release checkout confirmed (the suite and ABBA
+run records are not in this repository):
 - **Build:** 3,258 code objects (`gfx1030;gfx1031;gfx1032`), 0 spills, 0 scratch, 0 warnings.
 - **Dual-PyTorch suite:** **140/140 PASS (0 skips)** on both PyTorch `2.12+rocm10.2` and `2.11+rocm10.0`.
 - **Independent interleaved ABBA process pairs:** Qwen-Image 2.1 **2.0292x / 2.0317x**
