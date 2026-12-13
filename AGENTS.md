@@ -48,7 +48,8 @@ cd torch-rdna2
 git rev-parse HEAD        # expect 6c7565b63d42f31b680641f60fdaa051de12ff29
 
 export MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1=0
-export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0
+export MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53=0   # MIOpen with rocm-libraries#6935, e.g. ROCm 10.0 and 10.2
+export MIOPEN_DEBUG_CONV_DIRECT_OCL_WRW53=0   # the same switch under the name MIOpen uses in ROCm 7.2.x and earlier
 
 # 1. HIP fat binary (gfx1030;gfx1031;gfx1032) + host-g++ abi3 extension
 python3 -B scripts/build.py --jobs 6 --python "$VENV/bin/python"
@@ -60,7 +61,7 @@ python3 -B scripts/build.py --jobs 6 --python "$VENV/bin/python"
 - Keep the default `--arches`. `tests/test_build_gate.py` requires the manifest to list exactly `gfx1030`, `gfx1031`, `gfx1032`.
 - The build stops with `HIP build gate FAILED` on any VGPR / SGPR spill, scratch use or compiler warning, and with an ELF hygiene error if `librdna2_kernels.so` links anything beyond `libamdhip64.so.7` and the C/C++ runtime or if `_C.abi3.so` hard-links `libtorch*` / `libc10*` / `libhsa*` / `libpython*` or carries a venv `RUNPATH`. Report such a failure with its log lines (`build/logs/`); do not edit kernels or the gate.
 - The build rewrites the tracked file `results/build_manifest.json`; `git status` showing it as modified is expected.
-- The two MIOpen variables switch off two solvers that return wrong results on `gfx1030`. Keep them exported in every shell that runs the package.
+- These variables switch off two MIOpen solvers on `gfx1030`, `ConvHipImplicitGemmV4R1Fwd` and `ConvOclBwdWrW53`; the two `WRW53` lines are one switch under its two names, and each MIOpen build reads only one of them. On an RX 6900 XT with MIOpen 3.5.1, 3.6.0 and 3.6.2, MIOpen chose `ConvHipImplicitGemmV4R1Fwd` and gave wrong FP16 convolution output for all three forward shapes tested when `torch.backends.cudnn.benchmark = True`, and for two of them with `MIOPEN_FIND_MODE=NORMAL`; with the V4R1 variable set, all three were correct ([ROCm/rocm-libraries#17748](https://github.com/ROCm/rocm-libraries/issues/17748)). The [handbook](https://github.com/unixyo/rdna2-gfx1030-ai-handbook) also recorded NaN FP32 weight gradients from `ConvOclBwdWrW53` under NORMAL find on ROCm 10.0 and 10.2. Keep them exported in every shell that runs the package.
 
 ## Verification gates
 
@@ -89,7 +90,7 @@ python3 -B -m unittest discover -s tests -p 'test_build_gate.py' -v
 "$VENV/bin/python" -B -m unittest discover -s tests -v
 ```
 
-**Pass:** `Ran 140 tests` followed by `OK`, with no failures, errors or skips. The `v0.4.0` release recorded 140/140 with 0 skips on both PyTorch `2.12+rocm10.2` and `2.11+rocm10.0` on `gfx1030`. Run it on an idle GPU.
+**Pass:** `Ran 140 tests` followed by `OK`, with no failures, errors or skips. The published run record, `results/frozen_v04_vae.json` (`dual_torch_tests`), shows 127 tests run and passed with 0 skips on both PyTorch `2.12.0+rocm10.2.0a20261011` and `2.11.0+rocm10.0.0` on `gfx1030`, for the pre-release frozen build; the 13 tests in `tests/test_audit_fixes_v04.py` were added after it, and no published record shows a 140-test run. Run it on an idle GPU.
 
 ### 4. Optional microbenchmark
 
