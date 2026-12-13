@@ -13,7 +13,10 @@ from ._loader import load_extension, loader_metadata
 
 REQUIRED_MIOPEN_ENV = {
     "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1": "0",
+    # One switch, two names: MIOpen reads only OCL up to ROCm 7.2.x and only HIP
+    # after rocm-libraries#6935, so a check of one name passes where it has no effect.
     "MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53": "0",
+    "MIOPEN_DEBUG_CONV_DIRECT_OCL_WRW53": "0",
 }
 
 _PROFILE_CACHE: dict[int, dict[str, Any]] = {}
@@ -64,6 +67,8 @@ def check_miopen_guards(mode: str = "warn") -> dict[str, Any]:
             + ", ".join(f"{k}={v['expected']} (got {v['actual']!r})" for k, v in missing.items())
             + ". Export them before importing/running Conv2d/Conv1d workloads to avoid silent "
               "bad-output or crash bugs in MIOpen V4R1 / WRW53 solvers."
+              " MIOPEN_DEBUG_CONV_DIRECT_HIP_WRW53 and MIOPEN_DEBUG_CONV_DIRECT_OCL_WRW53 are one"
+              " switch; each MIOpen build reads only one of them, so both are checked."
         )
         if mode == "strict":
             raise RuntimeError(msg)
