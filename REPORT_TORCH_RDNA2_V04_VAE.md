@@ -2,9 +2,8 @@
 
 Date: 2026-11-30 (Asia/Seoul)
 Release: `v0.4.0`. The final acceptance figures before *Post-audit hardening*
-come from the pre-release frozen build sealed in `results/frozen_v04_vae.json`
-(intermediate and historical figures come from earlier builds); the `v0.4.0`
-tag is a later build with changed code.
+come from the pre-release frozen build sealed in `results/frozen_v04_vae.json`;
+the `v0.4.0` tag is a later build with changed code.
 Base commit: `0532f10e800e6ac867e92489364244cf8f639f00`
 
 ## Acceptance status
@@ -33,7 +32,10 @@ Both arms construct the ComfyUI `WanVAE` module directly and call its
 `decode`; the baseline arm is the unpatched module. Both run FP16 with the two
 MIOpen variables listed under *Build, runtime and evidence procedure* set to 0,
 on PyTorch `2.12.0+rocm10.2.0a20261011` (a pre-release build) with HIP
-7.17.26405. The Wan 2.1 and Anima rows load `qwen_image_vae.safetensors`
+7.17.26405 (per the run records and the harness `scripts/vae_v04_e2e.py`, which
+are not in this repository; `results/frozen_v04_vae.json` seals their SHA256,
+gives each row's checkpoint SHA256, and records the same PyTorch/HIP pair for
+the PyTorch 2.12 test run). The Wan 2.1 and Anima rows load `qwen_image_vae.safetensors`
 (SHA256 `a70580f0…`, the Qwen-Image VAE, which uses the Wan 2.1 architecture);
 the Qwen-Image 2.1 row loads `qwen_image_2.1_vae_bf16.safetensors`
 (`bb21f747…`) cast to FP16. Official Wan 2.1 weights were not measured. The
@@ -487,8 +489,8 @@ Python scope edge cases that were fixed and covered by 13 new regression tests
   guard in `_norm_silu_pair`; content-hash dependency keys in `scripts/build.py`;
   direct BN96 (`C_out=96/192`) and `supported_wan21` unit tests.
 
-Post-fix verification on the clean release checkout confirmed (the suite and ABBA
-run records are not in this repository):
+Post-fix verification on the clean release checkout confirmed (the suite, ABBA and
+real-image A/B run records are not in this repository):
 - **Build:** 3,258 code objects (`gfx1030;gfx1031;gfx1032`), 0 spills, 0 scratch, 0 warnings.
 - **Dual-PyTorch suite:** **140/140 PASS (0 skips)** on both PyTorch `2.12+rocm10.2` and `2.11+rocm10.0`.
 - **Independent interleaved ABBA process pairs:** Qwen-Image 2.1 **2.0292x / 2.0317x**
