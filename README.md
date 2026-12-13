@@ -39,6 +39,16 @@ python3 -B scripts/build.py --jobs 6 --python "$VENV/bin/python"
 "$VENV/bin/python" -B -m torch_rdna2 doctor
 ```
 
+**MIOpen checks:** Keep all three exports above on both versions. The `v0.4.0`
+tag checks only the HIP spelling of WRW53, so a passing report there does not
+verify the OCL spelling needed by older MIOpen builds. On `main`, `doctor`
+checks both spellings. Both checkouts report version `0.4.0`.
+
+**CI on main only:** `python -m torch_rdna2 doctor --strict --json` prints the
+same report and exits 1 if `miopen_guards.ok` is false. Omit `--json` for text.
+Without `--strict`, guard failures are diagnostic only (exit 0). The flag does
+not check GPU eligibility or run kernels. The tag has no `--strict` flag.
+
 ```python
 import torch, torch_rdna2
 # comfy.sd.VAE is not an nn.Module: pass its first_stage_model (FP16 weights and latent on the GPU)

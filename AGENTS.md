@@ -82,7 +82,9 @@ python3 -B -m unittest discover -s tests -p 'test_build_gate.py' -v
 "$VENV/bin/python" -B -m torch_rdna2 doctor
 ```
 
-**Pass:** the first line names `torch-rdna2 0.4.0`, `MIOpen gfx1030 guards OK: True`, and a `GPU <n>: gfx103x tier=...` line for the selected card.
+**Pass:** look for `torch-rdna2 0.4.0`, `MIOpen gfx1030 guards OK: True`, and a `GPU <n>: gfx103x tier=...` line for the selected card. Confirm all three exports above: the pinned tag checks only the HIP name of WRW53, not the OCL name. A plain `doctor` exits 0 even for a failed guard check.
+
+On `main` only, `doctor --strict` checks both WRW53 names and exits 1 after printing the report if `miopen_guards.ok` is false. It also works with `--json`. The tag does not support this flag. Check the GPU line separately in either case.
 
 ### 3. Full test suite (GPU)
 
